@@ -89,8 +89,15 @@
       <div><h3 id="lb-title"></h3><span id="lb-credit"></span></div>
       <button id="lb-close" type="button" aria-label="Close preview">✕</button>
     </div>
-    <img id="lb-img" alt="">
-    <video id="lb-video" controls playsinline preload="metadata" hidden></video>
+    <div class="lb-stage">
+      <img id="lb-img" alt="">
+      <video id="lb-video" controls playsinline preload="metadata" hidden></video>
+      <a id="lb-play-overlay" class="lb-play-overlay" target="_blank" rel="noopener" hidden>
+        <span class="play-circle" aria-hidden="true">▶</span>
+        <strong id="lb-play-label"></strong>
+        <small id="lb-play-note"></small>
+      </a>
+    </div>
     <div class="lb-foot">
       <div class="lb-links">
         <a id="lb-repo" target="_blank" rel="noopener">GitHub ↗</a>

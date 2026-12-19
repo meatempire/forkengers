@@ -24,6 +24,7 @@ const labels = {
   setup: ["Install method", "安装方式"],
   video: ["▶ VIDEO DEMO", "▶ 视频演示"], gif: ["GIF DEMO", "实战动图"], screenshot: ["UI PREVIEW", "界面预览"], og: ["GITHUB CARD", "仓库卡片"],
   watchDemo: ["▶ Watch official demo video ↗", "▶ 观看官方演示视频 ↗"],
+  videoNote: ["GitHub restricts external playback of repo-uploaded MP4s — click to watch on GitHub.", "GitHub 限制站外直连播放仓库上传的 MP4，点击直达原仓库观看完整演示。"],
   zoom: ["Expand preview", "放大预览"], credit: ["Official preview from", "官方预览出自"],
   openRepo: ["Open on GitHub ↗", "前往 GitHub 查看 ↗"],
   showPrompt: ["View 1-sentence AI install prompt", "查看本项目的专属一句话安装指令"],
@@ -113,8 +114,9 @@ function card(p) {
   const count = p.stars === null ? t("starLink") : `${p.stars} ${t("star")} · ${starsSyncedAt || ""}`;
   const pills = values => values.map(v => `<span>${esc(v)}</span>`).join("");
   return `<article>
-    <button type="button" class="preview-btn" data-preview="${p.id}" aria-label="${t("zoom")} · ${esc(p.name)}">
+    <button type="button" class="preview-btn kind-wrap-${esc(kind)}" data-preview="${p.id}" aria-label="${t("zoom")} · ${esc(p.name)}">
       <img src="${esc(img)}" data-fallback="${esc(og)}" alt="${esc(p.name)} preview" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+      ${kind === "video" ? '<span class="card-play-icon" aria-hidden="true">▶</span>' : ""}
       <span class="preview-badge kind-${esc(kind)}">${t(kind)}</span>
     </button>
     <div class="project">
@@ -332,11 +334,13 @@ function openLightbox(id) {
   const img = $("#lb-img");
   const vid = $("#lb-video");
   const demo = $("#lb-demo");
+  const playOverlay = $("#lb-play-overlay");
   vid.pause();
   vid.removeAttribute("src");
   vid.load();
   if (p.previewVideo) {
     img.hidden = true;
+    playOverlay.hidden = true;
     vid.hidden = false;
     vid.poster = p.previewImage || og;
     vid.src = p.previewVideo;
@@ -350,6 +354,14 @@ function openLightbox(id) {
       else img.onerror = null;
     };
     img.src = p.previewImage || og;
+    if (p.previewKind === "video" && p.demoUrl) {
+      playOverlay.href = p.demoUrl;
+      $("#lb-play-label").textContent = t("watchDemo");
+      $("#lb-play-note").textContent = t("videoNote");
+      playOverlay.hidden = false;
+    } else {
+      playOverlay.hidden = true;
+    }
   }
   const demoHref = p.demoUrl || p.previewVideo || "";
   if (demoHref) {
