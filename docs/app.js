@@ -25,6 +25,14 @@ const labels = {
   gif: ["GIF DEMO", "实战动图"], screenshot: ["UI PREVIEW", "界面预览"], og: ["GITHUB CARD", "仓库卡片"],
   zoom: ["Expand preview", "放大预览"], credit: ["Official preview from", "官方预览出自"],
   openRepo: ["Open on GitHub ↗", "前往 GitHub 查看 ↗"],
+  quickLabel: ["⚡ Paste 1 sentence into any AI Agent (Claude Code / Codex / Antigravity / Cursor / OpenCode / Doubao / DeepSeek)", "⚡ 零门槛起步：复制这 1 句话发给任意 AI Agent（Claude Code / Codex / Antigravity / Cursor / OpenCode / 豆包 / DeepSeek）"],
+  quickCopy: ["Copy 1-sentence prompt", "一键复制提示词"],
+  quickCopied: ["1-sentence starter prompt copied — paste into your AI Agent!", "已复制一句话安装提示词 — 直接粘贴发给你的 AI Agent！"],
+  fullGuide: ["All agents & beginner guide ↗", "查看全生态与小白完整教程 ↗"],
+  quickPromptText: [
+    "Read https://meatempire.github.io/forkengers/llms.txt, ask what AI tool I want to try or replace, recommend the top 2 easiest open-source picks for my OS/hardware, and guide me step-by-step to install safely (confirm before installing anything).",
+    "请阅读 https://meatempire.github.io/forkengers/llms.txt，先问我想体验或替代哪款 AI 工具，结合我的电脑系统与硬件推荐 2 个最容易上手的开源项目，并一步步带我安全安装（每次安装或下载前先向我确认）。"
+  ],
   copy: ["git clone", "克隆"], copied: ["Clone command copied", "已复制克隆命令"],
   manual: ["Copy this command", "请复制此命令"], archived: ["Archived", "已归档"],
   starLink: ["View stars on GitHub", "在 GitHub 查看星标"], star: ["stars", "个星标"],
@@ -84,6 +92,12 @@ function translate() {
   $("#sort").setAttribute("aria-label", t("sort"));
   $("#summary").textContent = zh ? `复制者联盟 · ${projects.length} 个项目 / ${categories.length} 个分类`
     : `${projects.length} projects / ${categories.length} categories`;
+  $("#quick-text").textContent = t("quickPromptText");
+  $("#copy-quick").textContent = t("quickCopy");
+  const baseRepo = config.repoOwner !== "YOUR_GITHUB_USERNAME"
+    ? `https://github.com/${config.repoOwner}/${config.repoName}/blob/${config.defaultBranch}/`
+    : "./";
+  $("#guide-link").href = baseRepo + (zh ? "INSTALLATION_ZH.md" : "INSTALLATION.md");
   $("#cases").innerHTML = cases.map((ids, i) => `
     <button data-case="${ids[0]}">${icon(paths[i])}<span>${esc(find(ids[0]).originalProject)}
     <strong>${ids.map(id => esc(find(id).name)).join(" · ")}</strong></span><b>↘</b></button>`).join("");
@@ -261,6 +275,15 @@ if (lightbox) {
     }
   };
 }
+$("#copy-quick").onclick = async () => {
+  const promptText = t("quickPromptText");
+  try {
+    await navigator.clipboard.writeText(promptText);
+    showToast(t("quickCopied"));
+  } catch {
+    window.prompt(t("manual"), promptText);
+  }
+};
 
 $("#cards").onclick = async event => {
   const previewBtn = event.target.closest("[data-preview]");

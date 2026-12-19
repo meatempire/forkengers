@@ -58,6 +58,27 @@ h1 {
   background-clip: text; color: transparent;
 }
 .hero p { width: min(57%, 565px); color: #bdc9dc; font-size: clamp(16px, 1.5vw, 19px) }
+.quick-prompt {
+  margin-top: 24px; max-width: 760px; padding: 14px 16px; border-radius: 12px;
+  background: rgba(17, 24, 39, 0.92); border: 1px solid #1e4b5b;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+.qp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px }
+.qp-label { font-size: 12.5px; font-weight: 650; color: #67e8f9 }
+.qp-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+#guide-link { font-size: 12.5px; color: var(--dim); text-decoration: underline; text-underline-offset: 3px }
+#guide-link:hover { color: var(--cyan) }
+#copy-quick {
+  background: var(--cyan); color: #05202a; border-radius: 7px; padding: 5px 12px;
+  font-size: 12.5px; font-weight: 700;
+}
+#copy-quick:hover { background: #a5f3fc; color: #05202a }
+#quick-text {
+  display: block; padding: 10px 12px; border-radius: 8px; background: #090d16;
+  border: 1px solid var(--line); color: #e2e8f0;
+  font: 13px/1.55 ui-monospace, "Cascadia Code", Consolas, monospace;
+  user-select: all; white-space: pre-wrap; word-break: break-word;
+}
 .spotlight h2 { color: var(--dim); margin-bottom: 13px }
 #cases, #cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
 #cases button {

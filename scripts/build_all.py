@@ -75,6 +75,13 @@ def readme(data, config, zh):
         + tr('<a href="./INSTALLATION.md">Beginner &amp; Agent Setup</a> · <a href="./CHANGELOG.md">Changelog</a>',
              '<a href="./INSTALLATION_ZH.md">小白 3 分钟安装指南</a> · <a href="./CHANGELOG.md">更新日志</a>')
         + "</p>", "",
+        tr("## ⚡ 1-Sentence Quick Start (Paste Into Any AI Agent)", "## ⚡ 一句话零门槛起步（复制发给任意 AI Agent）"), "",
+        tr("New to AI agents or want the fastest setup? Paste this single sentence into **Claude Code, Codex, Antigravity, Cursor, OpenCode, WorkBuddy, DeepSeek, Doubao, or Perplexity** (see the full **[Beginner & Multi-Agent Guide](./INSTALLATION.md)** or install as a skill via `npx skills add {slug}`):".format(slug=slug),
+           "刚接触 AI Agent 或想最省心上手？直接把下面这 **1 句话** 复制发给 **Claude Code、Codex、Antigravity、Cursor、OpenCode、WorkBuddy、DeepSeek、豆包或 Perplexity**（也可查看 **[小白 3 分钟傻瓜式教程](./INSTALLATION_ZH.md)**，或运行 `npx skills add {slug}` 一键安装技能）：".format(slug=slug)), "",
+        "```text",
+        tr(f"Read {site or 'https://github.com/' + slug}llms.txt, ask what AI tool I want to try or replace, recommend the top 2 easiest open-source picks for my OS/hardware, and guide me step-by-step to install safely (confirm before installing anything)." if site else f"Read https://github.com/{slug}/blob/main/llms.txt, ask what AI tool I want to try or replace, recommend the top 2 easiest open-source picks for my OS/hardware, and guide me step-by-step to install safely (confirm before installing anything).",
+           f"请阅读 {site or 'https://github.com/' + slug}llms.txt，先问我想体验或替代哪款 AI 工具，结合我的电脑系统与硬件推荐 2 个最容易上手的开源项目，并一步步带我安全安装（每次安装或下载前先向我确认）。" if site else f"请阅读 https://github.com/{slug}/blob/main/llms.txt，先问我想体验或替代哪款 AI 工具，结合我的电脑系统与硬件推荐 2 个最容易上手的开源项目，并一步步带我安全安装（每次安装或下载前先向我确认）。"),
+        "```", "",
         tr("## Why Forkengers?", "## 为什么要做复制者联盟？"), "",
         tr("A new AI tool ships for one OS, one GPU or one subscription. Then someone ports it to Linux, swaps in a local model or rewrites it for a tiny board. **Forkengers** tracks those choices so you can find a project that fits your machine.",
            "一款 AI 工具首发只支持一种系统、一类显卡，或要求付费订阅。很快就有人把它移植到 Linux、接上本地模型，甚至重写成能在开发板上跑的版本。**复制者联盟**按原工具和使用限制整理这些选择，方便你找到适合自己设备的项目。"), "",

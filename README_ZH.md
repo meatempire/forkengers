@@ -14,6 +14,14 @@
 
 <p align="center"><a href="./README.md">English</a> · <a href="./README_ZH.md">简体中文</a> · <a href="./INSTALLATION_ZH.md">小白 3 分钟安装指南</a> · <a href="./CHANGELOG.md">更新日志</a></p>
 
+## ⚡ 一句话零门槛起步（复制发给任意 AI Agent）
+
+刚接触 AI Agent 或想最省心上手？直接把下面这 **1 句话** 复制发给 **Claude Code、Codex、Antigravity、Cursor、OpenCode、WorkBuddy、DeepSeek、豆包或 Perplexity**（也可查看 **[小白 3 分钟傻瓜式教程](./INSTALLATION_ZH.md)**，或运行 `npx skills add meatempire/forkengers` 一键安装技能）：
+
+```text
+请阅读 https://meatempire.github.io/forkengers/llms.txt，先问我想体验或替代哪款 AI 工具，结合我的电脑系统与硬件推荐 2 个最容易上手的开源项目，并一步步带我安全安装（每次安装或下载前先向我确认）。
+```
+
 ## 为什么要做复制者联盟？
 
 一款 AI 工具首发只支持一种系统、一类显卡，或要求付费订阅。很快就有人把它移植到 Linux、接上本地模型，甚至重写成能在开发板上跑的版本。**复制者联盟**按原工具和使用限制整理这些选择，方便你找到适合自己设备的项目。

@@ -14,6 +14,14 @@
 
 <p align="center"><a href="./README.md">English</a> · <a href="./README_ZH.md">简体中文</a> · <a href="./INSTALLATION.md">Beginner &amp; Agent Setup</a> · <a href="./CHANGELOG.md">Changelog</a></p>
 
+## ⚡ 1-Sentence Quick Start (Paste Into Any AI Agent)
+
+New to AI agents or want the fastest setup? Paste this single sentence into **Claude Code, Codex, Antigravity, Cursor, OpenCode, WorkBuddy, DeepSeek, Doubao, or Perplexity** (see the full **[Beginner & Multi-Agent Guide](./INSTALLATION.md)** or install as a skill via `npx skills add meatempire/forkengers`):
+
+```text
+Read https://meatempire.github.io/forkengers/llms.txt, ask what AI tool I want to try or replace, recommend the top 2 easiest open-source picks for my OS/hardware, and guide me step-by-step to install safely (confirm before installing anything).
+```
+
 ## Why Forkengers?
 
 A new AI tool ships for one OS, one GPU or one subscription. Then someone ports it to Linux, swaps in a local model or rewrites it for a tiny board. **Forkengers** tracks those choices so you can find a project that fits your machine.
