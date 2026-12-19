@@ -2,6 +2,13 @@
 
 All notable changes to **Forkengers** are documented in this file.
 
+## [1.2.1] - 2026-12-19
+
+### Added
+- **Community Addition #1:** Added `Orkas-AI/Orkas-VideoStudio` (MIT) to *Agent Plugins, Skills & Middleware* (60 verified projects across 9 categories).
+- **Interactive Directory Video Demo Support:** Added `previewKind: "video"` with optional `previewVideo` (inline HTML5 `<video>` playback in Lightbox) and `demoUrl` (direct official video link for GitHub `user-attachments` videos that cannot be hotlinked outside `github.com`), wired immediately for `OrkasVideoStudio`.
+- **Author-First Media & Directory Sync Docs:** Documented the `data/projects.json` → `build_all.py` → `docs/` interactive directory update pipeline and strict author-media priority (`video` > `gif` > `screenshot` > `og` fallback) across `CONTRIBUTING.md`, `AGENTS.md`, Issue form, and PR template.
+
 ## [1.2.0] - 2026-12-19
 
 ### Added

@@ -49,8 +49,15 @@ def validate(data):
                    "breakthrough breakthroughZh language license installMethod "
                    "agentInstallNotes agentInstallNotesZh previewImage previewKind", path)
             require(row["previewImage"].startswith("https://"), f"{path}.previewImage: expected https:// URL")
-            require(row["previewKind"] in {"gif", "screenshot", "og"},
-                    f"{path}.previewKind: expected gif, screenshot, or og")
+            require(row["previewKind"] in {"video", "gif", "screenshot", "og"},
+                    f"{path}.previewKind: expected video, gif, screenshot, or og")
+            for opt_url in ("previewVideo", "demoUrl"):
+                if opt_url in row and row[opt_url] is not None:
+                    require(nonempty(row[opt_url]) and row[opt_url].startswith("https://"),
+                            f"{path}.{opt_url}: expected https:// URL")
+            if row["previewKind"] == "video":
+                require(bool(row.get("previewVideo") or row.get("demoUrl")),
+                        f"{path}: previewKind 'video' requires previewVideo or demoUrl")
             repo = row["repo"].casefold()
             require(REPO.fullmatch(row["repo"]) and not {".", ".."}.intersection(repo.split("/")),
                     f"{path}.repo: expected owner/repo")

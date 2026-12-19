@@ -22,7 +22,8 @@ const labels = {
   origin: ["Replaces / ports", "对照工具"], lock: ["Lock-in", "原有限制"], unlock: ["Breakthrough", "突破点"],
   install: ["Agent install", "AI 安装"], installCopied: ["Agent install prompt copied — paste into Claude Code / Codex / Cursor", "已复制 Agent 安装指令 — 直接粘贴到 Claude Code / Codex / Cursor"],
   setup: ["Install", "安装方式"],
-  gif: ["GIF DEMO", "实战动图"], screenshot: ["UI PREVIEW", "界面预览"], og: ["GITHUB CARD", "仓库卡片"],
+  video: ["▶ VIDEO DEMO", "▶ 视频演示"], gif: ["GIF DEMO", "实战动图"], screenshot: ["UI PREVIEW", "界面预览"], og: ["GITHUB CARD", "仓库卡片"],
+  watchDemo: ["▶ Watch official demo video ↗", "▶ 观看官方演示视频 ↗"],
   zoom: ["Expand preview", "放大预览"], credit: ["Official preview from", "官方预览出自"],
   openRepo: ["Open on GitHub ↗", "前往 GitHub 查看 ↗"],
   showPrompt: ["1-sentence AI install prompt", "查看本项目的专属一句话安装指令"],
@@ -250,21 +251,52 @@ function openLightbox(id) {
   $("#lb-title").textContent = p.name;
   $("#lb-credit").textContent = `${t("credit")} ${p.repo}`;
   const img = $("#lb-img");
-  img.alt = `${p.name} official preview`;
-  img.referrerPolicy = "no-referrer";
-  img.onerror = () => {
-    if (img.src !== og) img.src = og;
-    else img.onerror = null;
-  };
-  img.src = p.previewImage || og;
+  const vid = $("#lb-video");
+  const demo = $("#lb-demo");
+  vid.pause();
+  vid.removeAttribute("src");
+  vid.load();
+  if (p.previewVideo) {
+    img.hidden = true;
+    vid.hidden = false;
+    vid.poster = p.previewImage || og;
+    vid.src = p.previewVideo;
+  } else {
+    vid.hidden = true;
+    img.hidden = false;
+    img.alt = `${p.name} official preview`;
+    img.referrerPolicy = "no-referrer";
+    img.onerror = () => {
+      if (img.src !== og) img.src = og;
+      else img.onerror = null;
+    };
+    img.src = p.previewImage || og;
+  }
+  const demoHref = p.demoUrl || p.previewVideo || "";
+  if (demoHref) {
+    demo.href = demoHref;
+    demo.textContent = t("watchDemo");
+    demo.hidden = false;
+  } else {
+    demo.hidden = true;
+  }
   $("#lb-repo").href = repo;
   $("#lb-repo").textContent = t("openRepo");
   $("#lb-agent").textContent = t("install");
   lightbox.showModal();
 }
 if (lightbox) {
-  $("#lb-close").onclick = () => lightbox.close();
-  lightbox.onclick = event => { if (event.target === lightbox) lightbox.close(); };
+  const closeLb = () => {
+    const vid = $("#lb-video");
+    if (vid) { vid.pause(); vid.removeAttribute("src"); vid.load(); }
+    lightbox.close();
+  };
+  $("#lb-close").onclick = closeLb;
+  lightbox.onclick = event => { if (event.target === lightbox) closeLb(); };
+  lightbox.onclose = () => {
+    const vid = $("#lb-video");
+    if (vid) { vid.pause(); }
+  };
   $("#lb-agent").onclick = async () => {
     const p = find(activePreviewId);
     if (!p) return;

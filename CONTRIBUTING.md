@@ -14,6 +14,22 @@ Every entry must satisfy all of the following:
 2. **Clear Lock-In Removed:** Clearly solves a real constraint of an upstream or proprietary tool (e.g. macOS-only → Windows/Linux, CUDA-only → Apple Silicon MLX/Vulkan/ROCm/CPU/mobile, closed paid SaaS → local/BYOK, monolithic runtime → embedded/sandboxed rewrite, or portable agent skill/MCP plugin).
 3. **Bilingual Clarity:** Concise, factual English and Chinese (`*Zh`) descriptions without hype or unverified claims.
 4. **Honest Metadata:** Leave `"stars": null` for newly added entries — the automated sync workflow (`scripts/sync_stars.py`) fetches live counts directly from the GitHub API.
+5. **Author-First Preview Media (Zero Redistribution):** Never commit or re-upload third-party screenshots, GIFs, or videos into this repository. Always link directly to the author's official upstream media in `data/projects.json` following this strict priority order:
+   1. **Author's Official Demo Video (`"previewKind": "video"`):** Use `"previewVideo"` for direct publicly hotlinkable `.mp4`/`.webm` URLs (`HTTP 200`, `video/*`) so it plays inside the interactive Lightbox, OR `"demoUrl"` pointing to the author's official GitHub README video section (for GitHub `user-attachments/assets/...` videos that GitHub blocks from external hotlinking). Always set `"previewImage"` as the poster thumbnail.
+   2. **Author's Official Animated GIF / WebP (`"previewKind": "gif"`):** Direct `https://` URL from the upstream repo's README (`HTTP 200`, `image/gif` or `image/webp`).
+   3. **Author's Official UI Screenshot / Banner (`"previewKind": "screenshot"`):** Direct `https://` URL of the project's actual UI or hero banner (`HTTP 200`, `image/*`).
+   4. **GitHub OpenGraph Fallback (`"previewKind": "og"`):** `https://opengraph.githubassets.com/1/<owner>/<repo>` **only** when the upstream README has no usable demo video, GIF, or screenshot. Never use QR codes, tracking pixels, sponsor strips, or tiny badges.
+
+---
+
+## How Updates Sync to the Interactive Directory (`docs/`) / 交互式目录同步机制
+
+`data/projects.json` is the **single source of truth**. Do **not** hand-edit generated files (`README.md`, `README_ZH.md`, `llms.txt`, `docs/llms.txt`, `docs/data/projects.json`, `docs/data/projects.js`, `docs/index.html`, or `.agents/skills/*`).
+
+When you add or edit a project in `data/projects.json` and run `python scripts/build_all.py`:
+- The interactive web directory (`docs/data/projects.json` & `docs/data/projects.js`) automatically updates with the new card, preview media (`video`/`gif`/`screenshot`/`og`), Lightbox modal, OS/hardware filters, and tailored 1-click Agent Install prompt.
+- Both bilingual READMEs (`README.md`, `README_ZH.md`) and `llms.txt` / `docs/llms.txt` regenerate deterministically.
+- Merging to `main` automatically deploys the updated interactive directory to GitHub Pages via `.github/workflows/pages.yml`.
 
 ---
 

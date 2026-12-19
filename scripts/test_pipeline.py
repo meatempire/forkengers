@@ -63,9 +63,15 @@ class CatalogValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "previewImage"):
             validate_data.validate(mutated)
         mutated2 = copy.deepcopy(self.catalog)
-        mutated2["projects"][0]["previewKind"] = "video"
+        mutated2["projects"][0]["previewKind"] = "audio"
         with self.assertRaisesRegex(ValueError, "previewKind"):
             validate_data.validate(mutated2)
+        mutated3 = copy.deepcopy(self.catalog)
+        mutated3["projects"][0]["previewKind"] = "video"
+        mutated3["projects"][0].pop("previewVideo", None)
+        mutated3["projects"][0].pop("demoUrl", None)
+        with self.assertRaisesRegex(ValueError, "requires previewVideo or demoUrl"):
+            validate_data.validate(mutated3)
 
 
 class BuildGeneratorTests(unittest.TestCase):

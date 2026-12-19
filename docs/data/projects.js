@@ -1379,7 +1379,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Requires Node.js >= 22, ffmpeg/ffprobe on PATH, and Chrome for HyperFrames rendering; install via `npm install -g @orkas-ai/video-studio` or run `npx --yes --package=@orkas-ai/video-studio ovs-mcp` (editing/motion need no keys; optional AI media generation uses BYOK).",
       "agentInstallNotesZh": "需 Node.js ≥ 22、系统 PATH 中的 `ffmpeg`/`ffprobe` 以及用于 HyperFrames 渲染的 Chrome；可通过 `npm install -g @orkas-ai/video-studio` 安装或用 `npx --yes --package=@orkas-ai/video-studio ovs-mcp` 启动（剪辑与动效无需 Key，可选 AI 生成镜头按需自带 Key）。",
       "previewImage": "https://opengraph.githubassets.com/1/Orkas-AI/Orkas-VideoStudio",
-      "previewKind": "og"
+      "previewKind": "video",
+      "demoUrl": "https://github.com/Orkas-AI/Orkas-VideoStudio#orkasvideostudio"
     },
     {
       "id": "vane-perplexica",

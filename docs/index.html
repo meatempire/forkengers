@@ -86,8 +86,12 @@
       <button id="lb-close" type="button" aria-label="Close preview">✕</button>
     </div>
     <img id="lb-img" alt="">
+    <video id="lb-video" controls playsinline preload="metadata" hidden></video>
     <div class="lb-foot">
-      <a id="lb-repo" target="_blank" rel="noopener">GitHub ↗</a>
+      <div class="lb-links">
+        <a id="lb-repo" target="_blank" rel="noopener">GitHub ↗</a>
+        <a id="lb-demo" target="_blank" rel="noopener" hidden></a>
+      </div>
       <button id="lb-agent" type="button" class="agent-btn"></button>
     </div>
   </dialog>

@@ -23,6 +23,14 @@ body:
       description: Link the license, supported platforms, hardware and setup instructions. Include any required cloud API.
     validations:
       required: true
+  - type: input
+    id: media
+    attributes:
+      label: Official demo video, GIF, or screenshot URL / 官方演示视频、动图或界面图链接（优先使用作者素材）
+      description: Optional. Priority: official demo video > GIF/WebP > UI screenshot (no third-party reuploads or QR codes).
+      placeholder: https://raw.githubusercontent.com/owner/repo/main/assets/demo.gif
+    validations:
+      required: false
   - type: textarea
     id: notes
     attributes:
