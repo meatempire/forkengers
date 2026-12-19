@@ -54,6 +54,16 @@ const paths = [
 const esc = text => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const icon = path => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 const find = id => projects.find(p => p.id === id);
+const reducedMotion = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+const videoObserver = (!reducedMotion && "IntersectionObserver" in window)
+  ? new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const el = entry.target;
+        if (entry.isIntersecting) el.play().catch(() => {});
+        else el.pause();
+      });
+    }, { threshold: 0.25 })
+  : null;
 const facets = { platforms: new Set(), hardware: new Set() };
 const validCategories = new Set(categories.map(c => c.id));
 const validPlatforms = new Set(projects.flatMap(p => p.platforms));
@@ -113,10 +123,14 @@ function card(p) {
   const kind = p.previewKind || "og";
   const count = p.stars === null ? t("starLink") : `${p.stars} ${t("star")} · ${starsSyncedAt || ""}`;
   const pills = values => values.map(v => `<span>${esc(v)}</span>`).join("");
+  const media = p.previewVideo
+    ? `<video class="card-video" src="${esc(p.previewVideo)}" poster="${esc(img)}" muted loop playsinline preload="metadata"${reducedMotion ? "" : " autoplay"}></video>`
+    : `<img src="${esc(img)}" data-fallback="${esc(og)}" alt="${esc(p.name)} preview" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
+  const playBadge = (kind === "video" && !p.previewVideo) ? '<span class="card-play-icon" aria-hidden="true">▶</span>' : "";
   return `<article>
     <button type="button" class="preview-btn kind-wrap-${esc(kind)}" data-preview="${p.id}" aria-label="${t("zoom")} · ${esc(p.name)}">
-      <img src="${esc(img)}" data-fallback="${esc(og)}" alt="${esc(p.name)} preview" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-      ${kind === "video" ? '<span class="card-play-icon" aria-hidden="true">▶</span>' : ""}
+      ${media}
+      ${playBadge}
       <span class="preview-badge kind-${esc(kind)}">${t(kind)}</span>
     </button>
     <div class="project">
@@ -179,6 +193,18 @@ function render() {
         el.onerror = null;
       }
     };
+  });
+  $("#cards").querySelectorAll("video.card-video").forEach(v => {
+    v.muted = true;
+    v.onerror = () => {
+      const img = document.createElement("img");
+      img.src = v.poster || "";
+      img.alt = "";
+      img.loading = "lazy";
+      v.replaceWith(img);
+    };
+    if (videoObserver) videoObserver.observe(v);
+    else if (!reducedMotion) v.play().catch(() => {});
   });
   $("#empty").hidden = !!rows.length;
 }
@@ -342,8 +368,13 @@ function openLightbox(id) {
     img.hidden = true;
     playOverlay.hidden = true;
     vid.hidden = false;
+    vid.muted = true;
+    vid.loop = true;
+    vid.playsInline = true;
+    vid.autoplay = !reducedMotion;
     vid.poster = p.previewImage || og;
     vid.src = p.previewVideo;
+    if (!reducedMotion) vid.play().catch(() => {});
   } else {
     vid.hidden = true;
     img.hidden = false;
