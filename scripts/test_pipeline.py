@@ -79,6 +79,105 @@ class BuildGeneratorTests(unittest.TestCase):
                 self.assertIn(f"https://github.com/{project['repo']}", text)
             self.assertIn("https://api.star-history.com/svg?repos=octocat/forkengers", text)
 
+    def test_llms_txt_includes_all_projects_and_skills(self):
+        data = validate_data.load()
+        config = build_all.configure("octocat")
+        text = build_all.llms_txt(data, config)
+        self.assertIn("forkengers-finder/SKILL.md", text)
+        self.assertIn("forkengers-installer/SKILL.md", text)
+        for project in data["projects"]:
+            self.assertIn(f"https://github.com/{project['repo']}", text)
+
+
+def resolve_repo_path(root: Path, rel: str) -> Path:
+    if not isinstance(rel, str) or not rel or rel.startswith("/") or "\\" in rel:
+        raise ValueError(f"Invalid relative manifest path: {rel!r}")
+    resolved = (root / rel).resolve()
+    root_resolved = root.resolve()
+    if resolved != root_resolved and root_resolved not in resolved.parents:
+        raise ValueError(f"Path escapes repository root: {rel!r}")
+    return resolved
+
+
+def validate_marketplace_manifest(root: Path, obj: dict) -> None:
+    if not isinstance(obj.get("plugins"), list) or not obj["plugins"]:
+        raise ValueError("marketplace.json must define a non-empty plugins array")
+    for entry in obj["plugins"]:
+        src = entry.get("source")
+        src_path = resolve_repo_path(root, src)
+        if not src_path.is_dir():
+            raise ValueError(f"Missing marketplace source directory: {src}")
+        for skill in entry.get("skills", []):
+            skill_dir = resolve_repo_path(src_path, skill)
+            if not (skill_dir / "SKILL.md").is_file():
+                raise ValueError(f"Missing marketplace SKILL.md: {skill}")
+
+
+class PluginManifestTests(unittest.TestCase):
+    def test_portable_root_plugin_manifest_matches_agent_plugins_schema(self):
+        import json
+
+        root = validate_data.ROOT
+        obj = json.loads((root / "plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(obj.get("$schema"), "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json")
+        self.assertEqual(obj.get("name"), "forkengers")
+        self.assertIsInstance(obj.get("repository"), str)
+        self.assertTrue(obj["repository"].startswith("https://"))
+        self.assertNotIn("skills", obj)
+
+    def test_all_ecosystem_manifests_valid_and_paths_exist(self):
+        import json
+
+        root = validate_data.ROOT
+        manifests = [
+            ".claude-plugin/plugin.json",
+            ".claude-plugin/marketplace.json",
+            ".codex-plugin/plugin.json",
+            ".antigravity-plugin/plugin.json",
+        ]
+        for rel in manifests:
+            path = root / rel
+            self.assertTrue(path.is_file(), f"Missing manifest {rel}")
+            obj = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(obj.get("name"), "forkengers")
+            skills = obj.get("skills")
+            if isinstance(skills, str):
+                self.assertTrue(resolve_repo_path(root, skills).is_dir(), f"Bad skills path in {rel}")
+            elif isinstance(skills, list):
+                for s in skills:
+                    self.assertTrue((resolve_repo_path(root, s) / "SKILL.md").is_file(), f"Missing SKILL.md for {s} in {rel}")
+            if rel.endswith("marketplace.json"):
+                validate_marketplace_manifest(root, obj)
+                self.assertNotIn("homepage", obj.get("metadata") or {})
+            logo = (obj.get("interface") or {}).get("logo")
+            if logo:
+                self.assertTrue(resolve_repo_path(root, logo).is_file(), f"Missing logo {logo} in {rel}")
+
+    def test_marketplace_validator_rejects_missing_or_escaping_source(self):
+        import json
+
+        root = validate_data.ROOT
+        obj = json.loads((root / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+        bad_missing = copy.deepcopy(obj)
+        bad_missing["plugins"][0]["source"] = "./nonexistent-plugin"
+        with self.assertRaisesRegex(ValueError, "Missing marketplace source"):
+            validate_marketplace_manifest(root, bad_missing)
+        bad_escape = copy.deepcopy(obj)
+        bad_escape["plugins"][0]["source"] = "../ops"
+        with self.assertRaisesRegex(ValueError, "escapes repository root"):
+            validate_marketplace_manifest(root, bad_escape)
+
+    def test_skills_have_yaml_frontmatter_and_agents_mirror(self):
+        root = validate_data.ROOT
+        for name in ("forkengers-finder", "forkengers-installer"):
+            src = root / "skills" / name / "SKILL.md"
+            mirror = root / ".agents" / "skills" / name / "SKILL.md"
+            self.assertTrue(src.is_file())
+            self.assertTrue(mirror.is_file())
+            text = src.read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("---\nname: " + name))
+            self.assertEqual(src.read_bytes().replace(b"\r\n", b"\n"), mirror.read_bytes().replace(b"\r\n", b"\n"))
+
 
 if __name__ == "__main__":
     unittest.main()

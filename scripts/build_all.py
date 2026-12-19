@@ -57,6 +57,7 @@ def readme(data, config, zh):
     badges = [
         (tr("Projects", "项目"), f"Projects-{len(projects)}-22d3ee", "#directory"),
         (tr("Categories", "分类"), f"Categories-{len(categories)}-8b5cf6", "#directory"),
+        (tr("Beginner & Agent Guide", "小白与 Agent 指南"), "Agent_Install-Guide-10b981", tr("./INSTALLATION.md", "./INSTALLATION_ZH.md")),
         ("MIT", "License-MIT-f59e0b", "./LICENSE"),
         (tr("PRs welcome", "欢迎贡献"), "PRs-welcome-34d399", "./CONTRIBUTING.md"),
     ]
@@ -70,7 +71,10 @@ def readme(data, config, zh):
         *(f'  <a href="{escape(url)}"><img alt="{label}" src="https://img.shields.io/badge/{badge}?style=flat-square"></a>'
           for label, badge, url in badges),
         "</p>", "",
-        '<p align="center"><a href="./README.md">English</a> · <a href="./README_ZH.md">简体中文</a></p>', "",
+        '<p align="center"><a href="./README.md">English</a> · <a href="./README_ZH.md">简体中文</a> · '
+        + tr('<a href="./INSTALLATION.md">Beginner &amp; Agent Setup</a> · <a href="./CHANGELOG.md">Changelog</a>',
+             '<a href="./INSTALLATION_ZH.md">小白 3 分钟安装指南</a> · <a href="./CHANGELOG.md">更新日志</a>')
+        + "</p>", "",
         tr("## Why Forkengers?", "## 为什么要做复制者联盟？"), "",
         tr("A new AI tool ships for one OS, one GPU or one subscription. Then someone ports it to Linux, swaps in a local model or rewrites it for a tiny board. **Forkengers** tracks those choices so you can find a project that fits your machine.",
            "一款 AI 工具首发只支持一种系统、一类显卡，或要求付费订阅。很快就有人把它移植到 Linux、接上本地模型，甚至重写成能在开发板上跑的版本。**复制者联盟**按原工具和使用限制整理这些选择，方便你找到适合自己设备的项目。"), "",
@@ -89,8 +93,8 @@ def readme(data, config, zh):
         tr(f"**Claude Cowork →** {link('openwork')} puts a desktop interface on OpenCode. Also explore [agent skills & MCP plugins](#agent-plugins), [voice & dictation ports](#voice-audio), [low-VRAM image/video mods](#creative-media), [AI app clones](#ai-apps), [agent memory & routers](#agent-infra) and [cross-hardware ports](#hardware-ports).",
            f"**Claude Cowork →** {link('openwork')} 为 OpenCode 提供桌面界面。还可以浏览[智能体技能与 MCP 插件](#agent-plugins)、[语音与听写移植](#voice-audio)、[低显存图像/视频魔改](#creative-media)、[AI 应用复刻](#ai-apps)、[智能体记忆与本地网关](#agent-infra)以及[跨硬件移植](#hardware-ports)。"), "",
         tr("## 🤖 Install Any Project With Your AI Agent", "## 🤖 用你的 AI 编程智能体一键安装任意项目"), "",
-        tr("Every card in the [interactive directory]({site}) includes a one-click **Agent Install** button that copies a tailored, safety-first prompt for **Claude Code, Codex, Cursor, OpenCode, or Antigravity**. Or paste this template directly:".format(site=site or "./docs/index.html"),
-           "在[在线交互式目录]({site})中，每个项目卡片都提供一键 **Agent 安装指引** 按钮，可直接复制适配 **Claude Code、Codex、Cursor、OpenCode 或 Antigravity** 的安全安装提示词；也可以直接复制下方通用模板：".format(site=site or "./docs/index.html")), "",
+        tr("New to AI agents? Start with our **[Beginner & Multi-Agent Installation Guide](./INSTALLATION.md)** (supports Claude Code, Codex, Antigravity, Cursor, OpenCode, and `npx skills add {slug}`). Every card in the [interactive directory]({site}) also includes a one-click **Agent install** button:".format(site=site or "./docs/index.html", slug=slug),
+           "刚接触 AI Agent 的新手请直接看 **[小白 3 分钟傻瓜式安装指南](./INSTALLATION_ZH.md)**（已原生适配 Claude Code、Codex、Antigravity、Cursor、OpenCode 与 `npx skills add {slug}`）。在[在线交互式目录]({site})中，每个项目卡片也提供一键 **AI 安装** 按钮，或直接复制下方通用提示词：".format(site=site or "./docs/index.html", slug=slug)), "",
         "```text",
         tr("Inspect https://github.com/<owner>/<repo> (latest README, license, and prerequisites). Check my OS, hardware, and installed runtimes, propose the safest installation plan for this project on my machine, and ask before installing dependencies or running scripts.",
            "请先阅读 https://github.com/<owner>/<repo> 的最新 README、许可证和环境依赖，再检查我本机的操作系统、硬件与已安装运行时，给出最安全的安装方案，并在安装依赖或执行脚本前先向我确认。"),
@@ -129,11 +133,49 @@ def readme(data, config, zh):
     return "\n".join(lines) + "\n"
 
 
+def llms_txt(data, config):
+    owner = config["repoOwner"]
+    slug = owner + "/" + config["repoName"]
+    site = config["pagesUrl"] or f"https://github.com/{slug}"
+    lines = [
+        "# Forkengers (复制者联盟)",
+        "",
+        f"> {data['tagline']}",
+        "",
+        "## Quick Links for AI Agents",
+        f"- Interactive Directory: {site}",
+        f"- Full JSON Catalog: {site.rstrip('/')}/data/projects.json" if config["pagesUrl"] else f"- Full JSON Catalog: https://github.com/{slug}/blob/main/data/projects.json",
+        f"- Beginner & Multi-Agent Setup Guide (EN): https://github.com/{slug}/blob/main/INSTALLATION.md",
+        f"- Beginner & Multi-Agent Setup Guide (ZH): https://github.com/{slug}/blob/main/INSTALLATION_ZH.md",
+        f"- Finder Skill: https://github.com/{slug}/blob/main/skills/forkengers-finder/SKILL.md",
+        f"- Safe Installer Skill: https://github.com/{slug}/blob/main/skills/forkengers-installer/SKILL.md",
+        "",
+        "## Safe Installation Protocol",
+        "When helping a user install any project below, always inspect the upstream GitHub README and license first, check the user's OS/hardware/runtimes, prefer official installers for beginners, isolate dependencies, and ask confirmation before modifying the system.",
+        "",
+        f"## Verified Catalog ({len(data['projects'])} Projects across {len(data['categories'])} Categories)",
+    ]
+    for c in data["categories"]:
+        rows = [p for p in data["projects"] if p["category"] == c["id"]]
+        lines += ["", f"### {c['name']} ({len(rows)})"]
+        for p in rows:
+            platforms = "/".join(p["platforms"])
+            stars = f" · {p['stars']:,}★" if isinstance(p.get("stars"), int) else ""
+            lines.append(
+                f"- {p['name']} (https://github.com/{p['repo']}){stars} [{p['license']}] — "
+                f"Replaces/Ports {p['originalProject']}; OS: {platforms}; Install: {p['installMethod']}. {p['breakthrough']}"
+            )
+    return "\n".join(lines) + "\n"
+
+
 def outputs(data, config):
     source = SOURCE.read_bytes().replace(b"\r\n", b"\n")
     settings = json.dumps(config, ensure_ascii=False, indent=2)
+    llms = llms_txt(data, config).encode("utf-8")
     yield "README.md", readme(data, config, False).encode()
     yield "README_ZH.md", readme(data, config, True).encode()
+    yield "llms.txt", llms
+    yield "docs/llms.txt", llms
     yield "docs/data/projects.json", source
     js = ("window.FORKENGERS_DATA = " + source.decode().strip() +
           ";\nwindow.FORKENGERS_CONFIG = " + settings + ";\n")
@@ -142,6 +184,9 @@ def outputs(data, config):
         asset_path = ROOT / "assets" / asset
         if asset_path.is_file():
             yield "docs/assets/" + asset, asset_path.read_bytes()
+    for skill_file in sorted((ROOT / "skills").glob("*/SKILL.md")):
+        rel = skill_file.relative_to(ROOT / "skills").as_posix()
+        yield f".agents/skills/{rel}", skill_file.read_bytes().replace(b"\r\n", b"\n")
     html = (ROOT / "scripts/index.template.html").read_text(encoding="utf-8")
     yield "docs/index.html", html.replace("{{base}}", escape(config["pagesUrl"])).encode()
     yield "docs/.nojekyll", b""

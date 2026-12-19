@@ -6,12 +6,13 @@
 <p align="center">
   <a href="#directory"><img alt="项目" src="https://img.shields.io/badge/Projects-59-22d3ee?style=flat-square"></a>
   <a href="#directory"><img alt="分类" src="https://img.shields.io/badge/Categories-9-8b5cf6?style=flat-square"></a>
+  <a href="./INSTALLATION_ZH.md"><img alt="小白与 Agent 指南" src="https://img.shields.io/badge/Agent_Install-Guide-10b981?style=flat-square"></a>
   <a href="./LICENSE"><img alt="MIT" src="https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square"></a>
   <a href="./CONTRIBUTING.md"><img alt="欢迎贡献" src="https://img.shields.io/badge/PRs-welcome-34d399?style=flat-square"></a>
   <a href="https://meatempire.github.io/forkengers/"><img alt="在线目录" src="https://img.shields.io/badge/Directory-live-22d3ee?style=flat-square"></a>
 </p>
 
-<p align="center"><a href="./README.md">English</a> · <a href="./README_ZH.md">简体中文</a></p>
+<p align="center"><a href="./README.md">English</a> · <a href="./README_ZH.md">简体中文</a> · <a href="./INSTALLATION_ZH.md">小白 3 分钟安装指南</a> · <a href="./CHANGELOG.md">更新日志</a></p>
 
 ## 为什么要做复制者联盟？
 
@@ -37,7 +38,7 @@
 
 ## 🤖 用你的 AI 编程智能体一键安装任意项目
 
-在[在线交互式目录](https://meatempire.github.io/forkengers/)中，每个项目卡片都提供一键 **Agent 安装指引** 按钮，可直接复制适配 **Claude Code、Codex、Cursor、OpenCode 或 Antigravity** 的安全安装提示词；也可以直接复制下方通用模板：
+刚接触 AI Agent 的新手请直接看 **[小白 3 分钟傻瓜式安装指南](./INSTALLATION_ZH.md)**（已原生适配 Claude Code、Codex、Antigravity、Cursor、OpenCode 与 `npx skills add meatempire/forkengers`）。在[在线交互式目录](https://meatempire.github.io/forkengers/)中，每个项目卡片也提供一键 **AI 安装** 按钮，或直接复制下方通用提示词：
 
 ```text
 请先阅读 https://github.com/<owner>/<repo> 的最新 README、许可证和环境依赖，再检查我本机的操作系统、硬件与已安装运行时，给出最安全的安装方案，并在安装依赖或执行脚本前先向我确认。

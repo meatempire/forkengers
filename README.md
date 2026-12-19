@@ -6,12 +6,13 @@
 <p align="center">
   <a href="#directory"><img alt="Projects" src="https://img.shields.io/badge/Projects-59-22d3ee?style=flat-square"></a>
   <a href="#directory"><img alt="Categories" src="https://img.shields.io/badge/Categories-9-8b5cf6?style=flat-square"></a>
+  <a href="./INSTALLATION.md"><img alt="Beginner & Agent Guide" src="https://img.shields.io/badge/Agent_Install-Guide-10b981?style=flat-square"></a>
   <a href="./LICENSE"><img alt="MIT" src="https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square"></a>
   <a href="./CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-34d399?style=flat-square"></a>
   <a href="https://meatempire.github.io/forkengers/"><img alt="Live directory" src="https://img.shields.io/badge/Directory-live-22d3ee?style=flat-square"></a>
 </p>
 
-<p align="center"><a href="./README.md">English</a> · <a href="./README_ZH.md">简体中文</a></p>
+<p align="center"><a href="./README.md">English</a> · <a href="./README_ZH.md">简体中文</a> · <a href="./INSTALLATION.md">Beginner &amp; Agent Setup</a> · <a href="./CHANGELOG.md">Changelog</a></p>
 
 ## Why Forkengers?
 
@@ -37,7 +38,7 @@ A new AI tool ships for one OS, one GPU or one subscription. Then someone ports 
 
 ## 🤖 Install Any Project With Your AI Agent
 
-Every card in the [interactive directory](https://meatempire.github.io/forkengers/) includes a one-click **Agent Install** button that copies a tailored, safety-first prompt for **Claude Code, Codex, Cursor, OpenCode, or Antigravity**. Or paste this template directly:
+New to AI agents? Start with our **[Beginner & Multi-Agent Installation Guide](./INSTALLATION.md)** (supports Claude Code, Codex, Antigravity, Cursor, OpenCode, and `npx skills add meatempire/forkengers`). Every card in the [interactive directory](https://meatempire.github.io/forkengers/) also includes a one-click **Agent install** button:
 
 ```text
 Inspect https://github.com/<owner>/<repo> (latest README, license, and prerequisites). Check my OS, hardware, and installed runtimes, propose the safest installation plan for this project on my machine, and ask before installing dependencies or running scripts.

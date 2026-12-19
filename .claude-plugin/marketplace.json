@@ -1,0 +1,24 @@
+{
+  "name": "forkengers",
+  "owner": {
+    "name": "meatempire",
+    "url": "https://github.com/meatempire"
+  },
+  "metadata": {
+    "description": "Forkengers — Open-source AI replicas, cross-OS/hardware ports, and beginner-safe agent installer skills.",
+    "version": "1.1.0"
+  },
+  "plugins": [
+    {
+      "name": "forkengers",
+      "source": "./",
+      "description": "Discover and safely install 59 verified open-source AI clones, cross-OS/hardware ports, and modular agent plugins.",
+      "version": "1.1.0",
+      "category": "productivity",
+      "skills": [
+        "./skills/forkengers-finder",
+        "./skills/forkengers-installer"
+      ]
+    }
+  ]
+}

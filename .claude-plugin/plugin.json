@@ -1,0 +1,22 @@
+{
+  "name": "forkengers",
+  "version": "1.1.0",
+  "description": "Find and safely install 59 verified open-source AI replicas, cross-OS/hardware ports, and agent plugins tailored to your machine.",
+  "author": {
+    "name": "meatempire",
+    "url": "https://github.com/meatempire"
+  },
+  "homepage": "https://meatempire.github.io/forkengers/",
+  "repository": "https://github.com/meatempire/forkengers",
+  "license": "MIT",
+  "keywords": [
+    "forkengers",
+    "ai-agents",
+    "open-source",
+    "computer-use",
+    "mcp",
+    "agent-skills",
+    "local-llm"
+  ],
+  "skills": "./skills/"
+}

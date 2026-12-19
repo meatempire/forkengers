@@ -1,0 +1,36 @@
+{
+  "name": "forkengers",
+  "version": "1.1.0",
+  "description": "Discover and safely install 59 verified open-source AI replicas, cross-OS/hardware ports, and modular agent plugins.",
+  "author": {
+    "name": "meatempire",
+    "url": "https://github.com/meatempire"
+  },
+  "homepage": "https://meatempire.github.io/forkengers/",
+  "repository": "https://github.com/meatempire/forkengers",
+  "license": "MIT",
+  "keywords": [
+    "forkengers",
+    "ai-agents",
+    "open-source",
+    "cross-platform",
+    "local-llm",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Forkengers",
+    "shortDescription": "Find & safely install open-source AI replicas, cross-OS ports & agent plugins.",
+    "longDescription": "Forkengers matches your OS and hardware to 59 verified open-source AI alternatives (Skydive clones, OpenClaw rewrites, Cowork ports, voice/video mods, MCP plugins) and walks beginners through safe step-by-step installation.",
+    "developerName": "meatempire",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://meatempire.github.io/forkengers/",
+    "brandColor": "#22d3ee",
+    "logo": "./assets/social-preview.png",
+    "defaultPrompt": [
+      "Find a free local alternative to OpenAI Skydive that runs on my machine and help me install it safely.",
+      "Recommend open-source AI tools from Forkengers that work on my OS and hardware."
+    ]
+  }
+}

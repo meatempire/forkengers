@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to **Forkengers** are documented in this file.
+
+## [1.1.0] - 2026-12-19
+
+### Added
+- **Multi-Ecosystem Agent Plugin & Skills Support:**
+  - Canonical portable skills under `skills/forkengers-finder/SKILL.md` and `skills/forkengers-installer/SKILL.md`, automatically mirrored to `.agents/skills/` for zero-drift workspace discovery.
+  - Native plugin manifests for Open Agent Plugins (`plugin.json`), Claude Code (`.claude-plugin/plugin.json` & `.claude-plugin/marketplace.json`), Codex (`.codex-plugin/plugin.json`), and Antigravity (`.antigravity-plugin/plugin.json`).
+  - Root agent entrypoints (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) and auto-generated `llms.txt` / `docs/llms.txt` for zero-install LLM ingestion.
+- **Beginner Onboarding Guides:**
+  - Added bilingual foolproof installation guides ([INSTALLATION.md](./INSTALLATION.md) and [INSTALLATION_ZH.md](./INSTALLATION_ZH.md)) designed for first-time AI agent users alongside 1-click multi-agent plugin commands.
+- **Catalog & Visual Upgrades:**
+  - Expanded verified directory from 44 to **59 live-verified projects across 9 categories**, adding *Voice, Speech & Dictation Ports*, *Image, Video & Low-VRAM Mods*, and *Agent Memory, Gateways & Routers*.
+  - Added per-project `installMethod` and bilingual `agentInstallNotes` plus 1-click **Agent install** prompt buttons and validated deep-link URL filters (`?q=`, `?cat=`, `?lang=`, `?os=`, `?hw=`, `?facets=1`) in the interactive directory.
+  - Added 100% original visual intro assets: `assets/how-it-works.svg` and `assets/directory-demo.gif`.
+
+## [1.0.0] - 2026-12-19
+
+### Added
+- Initial launch of **Forkengers (复制者联盟)** with 44 verified open-source AI replicas, cross-OS/hardware ports, and modular agent plugins spotlighting OpenAI Skydive (`Freefall`, `Opensky`), OpenClaw lightweight rewrites (`PicoClaw`, `ZeroClaw`, `IronClaw`, `NanoBot`, `NanoClaw`), and Claude Cowork clones (`OpenWork`, `Open Cowork`).
+- Single-source-of-truth Python pipeline (`scripts/build_all.py`, `scripts/validate_data.py`, `scripts/sync_stars.py`, `scripts/test_pipeline.py`) generating bilingual READMEs and a zero-dependency GitHub Pages directory (`docs/`).
+- Automated GitHub Actions for PR validation, daily star metadata refresh, and GitHub Pages deployment.

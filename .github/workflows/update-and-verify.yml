@@ -46,7 +46,7 @@ jobs:
       - run: python scripts/build_all.py --check
       - id: commit
         run: |
-          git add data/projects.json data/site_config.json docs README.md README_ZH.md
+          git add data/projects.json data/site_config.json docs README.md README_ZH.md llms.txt .agents/skills
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
