@@ -110,7 +110,7 @@ window.FORKENGERS_DATA = {
         "byok",
         "local-first"
       ],
-      "stars": 30742,
+      "stars": 31519,
       "archived": false,
       "pushedAt": "2026-12-18T07:10:27Z",
       "installMethod": "Python / Git Clone",
@@ -149,7 +149,7 @@ window.FORKENGERS_DATA = {
         "whisper",
         "workflows"
       ],
-      "stars": 5695,
+      "stars": 5835,
       "archived": false,
       "pushedAt": "2026-12-18T13:35:21Z",
       "installMethod": "Desktop Installer / Node.js",
@@ -183,7 +183,7 @@ window.FORKENGERS_DATA = {
         "swift",
         "voice-agent"
       ],
-      "stars": 33,
+      "stars": 34,
       "archived": false,
       "pushedAt": "2026-12-15T19:44:21Z",
       "installMethod": "Swift / Xcode (macOS)",
@@ -221,7 +221,7 @@ window.FORKENGERS_DATA = {
         "on-device",
         "ollama"
       ],
-      "stars": 423,
+      "stars": 427,
       "archived": false,
       "pushedAt": "2026-12-19T00:50:31Z",
       "installMethod": "Python / Ollama",
@@ -260,7 +260,7 @@ window.FORKENGERS_DATA = {
         "ollama",
         "zero-cost"
       ],
-      "stars": 128,
+      "stars": 133,
       "archived": false,
       "pushedAt": "2026-12-19T00:14:16Z",
       "installMethod": "Python / Git Clone",
@@ -299,9 +299,9 @@ window.FORKENGERS_DATA = {
         "skills",
         "local-first"
       ],
-      "stars": 24820,
+      "stars": 24821,
       "archived": false,
-      "pushedAt": "2026-12-18T23:48:36Z",
+      "pushedAt": "2026-12-19T06:06:06Z",
       "installMethod": "Desktop Installer / Node.js",
       "agentInstallNotes": "Check official Releases for Windows/macOS/Linux installers and configure your OpenCode/provider keys.",
       "agentInstallNotesZh": "查看官方 Releases 下载跨平台安装包，完成后接入你的模型供应商或本地服务。",
@@ -373,7 +373,7 @@ window.FORKENGERS_DATA = {
         "saas-tools",
         "plugins"
       ],
-      "stars": 4330,
+      "stars": 4331,
       "archived": false,
       "pushedAt": "2026-05-23T11:52:19Z",
       "installMethod": "Node.js / Electron",
@@ -411,7 +411,7 @@ window.FORKENGERS_DATA = {
         "rust",
         "cross-os"
       ],
-      "stars": 57868,
+      "stars": 57869,
       "archived": false,
       "pushedAt": "2026-12-18T17:32:08Z",
       "installMethod": "CLI / Desktop Installer",
@@ -451,7 +451,7 @@ window.FORKENGERS_DATA = {
         "go",
         "embedded"
       ],
-      "stars": 30220,
+      "stars": 30219,
       "archived": false,
       "pushedAt": "2026-11-26T17:15:31Z",
       "installMethod": "Go Binary / Release",
@@ -489,9 +489,9 @@ window.FORKENGERS_DATA = {
         "modular",
         "zero-overhead"
       ],
-      "stars": 33819,
+      "stars": 33820,
       "archived": false,
-      "pushedAt": "2026-12-19T01:29:59Z",
+      "pushedAt": "2026-12-19T07:08:47Z",
       "installMethod": "Rust / Cargo / Release",
       "agentInstallNotes": "Download a prebuilt release binary or build from source with `cargo build --release`.",
       "agentInstallNotesZh": "下载预编译发行版或使用 `cargo build --release` 从源码编译。",
@@ -526,7 +526,7 @@ window.FORKENGERS_DATA = {
         "wasm-sandbox",
         "rust"
       ],
-      "stars": 12723,
+      "stars": 12722,
       "archived": false,
       "pushedAt": "2026-11-09T17:36:48Z",
       "installMethod": "Rust / Docker / WASM",
@@ -563,9 +563,9 @@ window.FORKENGERS_DATA = {
         "python",
         "research"
       ],
-      "stars": 50859,
+      "stars": 50860,
       "archived": false,
-      "pushedAt": "2026-12-18T18:27:21Z",
+      "pushedAt": "2026-12-19T07:11:01Z",
       "installMethod": "Python / pip",
       "agentInstallNotes": "Install in a fresh Python venv and configure your API key or local OpenAI-compatible endpoint.",
       "agentInstallNotesZh": "在独立 Python 虚拟环境中安装，并配置模型 API Key 或本地兼容接口。",
@@ -599,7 +599,7 @@ window.FORKENGERS_DATA = {
         "container-isolation",
         "minimal"
       ],
-      "stars": 31313,
+      "stars": 31314,
       "archived": false,
       "pushedAt": "2026-12-18T21:30:42Z",
       "installMethod": "Node.js / Docker",
@@ -637,7 +637,7 @@ window.FORKENGERS_DATA = {
         "mcp",
         "python"
       ],
-      "stars": 59116,
+      "stars": 59114,
       "archived": false,
       "pushedAt": "2026-11-02T08:38:21Z",
       "installMethod": "Python / uv or conda",
@@ -675,7 +675,7 @@ window.FORKENGERS_DATA = {
         "privacy",
         "browser-agent"
       ],
-      "stars": 27758,
+      "stars": 27756,
       "archived": false,
       "pushedAt": "2026-12-09T19:42:15Z",
       "installMethod": "Python / Docker",
@@ -712,9 +712,9 @@ window.FORKENGERS_DATA = {
         "open-weights",
         "self-hosted"
       ],
-      "stars": 274283,
+      "stars": 274352,
       "archived": false,
-      "pushedAt": "2026-12-19T01:35:55Z",
+      "pushedAt": "2026-12-19T07:15:18Z",
       "installMethod": "Python / Git Clone",
       "agentInstallNotes": "Set up an isolated Python environment and configure your open-weight or cloud model provider in upstream config.",
       "agentInstallNotesZh": "创建独立 Python 环境，按上游文档配置开源权重模型或云端接口。",
@@ -750,9 +750,9 @@ window.FORKENGERS_DATA = {
         "tui",
         "mcp"
       ],
-      "stars": 234255,
+      "stars": 234310,
       "archived": false,
-      "pushedAt": "2026-12-19T01:35:30Z",
+      "pushedAt": "2026-12-19T07:13:54Z",
       "installMethod": "CLI / Homebrew / npm",
       "agentInstallNotes": "Install via `npm`/`brew`/curl script from upstream README and run `opencode` inside your project directory.",
       "agentInstallNotesZh": "按上游文档用 `npm`/`brew` 或安装脚本安装，在项目根目录运行 `opencode` 即可。",
@@ -787,9 +787,9 @@ window.FORKENGERS_DATA = {
         "sandbox",
         "autonomous"
       ],
-      "stars": 95847,
+      "stars": 95857,
       "archived": false,
-      "pushedAt": "2026-12-19T00:03:54Z",
+      "pushedAt": "2026-12-19T06:50:00Z",
       "installMethod": "Docker / Python",
       "agentInstallNotes": "Requires Docker to launch the sandboxed code-execution runtime; follow upstream `docker run` or CLI instructions.",
       "agentInstallNotesZh": "需安装 Docker 以运行隔离代码执行沙箱，按上游 `docker run` 或 CLI 指引启动。",
@@ -825,7 +825,7 @@ window.FORKENGERS_DATA = {
         "mcp",
         "byok"
       ],
-      "stars": 72258,
+      "stars": 72231,
       "archived": false,
       "pushedAt": "2026-12-18T12:41:03Z",
       "installMethod": "VS Code Extension",
@@ -863,7 +863,7 @@ window.FORKENGERS_DATA = {
         "vscode",
         "local-llm"
       ],
-      "stars": 36701,
+      "stars": 36697,
       "archived": false,
       "pushedAt": "2026-12-09T10:05:43Z",
       "installMethod": "VS Code / JetBrains Plugin",
@@ -901,7 +901,7 @@ window.FORKENGERS_DATA = {
         "cli",
         "byok"
       ],
-      "stars": 50521,
+      "stars": 50525,
       "archived": false,
       "pushedAt": "2026-05-22T14:02:20Z",
       "installMethod": "Python / pipx or uv",
@@ -936,7 +936,7 @@ window.FORKENGERS_DATA = {
         "benchmark",
         "issue-solver"
       ],
-      "stars": 21006,
+      "stars": 21004,
       "archived": false,
       "pushedAt": "2026-12-14T22:56:36Z",
       "installMethod": "Python / Docker",
@@ -975,9 +975,9 @@ window.FORKENGERS_DATA = {
         "cross-platform",
         "workspace"
       ],
-      "stars": 104943,
+      "stars": 105098,
       "archived": false,
-      "pushedAt": "2026-12-19T01:33:16Z",
+      "pushedAt": "2026-12-19T07:14:16Z",
       "installMethod": "Desktop / Node.js",
       "agentInstallNotes": "Check GitHub Releases for desktop builds or clone and run locally via Node.js/pnpm per upstream README.",
       "agentInstallNotesZh": "查看 GitHub Releases 桌面构建，或按上游文档使用 Node.js/pnpm 本地启动。",
@@ -1011,9 +1011,9 @@ window.FORKENGERS_DATA = {
         "sandbox",
         "orchestrator"
       ],
-      "stars": 194539,
+      "stars": 195086,
       "archived": false,
-      "pushedAt": "2026-12-19T01:34:39Z",
+      "pushedAt": "2026-12-19T07:13:21Z",
       "installMethod": "Desktop App / Node.js",
       "agentInstallNotes": "Download the desktop release for your OS and connect your local Git repos and coding agents.",
       "agentInstallNotesZh": "下载对应系统的桌面版，接入本地 Git 仓库与已有编程智能体。",
@@ -1047,7 +1047,7 @@ window.FORKENGERS_DATA = {
         "tdd",
         "workflow"
       ],
-      "stars": 340455,
+      "stars": 340553,
       "archived": false,
       "pushedAt": "2026-12-18T17:52:18Z",
       "installMethod": "Agent Skills Plugin",
@@ -1083,7 +1083,7 @@ window.FORKENGERS_DATA = {
         "grill-me",
         "portable"
       ],
-      "stars": 352078,
+      "stars": 352314,
       "archived": false,
       "pushedAt": "2026-12-18T14:01:40Z",
       "installMethod": "Agent Skills Pack",
@@ -1118,7 +1118,7 @@ window.FORKENGERS_DATA = {
         "standard",
         "plugin"
       ],
-      "stars": 209531,
+      "stars": 209616,
       "archived": false,
       "pushedAt": "2026-12-17T21:38:31Z",
       "installMethod": "Agent Skills Spec",
@@ -1154,7 +1154,7 @@ window.FORKENGERS_DATA = {
         "standard",
         "tools"
       ],
-      "stars": 93001,
+      "stars": 93005,
       "archived": false,
       "pushedAt": "2026-12-18T07:16:32Z",
       "installMethod": "Node.js / npx / Python",
@@ -1190,7 +1190,7 @@ window.FORKENGERS_DATA = {
         "docs",
         "coding-agent"
       ],
-      "stars": 66632,
+      "stars": 66650,
       "archived": false,
       "pushedAt": "2026-12-18T21:17:19Z",
       "installMethod": "MCP Server / npx",
@@ -1227,7 +1227,7 @@ window.FORKENGERS_DATA = {
         "plugin",
         "playwright"
       ],
-      "stars": 123856,
+      "stars": 123866,
       "archived": false,
       "pushedAt": "2026-12-16T19:51:26Z",
       "installMethod": "Python / pip + Playwright",
@@ -1263,7 +1263,7 @@ window.FORKENGERS_DATA = {
         "sdk",
         "plugin"
       ],
-      "stars": 26368,
+      "stars": 26369,
       "archived": false,
       "pushedAt": "2026-12-19T00:18:21Z",
       "installMethod": "Node.js / npm + Playwright",
@@ -1300,7 +1300,7 @@ window.FORKENGERS_DATA = {
         "plugin",
         "web-data"
       ],
-      "stars": 221735,
+      "stars": 221782,
       "archived": false,
       "pushedAt": "2026-12-18T23:07:23Z",
       "installMethod": "Docker Compose / MCP",
@@ -1336,9 +1336,9 @@ window.FORKENGERS_DATA = {
         "coding-agent",
         "middleware"
       ],
-      "stars": 17577,
+      "stars": 17580,
       "archived": false,
-      "pushedAt": "2026-12-19T01:34:58Z",
+      "pushedAt": "2026-12-19T07:11:01Z",
       "installMethod": "CLI / Agent Hook Plugin",
       "agentInstallNotes": "Install via upstream CLI/hook setup to intercept plan approvals in your supported coding agent.",
       "agentInstallNotesZh": "按上游 CLI 或 Hook 指引安装，即可在智能体提交计划时自动弹出可视化批注页。",
@@ -1374,13 +1374,15 @@ window.FORKENGERS_DATA = {
         "claude-motion-clone",
         "ffmpeg"
       ],
-      "stars": 676,
+      "stars": 677,
       "installMethod": "Node.js / npx / MCP",
       "agentInstallNotes": "Requires Node.js >= 22, ffmpeg/ffprobe on PATH, and Chrome for HyperFrames rendering; install via `npm install -g @orkas-ai/video-studio` or run `npx --yes --package=@orkas-ai/video-studio ovs-mcp` (editing/motion need no keys; optional AI media generation uses BYOK).",
       "agentInstallNotesZh": "需 Node.js ≥ 22、系统 PATH 中的 `ffmpeg`/`ffprobe` 以及用于 HyperFrames 渲染的 Chrome；可通过 `npm install -g @orkas-ai/video-studio` 安装或用 `npx --yes --package=@orkas-ai/video-studio ovs-mcp` 启动（剪辑与动效无需 Key，可选 AI 生成镜头按需自带 Key）。",
       "previewImage": "https://opengraph.githubassets.com/1/Orkas-AI/Orkas-VideoStudio",
       "previewKind": "video",
-      "demoUrl": "https://github.com/Orkas-AI/Orkas-VideoStudio#orkasvideostudio"
+      "demoUrl": "https://github.com/Orkas-AI/Orkas-VideoStudio#orkasvideostudio",
+      "archived": false,
+      "pushedAt": "2026-12-13T10:19:50Z"
     },
     {
       "id": "vane-perplexica",
@@ -1412,7 +1414,7 @@ window.FORKENGERS_DATA = {
         "self-hosted",
         "ollama"
       ],
-      "stars": 38577,
+      "stars": 38578,
       "archived": false,
       "pushedAt": "2026-12-01T18:45:16Z",
       "installMethod": "Docker Compose",
@@ -1451,7 +1453,7 @@ window.FORKENGERS_DATA = {
         "podcast",
         "self-hosted"
       ],
-      "stars": 43000,
+      "stars": 43003,
       "archived": false,
       "pushedAt": "2026-12-18T12:52:32Z",
       "installMethod": "Docker Compose / Python",
@@ -1489,7 +1491,7 @@ window.FORKENGERS_DATA = {
         "knowledge-agent",
         "self-hosted"
       ],
-      "stars": 17520,
+      "stars": 17521,
       "archived": false,
       "pushedAt": "2026-12-19T00:34:28Z",
       "installMethod": "Docker Compose / Python",
@@ -1529,9 +1531,9 @@ window.FORKENGERS_DATA = {
         "local-first",
         "mcp"
       ],
-      "stars": 69393,
+      "stars": 69398,
       "archived": false,
-      "pushedAt": "2026-12-19T01:23:43Z",
+      "pushedAt": "2026-12-19T05:54:02Z",
       "installMethod": "Desktop App / Docker",
       "agentInstallNotes": "Download the native Windows/macOS/Linux desktop installer or run the official Docker image.",
       "agentInstallNotesZh": "下载原生桌面安装包或运行官方 Docker 镜像，即可开箱体验本地 RAG 与 MCP 智能体。",
@@ -1568,7 +1570,7 @@ window.FORKENGERS_DATA = {
         "app-builder",
         "byok"
       ],
-      "stars": 20221,
+      "stars": 20222,
       "archived": false,
       "pushedAt": "2026-12-04T22:45:46Z",
       "installMethod": "Node.js / pnpm or Docker",
@@ -1606,7 +1608,7 @@ window.FORKENGERS_DATA = {
         "app-builder",
         "desktop"
       ],
-      "stars": 22614,
+      "stars": 22617,
       "archived": false,
       "pushedAt": "2026-12-17T03:23:13Z",
       "installMethod": "Desktop App (macOS/Win/Linux)",
@@ -1650,9 +1652,9 @@ window.FORKENGERS_DATA = {
         "rocm",
         "cpu-inference"
       ],
-      "stars": 139769,
+      "stars": 139800,
       "archived": false,
-      "pushedAt": "2026-12-19T01:34:27Z",
+      "pushedAt": "2026-12-19T07:10:32Z",
       "installMethod": "CMake / Homebrew / Release",
       "agentInstallNotes": "Install via `brew`/`winget`/prebuilt release binaries or compile with CMake for CUDA/ROCm/Vulkan/Metal.",
       "agentInstallNotesZh": "可通过 `brew`/`winget`/预编译包安装，或用 CMake 启用 CUDA/ROCm/Vulkan/Metal 加速编译。",
@@ -1721,7 +1723,7 @@ window.FORKENGERS_DATA = {
         "cluster",
         "mlx"
       ],
-      "stars": 48864,
+      "stars": 48863,
       "archived": false,
       "pushedAt": "2026-11-06T22:00:57Z",
       "installMethod": "Python / Git Clone",
@@ -1759,7 +1761,7 @@ window.FORKENGERS_DATA = {
         "offline",
         "gguf"
       ],
-      "stars": 10504,
+      "stars": 10512,
       "archived": false,
       "pushedAt": "2026-12-18T20:03:09Z",
       "installMethod": "iOS App Store / Android APK",
@@ -1802,7 +1804,7 @@ window.FORKENGERS_DATA = {
         "ggml",
         "hardware-port"
       ],
-      "stars": 56235,
+      "stars": 56246,
       "installMethod": "CMake / Homebrew",
       "agentInstallNotes": "Build with CMake using the matching hardware flag (Metal, CUDA, Vulkan, or CPU) and download a GGML Whisper model file.",
       "agentInstallNotesZh": "使用 CMake 按本机硬件开启对应后端（Metal/CUDA/Vulkan/CPU）编译，并下载所需 GGML 语音模型文件。",
@@ -1841,7 +1843,7 @@ window.FORKENGERS_DATA = {
         "cross-os",
         "privacy"
       ],
-      "stars": 43116,
+      "stars": 43128,
       "installMethod": "Desktop Release / Cargo",
       "agentInstallNotes": "Prefer the official GitHub Release installer for your OS; check microphone and accessibility permissions after install.",
       "agentInstallNotesZh": "优先下载对应系统的官方 Release 安装包，安装后按需授予麦克风与辅助功能权限。",
@@ -1879,7 +1881,7 @@ window.FORKENGERS_DATA = {
         "voice-cloning",
         "local-first"
       ],
-      "stars": 28936,
+      "stars": 28941,
       "installMethod": "Python / pip",
       "agentInstallNotes": "Upstream tests on Debian 11 Linux (Windows/macOS via community Python setups); create an isolated venv matching PyTorch before installing `chatterbox-tts`.",
       "agentInstallNotesZh": "上游官方基于 Debian 11 Linux 测试（Windows/macOS 需社区 Python 环境适配）；请先创建独立虚拟环境并匹配 PyTorch 版本后再安装 `chatterbox-tts`。",
@@ -1917,7 +1919,7 @@ window.FORKENGERS_DATA = {
         "cpu-inference",
         "offline"
       ],
-      "stars": 10895,
+      "stars": 10898,
       "installMethod": "Python / pip",
       "agentInstallNotes": "Install in a clean Python venv and check whether `espeak-ng` is needed on your OS for phonemization.",
       "agentInstallNotesZh": "在独立 Python 环境中安装，并根据操作系统检查是否需要安装 `espeak-ng` 音素依赖。",
@@ -1954,7 +1956,7 @@ window.FORKENGERS_DATA = {
         "wake-word",
         "local-first"
       ],
-      "stars": 10286,
+      "stars": 10287,
       "installMethod": "Python / pip",
       "agentInstallNotes": "Check PortAudio / PyAudio system prerequisites for your OS and verify GPU vs CPU backend for `faster-whisper`.",
       "agentInstallNotesZh": "先核查系统 PortAudio / PyAudio 音频依赖，并确认 `faster-whisper` 选用 GPU 或 CPU 推理后端。",
@@ -1993,12 +1995,12 @@ window.FORKENGERS_DATA = {
         "low-vram",
         "video-ai"
       ],
-      "stars": 151939,
+      "stars": 151966,
       "installMethod": "Desktop App / Python",
       "agentInstallNotes": "Check official Desktop installer vs git clone + venv; match PyTorch wheel to your exact GPU backend (CUDA/ROCm/MPS).",
       "agentInstallNotesZh": "可根据系统选择官方桌面版或源码虚拟环境安装，并按本机显卡类型（CUDA/ROCm/MPS）安装对应 PyTorch。",
       "archived": false,
-      "pushedAt": "2026-12-19T01:21:17Z",
+      "pushedAt": "2026-12-19T06:05:35Z",
       "previewImage": "https://github.com/user-attachments/assets/59232d56-277e-4144-9a77-9fc972925874",
       "previewKind": "screenshot"
     },
@@ -2029,7 +2031,7 @@ window.FORKENGERS_DATA = {
         "sora-clone",
         "optimization"
       ],
-      "stars": 17487,
+      "stars": 17486,
       "installMethod": "Git Clone / Python",
       "agentInstallNotes": "Verify NVIDIA GPU architecture (RTX 30/40/50 series) and install upstream PyTorch + CUDA dependencies in a fresh venv.",
       "agentInstallNotesZh": "先核查本机 NVIDIA 显卡架构（RTX 30/40/50 系列）及显存，在独立虚拟环境中安装上游指定的 PyTorch 与 CUDA 依赖。",
@@ -2067,12 +2069,12 @@ window.FORKENGERS_DATA = {
         "local-first",
         "creative-ai"
       ],
-      "stars": 29381,
+      "stars": 29383,
       "installMethod": "Launcher / Python",
       "agentInstallNotes": "Use the official Invoke Community Launcher or isolated Python install; verify available disk space for base image models.",
       "agentInstallNotesZh": "推荐使用官方启动器或独立 Python 环境安装，并提前预留足够磁盘空间用于存放模型权重。",
       "archived": false,
-      "pushedAt": "2026-12-18T19:26:35Z",
+      "pushedAt": "2026-12-19T04:07:31Z",
       "previewImage": "https://raw.githubusercontent.com/invoke-ai/InvokeAI/main/.github/readme/hero.webp",
       "previewKind": "screenshot"
     },
@@ -2144,12 +2146,12 @@ window.FORKENGERS_DATA = {
         "cpu-inference",
         "image-gen"
       ],
-      "stars": 8378,
+      "stars": 8380,
       "installMethod": "CMake / Release Binary",
       "agentInstallNotes": "Download a prebuilt release binary for your backend (Vulkan/Metal/CUDA/CPU) or compile via CMake per upstream README.",
       "agentInstallNotesZh": "按本机后端（Vulkan/Metal/CUDA/CPU）下载预编译二进制或参照上游文档使用 CMake 编译。",
       "archived": false,
-      "pushedAt": "2026-12-18T16:44:08Z",
+      "pushedAt": "2026-12-19T07:11:59Z",
       "previewImage": "https://opengraph.githubassets.com/1/leejet/stable-diffusion.cpp",
       "previewKind": "og"
     },
@@ -2183,12 +2185,12 @@ window.FORKENGERS_DATA = {
         "openai-compatible",
         "cross-os"
       ],
-      "stars": 190656,
+      "stars": 190669,
       "installMethod": "Official Installer / CLI",
       "agentInstallNotes": "Install via the official OS installer or `brew`/`winget`, start the daemon, and pull a model sized for your RAM/VRAM.",
       "agentInstallNotesZh": "通过官方安装包或 `brew`/`winget` 安装后启动服务，并按本机内存/显存拉取合适尺寸的开源模型。",
       "archived": false,
-      "pushedAt": "2026-12-19T00:16:17Z",
+      "pushedAt": "2026-12-19T07:10:40Z",
       "previewImage": "https://github.com/ollama/ollama/assets/3325447/0d0b44e2-8f4a-4e99-9b52-a5c1c741c8f7",
       "previewKind": "screenshot"
     },
@@ -2219,12 +2221,12 @@ window.FORKENGERS_DATA = {
         "openai-compatible",
         "hardware-port"
       ],
-      "stars": 99117,
+      "stars": 99127,
       "installMethod": "Python / Docker",
       "agentInstallNotes": "Best deployed on Linux (or Docker/WSL2 on Windows); verify GPU driver and CUDA/ROCm version before installing.",
       "agentInstallNotesZh": "推荐在 Linux（或 Windows 的 Docker/WSL2）部署，安装前请核对显卡驱动与 CUDA/ROCm 版本。",
       "archived": false,
-      "pushedAt": "2026-12-19T01:28:28Z",
+      "pushedAt": "2026-12-19T06:48:24Z",
       "previewImage": "https://opengraph.githubassets.com/1/vllm-project/vllm",
       "previewKind": "og"
     },
@@ -2256,7 +2258,7 @@ window.FORKENGERS_DATA = {
         "self-hosted",
         "plugin"
       ],
-      "stars": 70691,
+      "stars": 70699,
       "installMethod": "Python / pip / Docker",
       "agentInstallNotes": "Install `mem0ai` in an isolated Python venv and configure your preferred local (Ollama/Qdrant) or cloud LLM/vector backend.",
       "agentInstallNotesZh": "在独立 Python 虚拟环境中安装 `mem0ai`，按需配置本地（Ollama/Qdrant）或云端模型与向量库后端。",
@@ -2295,12 +2297,12 @@ window.FORKENGERS_DATA = {
         "mcp",
         "byok"
       ],
-      "stars": 48358,
+      "stars": 48371,
       "installMethod": "Docker Compose",
       "agentInstallNotes": "Use upstream `docker compose` setup, copy `.env.example` to `.env`, and configure your chosen API keys or Ollama endpoint.",
       "agentInstallNotesZh": "按上游 `docker compose` 方式部署，从 `.env.example` 复制生成 `.env` 并填入 API Key 或本地 Ollama 地址。",
       "archived": false,
-      "pushedAt": "2026-12-19T01:32:34Z",
+      "pushedAt": "2026-12-19T04:37:43Z",
       "previewImage": "https://opengraph.githubassets.com/1/LibreChat-AI/LibreChat",
       "previewKind": "og"
     },
@@ -2332,7 +2334,7 @@ window.FORKENGERS_DATA = {
         "mcp",
         "self-hosted"
       ],
-      "stars": 33667,
+      "stars": 33674,
       "installMethod": "Python / Docker / MCP",
       "agentInstallNotes": "Requires a graph database backend (such as Neo4j or FalkorDB via Docker) alongside the `graphiti-core` Python package or MCP server.",
       "agentInstallNotesZh": "需配合图数据库后端（如 Docker 启动 Neo4j 或 FalkorDB）以及 `graphiti-core` Python 包或 MCP 服务使用。",
