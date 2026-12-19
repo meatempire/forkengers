@@ -70,6 +70,17 @@
     <noscript>Please enable JavaScript to explore the directory. 请启用 JavaScript 以浏览目录。</noscript>
   </main>
   <footer class="wrap"><strong>Forkengers</strong><span data-text="note"></span></footer>
+  <dialog id="lightbox" aria-labelledby="lb-title">
+    <div class="lb-head">
+      <div><h3 id="lb-title"></h3><span id="lb-credit"></span></div>
+      <button id="lb-close" type="button" aria-label="Close preview">✕</button>
+    </div>
+    <img id="lb-img" alt="">
+    <div class="lb-foot">
+      <a id="lb-repo" target="_blank" rel="noopener">GitHub ↗</a>
+      <button id="lb-agent" type="button" class="agent-btn"></button>
+    </div>
+  </dialog>
   <div id="toast" role="status"></div>
 </body>
 </html>

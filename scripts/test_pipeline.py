@@ -57,6 +57,16 @@ class CatalogValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "agentInstallNotesZh"):
             validate_data.validate(mutated)
 
+    def test_invalid_preview_fields_rejected(self):
+        mutated = copy.deepcopy(self.catalog)
+        mutated["projects"][0]["previewImage"] = "http://insecure.example/img.png"
+        with self.assertRaisesRegex(ValueError, "previewImage"):
+            validate_data.validate(mutated)
+        mutated2 = copy.deepcopy(self.catalog)
+        mutated2["projects"][0]["previewKind"] = "video"
+        with self.assertRaisesRegex(ValueError, "previewKind"):
+            validate_data.validate(mutated2)
+
 
 class BuildGeneratorTests(unittest.TestCase):
     def test_configure_derives_https_pages_url(self):

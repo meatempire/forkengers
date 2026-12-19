@@ -26,6 +26,25 @@
   <img src="./assets/directory-demo.gif" width="840" alt="Forkengers Interactive Directory Preview">
 </p>
 
+## 🎬 实战效果一览：核心项目真实动图与界面
+
+_以下画面均直接外链各开源项目官方仓库自带的演示动图/界面截图（本仓库不二次打包分发第三方素材）。在[在线交互目录](https://meatempire.github.io/forkengers/)中，全部 59 张卡片均支持预览与点击放大查看。_
+
+<table>
+  <tr>
+    <td align="center" width="50%"><a href="https://github.com/walidboulanouar/freefall"><img src="https://raw.githubusercontent.com/walidboulanouar/freefall/main/assets/freefall-hook-talk-small.gif" width="420" alt="Freefall official demo"></a><br><strong>Freefall</strong> — OpenAI Skydive 复刻（语音 + 屏幕操控 + MCP）</td>
+    <td align="center" width="50%"><a href="https://github.com/saadkamal/opensky"><img src="https://raw.githubusercontent.com/saadkamal/opensky/main/docs/demo/opensky.gif" width="420" alt="Opensky official demo"></a><br><strong>Opensky</strong> — 跨平台 Skydive 复刻（Win/Linux/Mac + 界面编号操控）</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="https://github.com/pingdotgg/t3code"><img src="https://raw.githubusercontent.com/pingdotgg/t3code/main/.github/readme/hero.webp" width="420" alt="T3 Code official UI"></a><br><strong>T3 Code</strong> — 跨桌面/网页/移动端多智能体统一工作台</td>
+    <td align="center" width="50%"><a href="https://github.com/sipeed/picoclaw"><img src="https://raw.githubusercontent.com/sipeed/picoclaw/main/assets/picoclaw_mem.gif" width="420" alt="PicoClaw official demo"></a><br><strong>PicoClaw</strong> — OpenClaw Go 轻量移植（<10MB 内存跑开发板）</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="https://github.com/anomalyco/opencode"><img src="https://raw.githubusercontent.com/anomalyco/opencode/dev/services/site/public/v1/docs/assets/lander/screenshot.png" width="420" alt="OpenCode official UI"></a><br><strong>OpenCode</strong> — 开源终端/桌面编程智能体（支持 75+ 模型）</td>
+    <td align="center" width="50%"><a href="https://github.com/Comfy-Org/ComfyUI"><img src="https://github.com/user-attachments/assets/59232d56-277e-4144-9a77-9fc972925874" width="420" alt="ComfyUI official UI"></a><br><strong>ComfyUI</strong> — 模块化本地图/视频节点工作室（低显存调度）</td>
+  </tr>
+</table>
+
 ## 焦点：Skydive 效应（Freefall 与 Opensky）
 
 **OpenAI Skydive →** [Freefall](https://github.com/walidboulanouar/freefall) 在 macOS（含 Windows/Linux 预览版）上把语音和屏幕控制接到 MCP，支持先预演再执行。[Opensky](https://github.com/saadkamal/opensky) 给屏幕控件编号、支持录制宏，并原生跨 Windows、Linux 与 macOS 兼容本地 Ollama。

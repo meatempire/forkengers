@@ -47,7 +47,10 @@ def validate(data):
                 continue
             fields(row, "repo category originalProject originalLimitation originalLimitationZh "
                    "breakthrough breakthroughZh language license installMethod "
-                   "agentInstallNotes agentInstallNotesZh", path)
+                   "agentInstallNotes agentInstallNotesZh previewImage previewKind", path)
+            require(row["previewImage"].startswith("https://"), f"{path}.previewImage: expected https:// URL")
+            require(row["previewKind"] in {"gif", "screenshot", "og"},
+                    f"{path}.previewKind: expected gif, screenshot, or og")
             repo = row["repo"].casefold()
             require(REPO.fullmatch(row["repo"]) and not {".", ".."}.intersection(repo.split("/")),
                     f"{path}.repo: expected owner/repo")

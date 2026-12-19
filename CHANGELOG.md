@@ -2,6 +2,14 @@
 
 All notable changes to **Forkengers** are documented in this file.
 
+## [1.2.0] - 2026-12-19
+
+### Added
+- **Per-Project Official Visual Previews (Zero Redistribution):**
+  - Added live-verified `previewImage` and `previewKind` (`gif` / `screenshot` / `og`) to all 59 projects in `data/projects.json` — covering 8 official animated GIF/WebP demos (`Freefall`, `Opensky`, `Localdive`, `openSkydive`, `PicoClaw`, `NanoBot`, `Dyad`, `Graphiti`), 28 official UI screenshots (`T3 Code`, `OpenWork`, `OpenCode`, `OpenHands`, `ComfyUI`, `FramePack`, `exo`, `PocketPal AI`, etc.), and 23 GitHub OpenGraph preview cards, hotlinked directly from upstream repos with graceful fallback.
+  - Added 16:9 visual preview headers (`GIF DEMO` / `UI PREVIEW` / `GITHUB CARD` badges) and an accessible click-to-zoom Lightbox (`<dialog>`) with upstream attribution on every card in the interactive directory (`docs/`).
+  - Added a **Visual Showcase** 2×3 gallery near the top of `README.md` and `README_ZH.md` showing flagship Forkengers in action.
+
 ## [1.1.0] - 2026-12-19
 
 ### Added

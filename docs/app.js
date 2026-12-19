@@ -22,6 +22,9 @@ const labels = {
   origin: ["Replaces / ports", "对照工具"], lock: ["Lock-in", "原有限制"], unlock: ["Breakthrough", "突破点"],
   install: ["Agent install", "AI 安装"], installCopied: ["Agent install prompt copied — paste into Claude Code / Codex / Cursor", "已复制 Agent 安装指令 — 直接粘贴到 Claude Code / Codex / Cursor"],
   setup: ["Install", "安装方式"],
+  gif: ["GIF DEMO", "实战动图"], screenshot: ["UI PREVIEW", "界面预览"], og: ["GITHUB CARD", "仓库卡片"],
+  zoom: ["Expand preview", "放大预览"], credit: ["Official preview from", "官方预览出自"],
+  openRepo: ["Open on GitHub ↗", "前往 GitHub 查看 ↗"],
   copy: ["git clone", "克隆"], copied: ["Clone command copied", "已复制克隆命令"],
   manual: ["Copy this command", "请复制此命令"], archived: ["Archived", "已归档"],
   starLink: ["View stars on GitHub", "在 GitHub 查看星标"], star: ["stars", "个星标"],
@@ -89,9 +92,16 @@ function translate() {
 
 function card(p) {
   const repo = "https://github.com/" + p.repo;
+  const og = "https://opengraph.githubassets.com/1/" + p.repo;
+  const img = p.previewImage || og;
+  const kind = p.previewKind || "og";
   const count = p.stars === null ? t("starLink") : `${p.stars} ${t("star")} · ${starsSyncedAt || ""}`;
   const pills = values => values.map(v => `<span>${esc(v)}</span>`).join("");
   return `<article>
+    <button type="button" class="preview-btn" data-preview="${p.id}" aria-label="${t("zoom")} · ${esc(p.name)}">
+      <img src="${esc(img)}" data-fallback="${esc(og)}" alt="${esc(p.name)} preview" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+      <span class="preview-badge kind-${esc(kind)}">${t(kind)}</span>
+    </button>
     <div class="project">
       <h3><a href="${repo}" target="_blank" rel="noopener">${esc(p.name)} <small>↗</small></a></h3>
       <a href="${repo}/stargazers" class="stars" target="_blank" rel="noopener" title="${esc(count)}" aria-label="${esc(count)}">
@@ -143,6 +153,15 @@ function render() {
       `<button data-index="${i}" aria-pressed="${selected.has(v)}">${esc(v)}</button>`).join("");
   }
   $("#cards").innerHTML = rows.map(card).join("");
+  $("#cards").querySelectorAll("img[data-fallback]").forEach(el => {
+    el.onerror = () => {
+      if (el.src !== el.dataset.fallback) {
+        el.src = el.dataset.fallback;
+      } else {
+        el.onerror = null;
+      }
+    };
+  });
   $("#empty").hidden = !!rows.length;
 }
 
@@ -204,7 +223,51 @@ function showToast(msg) {
   clearTimeout(timer);
   timer = setTimeout(() => $("#toast").textContent = "", 3200);
 }
+let activePreviewId = "";
+const lightbox = $("#lightbox");
+function openLightbox(id) {
+  const p = find(id);
+  if (!p || !lightbox) return;
+  activePreviewId = id;
+  const repo = "https://github.com/" + p.repo;
+  const og = "https://opengraph.githubassets.com/1/" + p.repo;
+  $("#lb-title").textContent = p.name;
+  $("#lb-credit").textContent = `${t("credit")} ${p.repo}`;
+  const img = $("#lb-img");
+  img.alt = `${p.name} official preview`;
+  img.referrerPolicy = "no-referrer";
+  img.onerror = () => {
+    if (img.src !== og) img.src = og;
+    else img.onerror = null;
+  };
+  img.src = p.previewImage || og;
+  $("#lb-repo").href = repo;
+  $("#lb-repo").textContent = t("openRepo");
+  $("#lb-agent").textContent = t("install");
+  lightbox.showModal();
+}
+if (lightbox) {
+  $("#lb-close").onclick = () => lightbox.close();
+  lightbox.onclick = event => { if (event.target === lightbox) lightbox.close(); };
+  $("#lb-agent").onclick = async () => {
+    const p = find(activePreviewId);
+    if (!p) return;
+    const promptText = agentPrompt(p);
+    try {
+      await navigator.clipboard.writeText(promptText);
+      showToast(t("installCopied"));
+    } catch {
+      window.prompt(t("manual"), promptText);
+    }
+  };
+}
+
 $("#cards").onclick = async event => {
+  const previewBtn = event.target.closest("[data-preview]");
+  if (previewBtn) {
+    openLightbox(previewBtn.dataset.preview);
+    return;
+  }
   const agentBtn = event.target.closest("[data-agent]");
   if (agentBtn) {
     const promptText = agentPrompt(find(agentBtn.dataset.agent));

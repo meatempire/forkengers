@@ -26,6 +26,25 @@ A new AI tool ships for one OS, one GPU or one subscription. Then someone ports 
   <img src="./assets/directory-demo.gif" width="840" alt="Forkengers Interactive Directory Preview">
 </p>
 
+## 🎬 Visual Showcase: See Flagship Forkengers in Action
+
+_All previews link directly to each open-source project's official GitHub repository (no third-party media is redistributed here). Every card in the [interactive directory](https://meatempire.github.io/forkengers/) includes a zoomable preview._
+
+<table>
+  <tr>
+    <td align="center" width="50%"><a href="https://github.com/walidboulanouar/freefall"><img src="https://raw.githubusercontent.com/walidboulanouar/freefall/main/assets/freefall-hook-talk-small.gif" width="420" alt="Freefall official demo"></a><br><strong>Freefall</strong> — OpenAI Skydive replica (Voice + Screen + MCP)</td>
+    <td align="center" width="50%"><a href="https://github.com/saadkamal/opensky"><img src="https://raw.githubusercontent.com/saadkamal/opensky/main/docs/demo/opensky.gif" width="420" alt="Opensky official demo"></a><br><strong>Opensky</strong> — Cross-OS Skydive replica (Win/Linux/Mac + numbered UI)</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="https://github.com/pingdotgg/t3code"><img src="https://raw.githubusercontent.com/pingdotgg/t3code/main/.github/readme/hero.webp" width="420" alt="T3 Code official UI"></a><br><strong>T3 Code</strong> — Unified multi-agent desktop, web & mobile workspace</td>
+    <td align="center" width="50%"><a href="https://github.com/sipeed/picoclaw"><img src="https://raw.githubusercontent.com/sipeed/picoclaw/main/assets/picoclaw_mem.gif" width="420" alt="PicoClaw official demo"></a><br><strong>PicoClaw</strong> — OpenClaw Go port (<10MB RAM on edge boards)</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="https://github.com/anomalyco/opencode"><img src="https://raw.githubusercontent.com/anomalyco/opencode/dev/services/site/public/v1/docs/assets/lander/screenshot.png" width="420" alt="OpenCode official UI"></a><br><strong>OpenCode</strong> — Open-source terminal & desktop coding agent (75+ LLMs)</td>
+    <td align="center" width="50%"><a href="https://github.com/Comfy-Org/ComfyUI"><img src="https://github.com/user-attachments/assets/59232d56-277e-4144-9a77-9fc972925874" width="420" alt="ComfyUI official UI"></a><br><strong>ComfyUI</strong> — Modular local image & video studio with low-VRAM offloading</td>
+  </tr>
+</table>
+
 ## Spotlight: The Skydive Effect (Freefall & Opensky)
 
 **OpenAI Skydive →** [Freefall](https://github.com/walidboulanouar/freefall) pairs voice and screen control with a dry run and an MCP server on macOS (with Windows/Linux previews). [Opensky](https://github.com/saadkamal/opensky) numbers on-screen controls, records macros, and runs natively across Windows, Linux, and macOS with local Ollama.
