@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <a href="#directory"><img alt="Projects" src="https://img.shields.io/badge/Projects-59-22d3ee?style=flat-square"></a>
+  <a href="#directory"><img alt="Projects" src="https://img.shields.io/badge/Projects-60-22d3ee?style=flat-square"></a>
   <a href="#directory"><img alt="Categories" src="https://img.shields.io/badge/Categories-9-8b5cf6?style=flat-square"></a>
   <a href="./INSTALLATION.md"><img alt="Beginner & Agent Guide" src="https://img.shields.io/badge/Agent_Install-Guide-10b981?style=flat-square"></a>
   <a href="./LICENSE"><img alt="MIT" src="https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square"></a>
@@ -75,7 +75,7 @@ Every single project below has its own **ready-to-copy 1-sentence Agent Install 
 | [🖥️ Desktop &amp; Computer-Use Replicas](#desktop-agents) | Open-source clones and cross-OS ports of proprietary screen-control and desktop operator agents like OpenAI Skydive and Claude Cowork. | 9 |
 | [🤖 Personal &amp; Autonomous Agent Rewrites](#personal-agents) | Ultra-lightweight rewrites, edge/embedded ports, and security-hardened forks of viral autonomous agents like OpenClaw and Manus. | 8 |
 | [⚡ Coding Agent &amp; AI Workspace Clones](#coding-agents) | Open-source rivals and multi-agent orchestrators breaking vendor lock-in from Claude Code, Cursor, and Devin. | 8 |
-| [🧩 Agent Plugins, Skills &amp; Middleware](#agent-plugins) | Portable agent skills, MCP tool servers, browser engines, and plan-review interceptors that supercharge any AI agent across platforms. | 9 |
+| [🧩 Agent Plugins, Skills &amp; Middleware](#agent-plugins) | Portable agent skills, MCP tool servers, browser engines, and plan-review interceptors that supercharge any AI agent across platforms. | 10 |
 | [🚀 AI Product Open-Source Clones](#ai-apps) | Self-hostable, BYOK, and local-first replicas of breakout AI apps such as Perplexity, NotebookLM, Lovable, and v0. | 6 |
 | [🔧 Cross-Hardware &amp; Edge AI Ports](#hardware-ports) | Community-driven runtimes and ports liberating AI models from NVIDIA-only constraints to Apple Silicon MLX, AMD ROCm, Vulkan, CPU, and mobile. | 4 |
 | [🎙️ Voice, Speech &amp; Dictation Ports](#voice-audio) | Offline, cross-OS open-source alternatives to ElevenLabs, OpenAI Realtime Voice, and macOS-only dictation apps. | 5 |
@@ -306,9 +306,10 @@ Safely install Orca (https://github.com/stablyai/orca) on my machine: read its l
 | [Stagehand](https://github.com/browserbase/stagehand) | **Brittle Automation Scripts &amp; Closed Web Agents**<br>Pure CSS selectors break on UI updates while pure cloud agents lack code control | Open-source AI browser SDK built on Playwright combining natural-language `act`/`extract`/`observe` primitives with deterministic code. | Windows · macOS · Linux<br>Cross-Platform | [Node.js / npm + Playwright](https://github.com/browserbase/stagehand#readme)<br>[🤖 Prompt](#install-stagehand) | ![Stars](https://img.shields.io/github/stars/browserbase/stagehand?style=flat-square&color=22d3ee&label=) |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) | **Proprietary Web Search &amp; Extraction Pipelines**<br>Agents choke on JS-heavy HTML pages and anti-scrape bloat | Self-hostable web-to-Markdown crawler, search API, and MCP plugin delivering clean LLM-ready context from any website. | Linux · macOS · Windows<br>x86_64 · ARM | [Docker Compose / MCP](https://github.com/firecrawl/firecrawl#readme)<br>[🤖 Prompt](#install-firecrawl) | ![Stars](https://img.shields.io/github/stars/firecrawl/firecrawl?style=flat-square&color=22d3ee&label=) |
 | [Plannotator](https://github.com/backnotprop/plannotator) | **Opaque Terminal Plan Approvals**<br>Reviewing long agent plans and diffs inside raw terminal scrollback is error-prone | Open-source interceptor plugin popping up a visual web UI to annotate, critique, and approve coding-agent plans and diffs before execution. | macOS · Windows · Linux<br>Cross-Platform | [CLI / Agent Hook Plugin](https://github.com/backnotprop/plannotator#readme)<br>[🤖 Prompt](#install-plannotator) | ![Stars](https://img.shields.io/github/stars/backnotprop/plannotator?style=flat-square&color=22d3ee&label=) |
+| [OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio) | **Claude Motion / CapCut**<br>Claude Motion is gated to Claude Team/Enterprise plans and closed video editors require subscriptions | MIT-licensed local-first video CLI, SKILL.md pack, and stdio MCP server letting Claude Code, Codex, or Cursor build HTML/CSS motion graphics (via HyperFrames) and edit footage with FFmpeg locally—no Team plan or API keys needed for editing/motion. | macOS · Windows · Linux<br>Cross-Platform · CPU | [Node.js / npx / MCP](https://github.com/Orkas-AI/Orkas-VideoStudio#readme)<br>[🤖 Prompt](#install-orkas-videostudio) | ![Stars](https://img.shields.io/github/stars/Orkas-AI/Orkas-VideoStudio?style=flat-square&color=22d3ee&label=) |
 
 <details>
-<summary><strong>🤖 Copy 1-sentence Agent Install Prompts — Agent Plugins, Skills & Middleware (9 projects)</strong></summary>
+<summary><strong>🤖 Copy 1-sentence Agent Install Prompts — Agent Plugins, Skills & Middleware (10 projects)</strong></summary>
 
 <a id="install-superpowers"></a>
 **Superpowers** (`Agent Skills Plugin`)
@@ -362,6 +363,12 @@ Safely install Firecrawl (https://github.com/firecrawl/firecrawl) on my machine:
 **Plannotator** (`CLI / Agent Hook Plugin`)
 ```text
 Safely install Plannotator (https://github.com/backnotprop/plannotator) on my machine: read its latest README and MIT license first, check my OS/hardware (supports macOS/Windows/Linux), follow its setup notes (CLI / Agent Hook Plugin: Install via upstream CLI/hook setup to intercept plan approvals in your supported coding agent.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-orkas-videostudio"></a>
+**OrkasVideoStudio** (`Node.js / npx / MCP`)
+```text
+Safely install OrkasVideoStudio (https://github.com/Orkas-AI/Orkas-VideoStudio) on my machine: read its latest README and MIT license first, check my OS/hardware (supports macOS/Windows/Linux), follow its setup notes (Node.js / npx / MCP: Requires Node.js >= 22, ffmpeg/ffprobe on PATH, and Chrome for HyperFrames rendering; install via `npm install -g @orkas-ai/video-studio` or run `npx --yes --package=@orkas-ai/video-studio ovs-mcp` (editing/motion need no keys; optional AI media generation uses BYOK).), propose an isolated install plan, and confirm before installing dependencies or running scripts.
 ```
 
 </details>

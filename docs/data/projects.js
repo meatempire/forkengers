@@ -1346,6 +1346,42 @@ window.FORKENGERS_DATA = {
       "previewKind": "screenshot"
     },
     {
+      "id": "orkas-videostudio",
+      "name": "OrkasVideoStudio",
+      "repo": "Orkas-AI/Orkas-VideoStudio",
+      "category": "agent-plugins",
+      "featured": false,
+      "originalProject": "Claude Motion / CapCut",
+      "originalLimitation": "Claude Motion is gated to Claude Team/Enterprise plans and closed video editors require subscriptions",
+      "originalLimitationZh": "Claude Motion 仅限 Claude Team/Enterprise 套餐，传统云端视频平台多为闭源订阅制",
+      "breakthrough": "MIT-licensed local-first video CLI, SKILL.md pack, and stdio MCP server letting Claude Code, Codex, or Cursor build HTML/CSS motion graphics (via HyperFrames) and edit footage with FFmpeg locally—no Team plan or API keys needed for editing/motion.",
+      "breakthroughZh": "MIT 开源本地优先视频 CLI、`SKILL.md` 技能包与 stdio MCP 服务，让 Claude Code、Codex 或 Cursor 直接本地制作 HTML/CSS 动态图形并用 FFmpeg 剪辑素材，基础剪辑与动效无需 Team 套餐或额外 API Key。",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "hardware": [
+        "Cross-Platform",
+        "CPU"
+      ],
+      "language": "TypeScript",
+      "license": "MIT",
+      "tags": [
+        "mcp",
+        "agent-skills",
+        "video-editor",
+        "claude-motion-clone",
+        "ffmpeg"
+      ],
+      "stars": 676,
+      "installMethod": "Node.js / npx / MCP",
+      "agentInstallNotes": "Requires Node.js >= 22, ffmpeg/ffprobe on PATH, and Chrome for HyperFrames rendering; install via `npm install -g @orkas-ai/video-studio` or run `npx --yes --package=@orkas-ai/video-studio ovs-mcp` (editing/motion need no keys; optional AI media generation uses BYOK).",
+      "agentInstallNotesZh": "需 Node.js ≥ 22、系统 PATH 中的 `ffmpeg`/`ffprobe` 以及用于 HyperFrames 渲染的 Chrome；可通过 `npm install -g @orkas-ai/video-studio` 安装或用 `npx --yes --package=@orkas-ai/video-studio ovs-mcp` 启动（剪辑与动效无需 Key，可选 AI 生成镜头按需自带 Key）。",
+      "previewImage": "https://opengraph.githubassets.com/1/Orkas-AI/Orkas-VideoStudio",
+      "previewKind": "og"
+    },
+    {
       "id": "vane-perplexica",
       "name": "Vane (formerly Perplexica)",
       "repo": "ItzCrazyKns/Vane",

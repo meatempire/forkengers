@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <a href="#directory"><img alt="项目" src="https://img.shields.io/badge/Projects-59-22d3ee?style=flat-square"></a>
+  <a href="#directory"><img alt="项目" src="https://img.shields.io/badge/Projects-60-22d3ee?style=flat-square"></a>
   <a href="#directory"><img alt="分类" src="https://img.shields.io/badge/Categories-9-8b5cf6?style=flat-square"></a>
   <a href="./INSTALLATION_ZH.md"><img alt="小白与 Agent 指南" src="https://img.shields.io/badge/Agent_Install-Guide-10b981?style=flat-square"></a>
   <a href="./LICENSE"><img alt="MIT" src="https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square"></a>
@@ -65,7 +65,7 @@ _以下画面均直接外链各开源项目官方仓库自带的演示动图/界
 
 ## 🤖 每个项目自带专属 AI 安装指令（无需手改任何参数）
 
-下方**全部 59 个项目均已生成各自专属的一句话 AI 安装指令**（绝无需手动替换链接或参数）——直接点击任意表格行中的 **🤖 安装指令** 展开复制，或在[在线交互目录](https://meatempire.github.io/forkengers/)点击卡片右下角 **AI 安装** 一键复制。零基础新手可先看 **[小白 3 分钟傻瓜式教程](./INSTALLATION_ZH.md)**。
+下方**全部 60 个项目均已生成各自专属的一句话 AI 安装指令**（绝无需手动替换链接或参数）——直接点击任意表格行中的 **🤖 安装指令** 展开复制，或在[在线交互目录](https://meatempire.github.io/forkengers/)点击卡片右下角 **AI 安装** 一键复制。零基础新手可先看 **[小白 3 分钟傻瓜式教程](./INSTALLATION_ZH.md)**。
 
 <a id="directory"></a>
 ## 快速导航
@@ -75,7 +75,7 @@ _以下画面均直接外链各开源项目官方仓库自带的演示动图/界
 | [🖥️ 桌面与屏幕操控智能体复刻](#desktop-agents) | 针对 OpenAI Skydive、Claude Cowork 等受限于 macOS 或高价订阅的桌面智能体，由社区打造的开源复刻与跨系统移植版。 | 9 |
 | [🤖 个人常驻智能体与轻量魔改重写](#personal-agents) | 围绕 OpenClaw、Manus 等现象级自主智能体衍生的超轻量重写版、端侧/嵌入式移植版与安全沙箱魔改版。 | 8 |
 | [⚡ AI 编程智能体与跨端工作台复刻](#coding-agents) | 打破 Claude Code、Cursor、Devin 等闭源编程工具绑定的开源复刻版、终端代理与多智能体编排工作台。 | 8 |
-| [🧩 智能体插件、Skills 与中间件生态](#agent-plugins) | 跨平台可插拔的智能体 Skills 技能库、MCP 插件服务、浏览器控制内核与计划审查拦截器。 | 9 |
+| [🧩 智能体插件、Skills 与中间件生态](#agent-plugins) | 跨平台可插拔的智能体 Skills 技能库、MCP 插件服务、浏览器控制内核与计划审查拦截器。 | 10 |
 | [🚀 热门闭源 AI 产品开源复刻平替](#ai-apps) | Perplexity、NotebookLM、Lovable、v0 等爆款 AI 产品的自托管、自带 Key 与本地优先开源平替。 | 6 |
 | [🔧 跨硬件与端侧推理移植引擎](#hardware-ports) | 打破 NVIDIA CUDA 单一硬件依赖，将大模型移植至 Apple Silicon MLX、AMD ROCm、Vulkan、纯 CPU 与手机端侧的开源引擎。 | 4 |
 | [🎙️ 语音合成、听写与实时音频移植](#voice-audio) | ElevenLabs、实时语音 API 与仅限 macOS 听写工具的离线、跨系统开源替代与端侧移植版。 | 5 |
@@ -306,9 +306,10 @@ _以下画面均直接外链各开源项目官方仓库自带的演示动图/界
 | [Stagehand](https://github.com/browserbase/stagehand) | **Brittle Automation Scripts &amp; Closed Web Agents**<br>传统选择器易因页面改版失效，纯云端智能体又难以精细可控 | 构建在 Playwright 之上的开源 AI 浏览器插件框架，融合自然语言操控与确定性脚本控制。 | Windows · macOS · Linux<br>Cross-Platform | [Node.js / npm + Playwright](https://github.com/browserbase/stagehand#readme)<br>[🤖 安装指令](#install-stagehand) | ![Stars](https://img.shields.io/github/stars/browserbase/stagehand?style=flat-square&color=22d3ee&label=) |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) | **Proprietary Web Search &amp; Extraction Pipelines**<br>动态渲染网页结构混乱，智能体难以稳定提取高质量上下文 | 可自托管的网页转 Markdown 抓取引擎与 MCP 插件，将任意动态站点转化为干净的智能体可读上下文。 | Linux · macOS · Windows<br>x86_64 · ARM | [Docker Compose / MCP](https://github.com/firecrawl/firecrawl#readme)<br>[🤖 安装指令](#install-firecrawl) | ![Stars](https://img.shields.io/github/stars/firecrawl/firecrawl?style=flat-square&color=22d3ee&label=) |
 | [Plannotator](https://github.com/backnotprop/plannotator) | **Opaque Terminal Plan Approvals**<br>在纯终端里审阅智能体的长篇计划和 Diff 体验极差且容易漏错 | 开源计划审查拦截器插件，在智能体动手改代码前弹出可视化批注界面，让开发者精准评审并修订执行计划。 | macOS · Windows · Linux<br>Cross-Platform | [CLI / Agent Hook Plugin](https://github.com/backnotprop/plannotator#readme)<br>[🤖 安装指令](#install-plannotator) | ![Stars](https://img.shields.io/github/stars/backnotprop/plannotator?style=flat-square&color=22d3ee&label=) |
+| [OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio) | **Claude Motion / CapCut**<br>Claude Motion 仅限 Claude Team/Enterprise 套餐，传统云端视频平台多为闭源订阅制 | MIT 开源本地优先视频 CLI、`SKILL.md` 技能包与 stdio MCP 服务，让 Claude Code、Codex 或 Cursor 直接本地制作 HTML/CSS 动态图形并用 FFmpeg 剪辑素材，基础剪辑与动效无需 Team 套餐或额外 API Key。 | macOS · Windows · Linux<br>Cross-Platform · CPU | [Node.js / npx / MCP](https://github.com/Orkas-AI/Orkas-VideoStudio#readme)<br>[🤖 安装指令](#install-orkas-videostudio) | ![Stars](https://img.shields.io/github/stars/Orkas-AI/Orkas-VideoStudio?style=flat-square&color=22d3ee&label=) |
 
 <details>
-<summary><strong>🤖 展开复制本分类全部 9 个项目的专属一句话 AI 安装指令（无需手改）</strong></summary>
+<summary><strong>🤖 展开复制本分类全部 10 个项目的专属一句话 AI 安装指令（无需手改）</strong></summary>
 
 <a id="install-superpowers"></a>
 **Superpowers** (`Agent Skills Plugin`)
@@ -362,6 +363,12 @@ _以下画面均直接外链各开源项目官方仓库自带的演示动图/界
 **Plannotator** (`CLI / Agent Hook Plugin`)
 ```text
 请帮我在本机安全安装 Plannotator（https://github.com/backnotprop/plannotator）：先阅读最新 README 与 MIT 许可证，检查我的系统与硬件（支持 macOS/Windows/Linux），注意安装方式（CLI / Agent Hook Plugin：按上游 CLI 或 Hook 指引安装，即可在智能体提交计划时自动弹出可视化批注页。），先给出隔离安装方案并在安装依赖或运行脚本前向我确认。
+```
+
+<a id="install-orkas-videostudio"></a>
+**OrkasVideoStudio** (`Node.js / npx / MCP`)
+```text
+请帮我在本机安全安装 OrkasVideoStudio（https://github.com/Orkas-AI/Orkas-VideoStudio）：先阅读最新 README 与 MIT 许可证，检查我的系统与硬件（支持 macOS/Windows/Linux），注意安装方式（Node.js / npx / MCP：需 Node.js ≥ 22、系统 PATH 中的 `ffmpeg`/`ffprobe` 以及用于 HyperFrames 渲染的 Chrome；可通过 `npm install -g @orkas-ai/video-studio` 安装或用 `npx --yes --package=@orkas-ai/video-studio ovs-mcp` 启动（剪辑与动效无需 Key，可选 AI 生成镜头按需自带 Key）。），先给出隔离安装方案并在安装依赖或运行脚本前向我确认。
 ```
 
 </details>

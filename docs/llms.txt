@@ -13,7 +13,7 @@
 ## Safe Installation Protocol
 When helping a user install any project below, always inspect the upstream GitHub README and license first, check the user's OS/hardware/runtimes, prefer official installers for beginners, isolate dependencies, and ask confirmation before modifying the system.
 
-## Verified Catalog (59 Projects across 9 Categories)
+## Verified Catalog (60 Projects across 9 Categories)
 
 ### Desktop & Computer-Use Replicas (9)
 - Freefall (https://github.com/walidboulanouar/freefall) · 30,742★ [MIT] — Replaces/Ports OpenAI Skydive; OS: macOS; Install: Python / Git Clone. MIT open-source dual-brain voice & screen agent for macOS (with Windows/Linux previews), adding BYOK/Ollama local models, non-intrusive background mode, dry-run safety, and a built-in MCP server.
@@ -46,7 +46,7 @@ When helping a user install any project below, always inspect the upstream GitHu
 - T3 Code (https://github.com/pingdotgg/t3code) · 104,943★ [MIT] — Replaces/Ports Single-Vendor Agent Clients; OS: Windows/macOS/Linux/Web/Mobile; Install: Desktop / Node.js. Cross-platform desktop, web, and mobile command center aggregating multiple local and cloud coding agents into one unified interface.
 - Orca (https://github.com/stablyai/orca) · 194,539★ [MIT] — Replaces/Ports Single-Session Coding Agents; OS: macOS/Windows/Linux; Install: Desktop App / Node.js. Cross-platform desktop runner to orchestrate and supervise multiple coding agents concurrently in isolated sandboxes.
 
-### Agent Plugins, Skills & Middleware (9)
+### Agent Plugins, Skills & Middleware (10)
 - Superpowers (https://github.com/obra/superpowers) · 340,455★ [MIT] — Replaces/Ports Ad-hoc Coding Agent Prompts; OS: macOS/Windows/Linux; Install: Agent Skills Plugin. Modular open-source agent skills framework adding rigorous brainstorming, TDD execution, subagent dispatch, and systematic code review to major coding agents.
 - Skills for Real Engineers (https://github.com/mattpocock/skills) · 352,078★ [MIT] — Replaces/Ports Proprietary IDE Workflow Templates; OS: macOS/Windows/Linux; Install: Agent Skills Pack. Portable `.agents` skill pack (including viral `grill-me` spec interrogation and `handoff` session transfer) pluggable across coding agents.
 - Agent Skills (https://github.com/anthropics/skills) · 209,531★ [Apache-2.0] — Replaces/Ports Monolithic System Prompts; OS: macOS/Windows/Linux; Install: Agent Skills Spec. Reference open-source skill repository introducing portable SKILL.md packaging, Skill Creator benchmarking, and office/document capability modules.
@@ -56,6 +56,7 @@ When helping a user install any project below, always inspect the upstream GitHu
 - Stagehand (https://github.com/browserbase/stagehand) · 26,368★ [MIT] — Replaces/Ports Brittle Automation Scripts & Closed Web Agents; OS: Windows/macOS/Linux; Install: Node.js / npm + Playwright. Open-source AI browser SDK built on Playwright combining natural-language `act`/`extract`/`observe` primitives with deterministic code.
 - Firecrawl (https://github.com/firecrawl/firecrawl) · 221,735★ [AGPL-3.0] — Replaces/Ports Proprietary Web Search & Extraction Pipelines; OS: Linux/macOS/Windows; Install: Docker Compose / MCP. Self-hostable web-to-Markdown crawler, search API, and MCP plugin delivering clean LLM-ready context from any website.
 - Plannotator (https://github.com/backnotprop/plannotator) · 17,577★ [MIT] — Replaces/Ports Opaque Terminal Plan Approvals; OS: macOS/Windows/Linux; Install: CLI / Agent Hook Plugin. Open-source interceptor plugin popping up a visual web UI to annotate, critique, and approve coding-agent plans and diffs before execution.
+- OrkasVideoStudio (https://github.com/Orkas-AI/Orkas-VideoStudio) · 676★ [MIT] — Replaces/Ports Claude Motion / CapCut; OS: macOS/Windows/Linux; Install: Node.js / npx / MCP. MIT-licensed local-first video CLI, SKILL.md pack, and stdio MCP server letting Claude Code, Codex, or Cursor build HTML/CSS motion graphics (via HyperFrames) and edit footage with FFmpeg locally—no Team plan or API keys needed for editing/motion.
 
 ### AI Product Open-Source Clones (6)
 - Vane (formerly Perplexica) (https://github.com/ItzCrazyKns/Vane) · 38,577★ [MIT] — Replaces/Ports Perplexity; OS: Linux/macOS/Windows/Web; Install: Docker Compose. Self-hostable open-source AI answer engine pairing SearxNG metasearch with local Ollama or cloud LLMs for private cited research.
