@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d16">
+  <title>Forkengers — Fork. Port. Assemble.</title>
+  <meta name="description" content="Explore open-source AI replicas, agent plugins and ports for your OS and hardware.">
+  <meta property="og:title" content="Forkengers — Fork. Port. Assemble.">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Find an open-source AI alternative that runs on your machine.">
+  <meta property="og:image" content="{{base}}assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Forkengers — Fork. Port. Assemble.">
+  <meta name="twitter:description" content="Explore AI replicas, cross-platform ports and agent plugins.">
+  <meta name="twitter:image" content="{{base}}assets/social-preview.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data/projects.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="./index.html"><svg viewBox="0 0 32 36" aria-hidden="true">
+      <path d="M16 1 31 10V26L16 35 1 26V10Z" stroke="currentColor" fill="#101d32"/>
+      <path d="M10 23V10H22M10 16H16" stroke="#fff" stroke-width="3" fill="none"/>
+      <path d="M16 28V23L22 17V14" stroke="#a78bfa" stroke-width="2" fill="none"/>
+      <circle cx="16" cy="28" r="2" fill="#f59e0b"/><circle cx="22" cy="14" r="2" fill="#22d3ee"/>
+    </svg>Forkengers</a>
+    <a href="#directory" data-text="browse"></a>
+    <a id="repo" hidden>GitHub ↗</a>
+    <button id="lang"></button>
+    <a class="submit" id="submit" hidden data-text="submit"></a>
+  </div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><i></i><span id="summary"></span></div>
+      <h1 data-text="title"></h1>
+      <p data-text="intro"></p>
+    </section>
+    <section class="spotlight">
+      <h2 data-text="cases"></h2>
+      <div id="cases"></div>
+    </section>
+    <section id="directory">
+      <div class="heading"><h2 data-text="directory"></h2><span id="count" role="status"></span></div>
+      <div class="tools">
+        <label class="search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="search" autocomplete="off">
+        </label>
+        <button id="filters" aria-expanded="false" aria-controls="facets">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg>
+          <span></span>
+        </button>
+        <label class="switch"><input type="checkbox" id="featured" role="switch"><span data-text="only"></span></label>
+        <select id="sort">
+          <option value="featured" data-text="featured"></option>
+          <option value="stars" data-text="stars"></option>
+          <option value="name" data-text="name"></option>
+        </select>
+      </div>
+      <div id="facets" hidden>
+        <div class="facet"><strong data-text="platforms"></strong><div id="platforms"></div></div>
+        <div class="facet"><strong data-text="hardware"></strong><div id="hardware"></div></div>
+      </div>
+      <div class="tabs"><div id="categories"></div><button id="clear" data-text="clear"></button></div>
+      <div id="cards"></div>
+      <div id="empty" hidden><h3 data-text="empty"></h3><button data-text="clear" id="reset"></button></div>
+    </section>
+    <noscript>Please enable JavaScript to explore the directory. 请启用 JavaScript 以浏览目录。</noscript>
+  </main>
+  <footer class="wrap"><strong>Forkengers</strong><span data-text="note"></span></footer>
+  <div id="toast" role="status"></div>
+</body>
+</html>

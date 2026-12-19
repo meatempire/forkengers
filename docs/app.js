@@ -1,0 +1,184 @@
+"use strict";
+
+const { projects, categories, starsSyncedAt } = window.FORKENGERS_DATA;
+const config = window.FORKENGERS_CONFIG;
+const $ = selector => document.querySelector(selector);
+const labels = {
+  browse: ["Directory", "浏览目录"], submit: ["+ Submit project", "＋ 提交项目"],
+  title: ["Fork. Port. Assemble.", "复刻。移植。集结。"],
+  intro: ["Find open-source AI alternatives, hardware ports and agent plugins that work on your machine.",
+    "探索适合你设备的开源 AI 复刻项目、跨硬件移植方案与智能体插件。"],
+  cases: ["Flagship case studies", "精选案例"], directory: ["Project directory", "项目目录"],
+  search: ["Search projects, tools, languages or tags…", "搜索项目、原工具、开发语言或标签…"],
+  filters: ["Filters", "筛选"], only: ["Featured only", "仅看精选"], featured: ["Featured first", "精选优先"],
+  sort: ["Sort projects", "排序方式"], stars: ["Most stars", "星标最多"], name: ["Name A–Z", "名称 A–Z"],
+  platforms: ["Platform", "系统平台"], hardware: ["Hardware", "硬件环境"], all: ["All", "全部"],
+  "desktop-agents": ["Desktop agents", "桌面智能体"], "personal-agents": ["Personal agents", "个人智能体"],
+  "coding-agents": ["Coding agents", "编程智能体"], "agent-plugins": ["Skills & MCP", "技能与 MCP"],
+  "ai-apps": ["AI apps", "AI 应用"], "hardware-ports": ["Hardware ports", "硬件移植"],
+  clear: ["Clear filters", "清除筛选"], empty: ["No projects match these filters.", "没有符合条件的项目。"],
+  origin: ["Replaces / ports", "对照工具"], lock: ["Lock-in", "原有限制"], unlock: ["Breakthrough", "突破点"],
+  copy: ["Copy git clone", "复制克隆命令"], copied: ["Clone command copied", "已复制克隆命令"],
+  manual: ["Copy this command", "请复制此命令"], archived: ["Archived", "已归档"],
+  starLink: ["View stars on GitHub", "在 GitHub 查看星标"], star: ["stars", "个星标"],
+  note: ["Check each repository for compatibility and license terms.", "兼容性与许可条款请以各仓库为准。"],
+  language: ["Switch to Chinese", "切换至英文"], selected: ["Featured", "精选"],
+};
+const cases = [
+  ["freefall", "opensky"], ["picoclaw", "zeroclaw", "ironclaw"], ["openwork"],
+];
+const paths = [
+  "M3 4h18v13H3zM8 21h8m-4-4v4m-4-12 3 3 5-5",
+  "M12 20V9M5 7v4a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4V7M3 3h4v4H3zM17 3h4v4h-4zM10 5h4v4h-4z",
+  "M3 6h18v14H3zM8 6V3h8v3M3 11h18m-11 0v3h4v-3",
+];
+const esc = text => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const icon = path => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+const find = id => projects.find(p => p.id === id);
+const facets = { platforms: new Set(), hardware: new Set() };
+let category = "";
+let zh = false;
+try { zh = localStorage.getItem("forkengers.lang") === "zh"; } catch { /* Private browsing */ }
+const t = key => labels[key][Number(zh)];
+const local = (row, key) => row[key + (zh ? "Zh" : "")];
+const catalog = projects.map(p => [p, [
+  p.name, p.repo, p.originalProject, p.originalLimitation, p.originalLimitationZh,
+  p.breakthrough, p.breakthroughZh, p.language, p.license, ...p.tags, ...p.platforms, ...p.hardware,
+].join(" ").toLowerCase()]);
+if (config.repoOwner !== "YOUR_GITHUB_USERNAME") {
+  $("#repo").href = `https://github.com/${config.repoOwner}/${config.repoName}`;
+  $("#submit").href = $("#repo").href + "/issues/new?template=submit-forkenger.yml";
+  $("#repo").hidden = $("#submit").hidden = false;
+}
+
+function translate() {
+  document.documentElement.lang = zh ? "zh-Hans" : "en";
+  document.title = zh ? "复制者联盟 — Forkengers" : "Forkengers — Fork. Port. Assemble.";
+  document.querySelectorAll("[data-text]").forEach(el => el.textContent = t(el.dataset.text));
+  $("#lang").textContent = zh ? "EN" : "中文";
+  $("#lang").setAttribute("aria-label", t("language"));
+  $("#search").placeholder = t("search");
+  $("#search").setAttribute("aria-label", t("search"));
+  $("#sort").setAttribute("aria-label", t("sort"));
+  $("#summary").textContent = zh ? `复制者联盟 · ${projects.length} 个项目 / ${categories.length} 个分类`
+    : `${projects.length} projects / ${categories.length} categories`;
+  $("#cases").innerHTML = cases.map((ids, i) => `
+    <button data-case="${ids[0]}">${icon(paths[i])}<span>${esc(find(ids[0]).originalProject)}
+    <strong>${ids.map(id => esc(find(id).name)).join(" · ")}</strong></span><b>↘</b></button>`).join("");
+  render();
+}
+
+function card(p) {
+  const repo = "https://github.com/" + p.repo;
+  const count = p.stars === null ? t("starLink") : `${p.stars} ${t("star")} · ${starsSyncedAt || ""}`;
+  const pills = values => values.map(v => `<span>${esc(v)}</span>`).join("");
+  return `<article>
+    <div class="project">
+      <h3><a href="${repo}" target="_blank" rel="noopener">${esc(p.name)} <small>↗</small></a></h3>
+      <a href="${repo}/stargazers" class="stars" target="_blank" rel="noopener" title="${esc(count)}" aria-label="${esc(count)}">
+        <span>★</span> ${p.stars === null ? "GitHub" : p.stars.toLocaleString(zh ? "zh" : "en")}</a>
+    </div>
+    <div class="origin">${t("origin")} <strong>${esc(p.originalProject)}</strong></div>
+    <dl>
+      <dt>${t("lock")}</dt><dd>${esc(local(p, "originalLimitation"))}</dd>
+      <dt>${t("unlock")}</dt><dd>${esc(local(p, "breakthrough"))}</dd>
+    </dl>
+    <div class="pills">${pills(p.platforms)}</div>
+    <div class="pills hardware">${pills(p.hardware)}</div>
+    <div class="meta"><span>${esc(p.language)} · ${esc(p.license)}${p.archived ? " · " + t("archived") : ""}</span>
+      <button data-copy="${p.id}" aria-label="${t("copy")} · ${esc(p.name)}">${icon("M9 9h12v12H9zM15 6V3H3v12h3")}${t("copy")}</button>
+    </div>
+  </article>`;
+}
+
+function render() {
+  const terms = $("#search").value.toLowerCase().trim().split(/\s+/);
+  const matches = catalog.filter(([p, text]) =>
+    terms.every(term => text.includes(term)) && (!$("#featured").checked || p.featured) &&
+    Object.entries(facets).every(([key, selected]) => !selected.size || p[key].some(v => selected.has(v)))
+  ).map(([p]) => p);
+  const rows = matches.filter(p => !category || p.category === category);
+  const sort = $("#sort").value;
+  if (sort === "name") rows.sort((a, b) => a.name.localeCompare(b.name, "en"));
+  if (sort === "stars") rows.sort((a, b) => (b.stars ?? -1) - (a.stars ?? -1));
+  if (sort === "featured") rows.sort((a, b) => Number(b.featured) - Number(a.featured));
+
+  const active = facets.hardware.size + facets.platforms.size;
+  $("#filters span").textContent = t("filters") + (active ? ` (${active})` : "");
+  $("#count").textContent = `${rows.length} / ${projects.length}`;
+  $("#categories").innerHTML = [{ id: "" }, ...categories].map(c => {
+    const n = list => list.filter(p => !c.id || p.category === c.id).length;
+    const name = labels[c.id || "all"] ? t(c.id || "all") : local(c, "name");
+    const total = n(projects);
+    const visible = n(matches);
+    return `<button data-id="${c.id}" aria-pressed="${category === c.id}" title="${esc(c.id ? local(c, "name") : name)}">
+      ${esc(name)} <span>${visible === total ? total : visible + "/" + total}</span></button>`;
+  }).join("");
+  for (const [key, selected] of Object.entries(facets)) {
+    const values = [...new Set(projects.flatMap(p => p[key]))];
+    $("#" + key).innerHTML = values.map((v, i) =>
+      `<button data-index="${i}" aria-pressed="${selected.has(v)}">${esc(v)}</button>`).join("");
+  }
+  $("#cards").innerHTML = rows.map(card).join("");
+  $("#empty").hidden = !!rows.length;
+}
+
+function reset(query = "") {
+  $("#search").value = query;
+  $("#sort").value = "featured";
+  $("#featured").checked = false;
+  category = "";
+  Object.values(facets).forEach(set => set.clear());
+  render();
+  $("#search").focus({ preventScroll: true });
+  $("#directory").scrollIntoView();
+}
+
+$("#lang").onclick = () => {
+  zh = !zh;
+  try { localStorage.setItem("forkengers.lang", zh ? "zh" : "en"); } catch { /* Session only */ }
+  translate();
+};
+$("#filters").onclick = () => {
+  $("#facets").hidden = !$("#facets").hidden;
+  $("#filters").setAttribute("aria-expanded", String(!$("#facets").hidden));
+};
+$("#cases").onclick = event => {
+  const button = event.target.closest("button");
+  if (button) reset(find(button.dataset.case).originalProject);
+};
+$("#search").oninput = $("#featured").onchange = $("#sort").onchange = render;
+$("#clear").onclick = $("#reset").onclick = () => reset();
+$("#categories").onclick = event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  category = button.dataset.id;
+  render();
+  $(`[data-id="${category}"]`).focus();
+};
+for (const [key, selected] of Object.entries(facets)) {
+  $("#" + key).onclick = event => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    const value = button.textContent;
+    if (selected.has(value)) selected.delete(value);
+    else selected.add(value);
+    render();
+    $(`#${key} [data-index="${button.dataset.index}"]`).focus();
+  };
+}
+let timer;
+$("#cards").onclick = async event => {
+  const button = event.target.closest("[data-copy]");
+  if (!button) return;
+  const cmd = "git clone https://github.com/" + find(button.dataset.copy).repo + ".git";
+  try {
+    await navigator.clipboard.writeText(cmd);
+    $("#toast").textContent = t("copied");
+    clearTimeout(timer);
+    timer = setTimeout(() => $("#toast").textContent = "", 2400);
+  } catch {
+    window.prompt(t("manual"), cmd);
+  }
+};
+translate();

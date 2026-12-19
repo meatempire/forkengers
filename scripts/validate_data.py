@@ -1,0 +1,90 @@
+"""Validate the bilingual catalog before publishing or contacting GitHub."""
+import argparse
+import json
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "data/projects.json"
+REPO = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
+
+
+def nonempty(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def fields(obj, names, path):
+    require(isinstance(obj, dict), f"{path}: expected an object")
+    for name in names.split():
+        require(nonempty(obj.get(name)), f"{path}.{name}: expected non-empty text")
+
+
+def validate(data):
+    fields(data, "schemaVersion projectName projectNameZh tagline taglineZh lastUpdated", "catalog")
+    require("starsSyncedAt" in data and (
+        data["starsSyncedAt"] is None or nonempty(data["starsSyncedAt"])
+    ), "starsSyncedAt: expected a date or null")
+    categories, ids, repos = set(), set(), set()
+    for group in ("categories", "projects"):
+        rows = data.get(group)
+        require(isinstance(rows, list) and rows, f"{group}: expected a non-empty array")
+        for i, row in enumerate(rows):
+            path = f"{group}[{i}]"
+            fields(row, "id name", path)
+            key = row["id"].casefold()
+            require(re.fullmatch(r"[a-z0-9_-]+", key), f"{path}.id: invalid identifier")
+            require(key not in ids, f"{path}.id: duplicate {key}")
+            ids.add(key)
+            if group == "categories":
+                fields(row, "icon nameZh description descriptionZh", path)
+                categories.add(row["id"])
+                continue
+            fields(row, "repo category originalProject originalLimitation originalLimitationZh "
+                   "breakthrough breakthroughZh language license", path)
+            repo = row["repo"].casefold()
+            require(REPO.fullmatch(row["repo"]) and not {".", ".."}.intersection(repo.split("/")),
+                    f"{path}.repo: expected owner/repo")
+            require(repo not in repos, f"{path}.repo: duplicate {repo}")
+            repos.add(repo)
+            require(row["category"] in categories, f"{path}.category: unknown {row['category']}")
+            for name in ("platforms", "hardware", "tags"):
+                values = row.get(name)
+                require(isinstance(values, list) and values and all(map(nonempty, values)),
+                        f"{path}.{name}: expected a non-empty array of strings")
+            require(type(row.get("featured")) is bool, f"{path}.featured: expected boolean")
+            stars = row.get("stars", -1)
+            require(stars is None or (type(stars) is int and stars >= 0),
+                    f"{path}.stars: expected null or non-negative integer")
+    return data
+
+
+def load(path=SOURCE):
+    return validate(json.loads(path.read_bytes().decode("utf-8")))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=SOURCE)
+    parser.add_argument("--check-generated", action="store_true")
+    args = parser.parse_args()
+    try:
+        data = load(args.data)
+        if args.check_generated:
+            target = ROOT / "docs/data/projects.json"
+            require(target.is_file() and target.read_bytes().replace(b"\r\n", b"\n") == args.data.read_bytes().replace(b"\r\n", b"\n"),
+                    "docs/data/projects.json is missing or stale. Run python scripts/build_all.py")
+        print(f"Valid: {len(data['projects'])} projects, {len(data['categories'])} categories")
+    except (ValueError, OSError) as exc:
+        print(f"Validation failed: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,30 @@
+name: Submit a Forkenger / 推荐项目
+description: Suggest an open-source replica, port, rewrite or plugin. 推荐开源复刻、移植、重写或插件。
+title: "[Project] "
+body:
+  - type: input
+    id: repository
+    attributes:
+      label: GitHub repository / 仓库
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Original tool and limitation / 原工具与限制
+      description: What changes for a user on a specific device? 说明使用场景与具体突破。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence / 依据
+      description: Link the license, supported platforms, hardware and setup instructions. Include any required cloud API.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Suggested English and Chinese summaries / 中英文简介
+      description: Mention your affiliation, if any. 如有关联请说明。

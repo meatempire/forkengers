@@ -1,0 +1,66 @@
+name: Update and verify
+on:
+  pull_request:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/validate_data.py --check-generated
+      - run: python scripts/build_all.py --check
+      - run: node --check docs/app.js
+      - run: python -m unittest discover -s scripts
+
+  refresh:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: forkengers-refresh
+    outputs:
+      updated: ${{ steps.commit.outputs.updated }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/sync_stars.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: python scripts/validate_data.py
+      - run: python scripts/build_all.py --owner "${{ github.repository_owner }}"
+      - run: python scripts/validate_data.py --check-generated
+      - run: python scripts/build_all.py --check
+      - id: commit
+        run: |
+          git add data/projects.json data/site_config.json docs README.md README_ZH.md
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Refresh Forkengers GitHub metadata and directory"
+            git push origin HEAD:main
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  # GITHUB_TOKEN pushes do not trigger a separate push workflow.
+  publish:
+    needs: refresh
+    if: needs.refresh.outputs.updated == 'true' || github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
