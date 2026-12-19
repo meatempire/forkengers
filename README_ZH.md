@@ -4,8 +4,8 @@
 </p>
 
 <p align="center">
-  <a href="#directory"><img alt="项目" src="https://img.shields.io/badge/Projects-44-22d3ee?style=flat-square"></a>
-  <a href="#directory"><img alt="分类" src="https://img.shields.io/badge/Categories-6-8b5cf6?style=flat-square"></a>
+  <a href="#directory"><img alt="项目" src="https://img.shields.io/badge/Projects-59-22d3ee?style=flat-square"></a>
+  <a href="#directory"><img alt="分类" src="https://img.shields.io/badge/Categories-9-8b5cf6?style=flat-square"></a>
   <a href="./LICENSE"><img alt="MIT" src="https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square"></a>
   <a href="./CONTRIBUTING.md"><img alt="欢迎贡献" src="https://img.shields.io/badge/PRs-welcome-34d399?style=flat-square"></a>
   <a href="https://meatempire.github.io/forkengers/"><img alt="在线目录" src="https://img.shields.io/badge/Directory-live-22d3ee?style=flat-square"></a>
@@ -17,6 +17,14 @@
 
 一款 AI 工具首发只支持一种系统、一类显卡，或要求付费订阅。很快就有人把它移植到 Linux、接上本地模型，甚至重写成能在开发板上跑的版本。**复制者联盟**按原工具和使用限制整理这些选择，方便你找到适合自己设备的项目。
 
+<p align="center">
+  <img src="./assets/how-it-works.svg" width="880" alt="How Forkengers works: From Platform Lock-In to Community Replicas and AI-Agent Installation">
+</p>
+
+<p align="center">
+  <img src="./assets/directory-demo.gif" width="840" alt="Forkengers Interactive Directory Preview">
+</p>
+
 ## 焦点：Skydive 效应（Freefall 与 Opensky）
 
 **OpenAI Skydive →** [Freefall](https://github.com/walidboulanouar/freefall) 在 macOS（含 Windows/Linux 预览版）上把语音和屏幕控制接到 MCP，支持先预演再执行。[Opensky](https://github.com/saadkamal/opensky) 给屏幕控件编号、支持录制宏，并原生跨 Windows、Linux 与 macOS 兼容本地 Ollama。
@@ -25,7 +33,15 @@
 
 **OpenClaw →** [PicoClaw](https://github.com/sipeed/picoclaw) 用 Go 适配低资源开发板，[ZeroClaw](https://github.com/zeroclaw-labs/zeroclaw) 用 Rust 实现可替换的工具和记忆模块，[IronClaw](https://github.com/nearai/ironclaw) 用 WebAssembly 隔离工具。
 
-**Claude Cowork →** [OpenWork](https://github.com/different-ai/openwork) 为 OpenCode 提供桌面界面。还可以浏览[智能体技能与 MCP 插件](#agent-plugins)、[AI 应用复刻](#ai-apps)和[跨硬件移植](#hardware-ports)。
+**Claude Cowork →** [OpenWork](https://github.com/different-ai/openwork) 为 OpenCode 提供桌面界面。还可以浏览[智能体技能与 MCP 插件](#agent-plugins)、[语音与听写移植](#voice-audio)、[低显存图像/视频魔改](#creative-media)、[AI 应用复刻](#ai-apps)、[智能体记忆与本地网关](#agent-infra)以及[跨硬件移植](#hardware-ports)。
+
+## 🤖 用你的 AI 编程智能体一键安装任意项目
+
+在[在线交互式目录](https://meatempire.github.io/forkengers/)中，每个项目卡片都提供一键 **Agent 安装指引** 按钮，可直接复制适配 **Claude Code、Codex、Cursor、OpenCode 或 Antigravity** 的安全安装提示词；也可以直接复制下方通用模板：
+
+```text
+请先阅读 https://github.com/<owner>/<repo> 的最新 README、许可证和环境依赖，再检查我本机的操作系统、硬件与已安装运行时，给出最安全的安装方案，并在安装依赖或执行脚本前先向我确认。
+```
 
 <a id="directory"></a>
 ## 快速导航
@@ -38,88 +54,124 @@
 | [🧩 智能体插件、Skills 与中间件生态](#agent-plugins) | 跨平台可插拔的智能体 Skills 技能库、MCP 插件服务、浏览器控制内核与计划审查拦截器。 | 9 |
 | [🚀 热门闭源 AI 产品开源复刻平替](#ai-apps) | Perplexity、NotebookLM、Lovable、v0 等爆款 AI 产品的自托管、自带 Key 与本地优先开源平替。 | 6 |
 | [🔧 跨硬件与端侧推理移植引擎](#hardware-ports) | 打破 NVIDIA CUDA 单一硬件依赖，将大模型移植至 Apple Silicon MLX、AMD ROCm、Vulkan、纯 CPU 与手机端侧的开源引擎。 | 4 |
+| [🎙️ 语音合成、听写与实时音频移植](#voice-audio) | ElevenLabs、实时语音 API 与仅限 macOS 听写工具的离线、跨系统开源替代与端侧移植版。 | 5 |
+| [🎨 图像、视频与低显存创作魔改](#creative-media) | 打破云端付费墙与高端显存门槛的本地图像/视频创作引擎、C++ 移植版与消费级低显存魔改方案。 | 5 |
+| [🧠 智能体记忆、本地网关与模型路由](#agent-infra) | 自托管本地模型运行环境、高吞吐推理服务、多模型统一工作台与持久化智能体记忆图谱。 | 5 |
 
 按使用场景对照，部分项目为独立实现。最新兼容性、费用和许可请以各仓库为准。
 
 <a id="desktop-agents"></a>
 ## 🖥️ 桌面与屏幕操控智能体复刻
 
-| 项目 | 原工具与限制 | 突破点 | 系统与硬件 | 星标 |
-|---|---|---|---|---:|
-| [Freefall](https://github.com/walidboulanouar/freefall) | **OpenAI Skydive**<br>闭源、首发仅限 macOS，且绑定高价订阅套餐 | 面向 macOS（提供 Windows/Linux 预览版）的 MIT 开源“双脑”语音与屏幕控制智能体，支持自带 Key / Ollama 本地模型、不抢鼠标的后台模式、干跑安全确认与内置 MCP 服务。 | macOS<br>Apple Silicon · CPU · Local LLM | ![Stars](https://img.shields.io/github/stars/walidboulanouar/freefall?style=flat-square&color=22d3ee&label=) |
-| [Opensky](https://github.com/saadkamal/opensky) | **OpenAI Skydive**<br>仅限 macOS 且强依赖云端闭源服务 | 原生跨平台（macOS / Windows / Linux）MIT 桌面操控应用，支持界面元素编号叠加控制、工作流录制回放与 Ollama + Whisper 完全离线运行。 | macOS · Windows · Linux<br>Apple Silicon · x86_64 · Local LLM | ![Stars](https://img.shields.io/github/stars/saadkamal/opensky?style=flat-square&color=22d3ee&label=) |
-| [Spacedive](https://github.com/abuzar0013/spacedive) | **OpenAI Skydive**<br>绑定 OpenAI 闭源模型与订阅额度 | 基于原生 Swift 重构的 macOS 语音桌面智能体，接入 Gemini Live 原生实时语音与低延迟桌面操控调用。 | macOS<br>Apple Silicon | ![Stars](https://img.shields.io/github/stars/abuzar0013/spacedive?style=flat-square&color=22d3ee&label=) |
-| [Localdive](https://github.com/EschatiaLabs/localdive) | **OpenAI Skydive**<br>需将隐私屏幕画面与语音上传至云端服务器 | Apache-2.0 隐私优先复刻版，通过 Ollama 在本机端到端完成语音识别、界面元素感知与操作决策，屏幕数据不出设备。 | macOS · Linux · Windows<br>Local LLM · CPU · GPU | ![Stars](https://img.shields.io/github/stars/EschatiaLabs/localdive?style=flat-square&color=22d3ee&label=) |
-| [openSkydive](https://github.com/ThinkFlowLab/openSkydive) | **OpenAI Skydive**<br>官方首发闭源、仅限 macOS 且绑定付费订阅 | Apache-2.0 跨平台实时语音与屏幕操控闭环，支持 macOS、Windows 与 Linux（X11）并可零成本接入本地 Ollama 模型。 | macOS · Windows · Linux<br>Apple Silicon · x86_64 · GPU · Local LLM | ![Stars](https://img.shields.io/github/stars/ThinkFlowLab/openSkydive?style=flat-square&color=22d3ee&label=) |
-| [OpenWork](https://github.com/different-ai/openwork) | **Claude Cowork**<br>受限于官方客户端生态与单一模型绑定 | 基于 OpenCode 构建的跨平台本地优先桌面工作区，支持 50+ 模型供应商、本地推理服务、团队共享 Skills 与 MCP 插件。 | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | ![Stars](https://img.shields.io/github/stars/different-ai/openwork?style=flat-square&color=22d3ee&label=) |
-| [Open Cowork](https://github.com/OpenCoworkAI/open-cowork) | **Claude Cowork**<br>封闭沙箱环境且 Windows 生态适配受限 | 提供 Windows WSL2 与 macOS Lima 隔离沙箱的桌面协作智能体，内置 PPTX/DOCX/XLSX 文档生成与 MCP 扩展。 | Windows · macOS<br>x86_64 · Apple Silicon | ![Stars](https://img.shields.io/github/stars/OpenCoworkAI/open-cowork?style=flat-square&color=22d3ee&label=) |
-| [Open Claude Cowork](https://github.com/ComposioHQ/open-claude-cowork) | **Claude Cowork**<br>缺少跨平台开箱即用的外部 SaaS 工具路由 | 跨平台 Electron 桌面复刻版，通过 Composio Tool Router 打通桌面工作流与海量外部 SaaS 工具调用。 | Windows · macOS · Linux<br>x86_64 · Apple Silicon | ![Stars](https://img.shields.io/github/stars/ComposioHQ/open-claude-cowork?style=flat-square&color=22d3ee&label=) |
-| [Goose](https://github.com/aaif-goose/goose) | **Proprietary Desktop Agents**<br>受限于特定厂商的封闭桌面与终端智能体运行时 | 支持命令行与桌面端的开源通用智能体，原生态兼容 MCP 插件扩展与任意大语言模型。 | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | ![Stars](https://img.shields.io/github/stars/aaif-goose/goose?style=flat-square&color=22d3ee&label=) |
+| 项目 | 原工具与限制 | 突破点 | 系统与硬件 | 安装方式 | 星标 |
+|---|---|---|---|---|---:|
+| [Freefall](https://github.com/walidboulanouar/freefall) | **OpenAI Skydive**<br>闭源、首发仅限 macOS，且绑定高价订阅套餐 | 面向 macOS（提供 Windows/Linux 预览版）的 MIT 开源“双脑”语音与屏幕控制智能体，支持自带 Key / Ollama 本地模型、不抢鼠标的后台模式、干跑安全确认与内置 MCP 服务。 | macOS<br>Apple Silicon · CPU · Local LLM | [Python / Git Clone](https://github.com/walidboulanouar/freefall#readme) | ![Stars](https://img.shields.io/github/stars/walidboulanouar/freefall?style=flat-square&color=22d3ee&label=) |
+| [Opensky](https://github.com/saadkamal/opensky) | **OpenAI Skydive**<br>仅限 macOS 且强依赖云端闭源服务 | 原生跨平台（macOS / Windows / Linux）MIT 桌面操控应用，支持界面元素编号叠加控制、工作流录制回放与 Ollama + Whisper 完全离线运行。 | macOS · Windows · Linux<br>Apple Silicon · x86_64 · Local LLM | [Desktop Installer / Node.js](https://github.com/saadkamal/opensky#readme) | ![Stars](https://img.shields.io/github/stars/saadkamal/opensky?style=flat-square&color=22d3ee&label=) |
+| [Spacedive](https://github.com/abuzar0013/spacedive) | **OpenAI Skydive**<br>绑定 OpenAI 闭源模型与订阅额度 | 基于原生 Swift 重构的 macOS 语音桌面智能体，接入 Gemini Live 原生实时语音与低延迟桌面操控调用。 | macOS<br>Apple Silicon | [Swift / Xcode (macOS)](https://github.com/abuzar0013/spacedive#readme) | ![Stars](https://img.shields.io/github/stars/abuzar0013/spacedive?style=flat-square&color=22d3ee&label=) |
+| [Localdive](https://github.com/EschatiaLabs/localdive) | **OpenAI Skydive**<br>需将隐私屏幕画面与语音上传至云端服务器 | Apache-2.0 隐私优先复刻版，通过 Ollama 在本机端到端完成语音识别、界面元素感知与操作决策，屏幕数据不出设备。 | macOS · Linux · Windows<br>Local LLM · CPU · GPU | [Python / Ollama](https://github.com/EschatiaLabs/localdive#readme) | ![Stars](https://img.shields.io/github/stars/EschatiaLabs/localdive?style=flat-square&color=22d3ee&label=) |
+| [openSkydive](https://github.com/ThinkFlowLab/openSkydive) | **OpenAI Skydive**<br>官方首发闭源、仅限 macOS 且绑定付费订阅 | Apache-2.0 跨平台实时语音与屏幕操控闭环，支持 macOS、Windows 与 Linux（X11）并可零成本接入本地 Ollama 模型。 | macOS · Windows · Linux<br>Apple Silicon · x86_64 · GPU · Local LLM | [Python / Git Clone](https://github.com/ThinkFlowLab/openSkydive#readme) | ![Stars](https://img.shields.io/github/stars/ThinkFlowLab/openSkydive?style=flat-square&color=22d3ee&label=) |
+| [OpenWork](https://github.com/different-ai/openwork) | **Claude Cowork**<br>受限于官方客户端生态与单一模型绑定 | 基于 OpenCode 构建的跨平台本地优先桌面工作区，支持 50+ 模型供应商、本地推理服务、团队共享 Skills 与 MCP 插件。 | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | [Desktop Installer / Node.js](https://github.com/different-ai/openwork#readme) | ![Stars](https://img.shields.io/github/stars/different-ai/openwork?style=flat-square&color=22d3ee&label=) |
+| [Open Cowork](https://github.com/OpenCoworkAI/open-cowork) | **Claude Cowork**<br>封闭沙箱环境且 Windows 生态适配受限 | 提供 Windows WSL2 与 macOS Lima 隔离沙箱的桌面协作智能体，内置 PPTX/DOCX/XLSX 文档生成与 MCP 扩展。 | Windows · macOS<br>x86_64 · Apple Silicon | [Desktop App / WSL2 or Lima](https://github.com/OpenCoworkAI/open-cowork#readme) | ![Stars](https://img.shields.io/github/stars/OpenCoworkAI/open-cowork?style=flat-square&color=22d3ee&label=) |
+| [Open Claude Cowork](https://github.com/ComposioHQ/open-claude-cowork) | **Claude Cowork**<br>缺少跨平台开箱即用的外部 SaaS 工具路由 | 跨平台 Electron 桌面复刻版，通过 Composio Tool Router 打通桌面工作流与海量外部 SaaS 工具调用。 | Windows · macOS · Linux<br>x86_64 · Apple Silicon | [Node.js / Electron](https://github.com/ComposioHQ/open-claude-cowork#readme) | ![Stars](https://img.shields.io/github/stars/ComposioHQ/open-claude-cowork?style=flat-square&color=22d3ee&label=) |
+| [Goose](https://github.com/aaif-goose/goose) | **Proprietary Desktop Agents**<br>受限于特定厂商的封闭桌面与终端智能体运行时 | 支持命令行与桌面端的开源通用智能体，原生态兼容 MCP 插件扩展与任意大语言模型。 | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | [CLI / Desktop Installer](https://github.com/aaif-goose/goose#readme) | ![Stars](https://img.shields.io/github/stars/aaif-goose/goose?style=flat-square&color=22d3ee&label=) |
 
 <a id="personal-agents"></a>
 ## 🤖 个人常驻智能体与轻量魔改重写
 
-| 项目 | 原工具与限制 | 突破点 | 系统与硬件 | 星标 |
-|---|---|---|---|---:|
-| [PicoClaw](https://github.com/sipeed/picoclaw) | **OpenClaw**<br>原版 TypeScript 体量庞大（约 43 万行代码），难以在低内存或嵌入式设备运行 | 基于 Go 语言重写的极致轻量移植版，内存占用压至 10MB 以内，可在十美元级开发板与老旧安卓手机上常驻运行。 | Linux · Android · macOS · Windows<br>ARM · SBC / Edge · x86_64 | ![Stars](https://img.shields.io/github/stars/sipeed/picoclaw?style=flat-square&color=22d3ee&label=) |
-| [ZeroClaw](https://github.com/zeroclaw-labs/zeroclaw) | **OpenClaw**<br>Node.js 运行时开销偏高、模块耦合较重 | 零开销 Rust 架构重写版，采用 Trait 驱动的可插拔模块化设计，极速冷启动、极小体积并支持自由替换组件。 | Linux · macOS · Windows<br>x86_64 · ARM · Apple Silicon | ![Stars](https://img.shields.io/github/stars/zeroclaw-labs/zeroclaw?style=flat-square&color=22d3ee&label=) |
-| [IronClaw](https://github.com/nearai/ironclaw) | **OpenClaw**<br>原版宿主机权限过大、存在提示词注入与执行安全风险 | 安全优先的 Rust 魔改重构版，引入 WASM 工具沙箱、Docker 隔离与提示词注入防护机制。 | Linux · macOS · Windows<br>x86_64 · ARM | ![Stars](https://img.shields.io/github/stars/nearai/ironclaw?style=flat-square&color=22d3ee&label=) |
-| [NanoBot](https://github.com/HKUDS/nanobot) | **OpenClaw**<br>代码库过于庞大，科研人员与极客二次魔改门槛高 | 港大数据科学实验室推出的约 4,000 行 Python 极简精炼复刻版，完整保留核心智能体机制，极易阅读与二次魔改。 | Linux · macOS · Windows<br>CPU · GPU | ![Stars](https://img.shields.io/github/stars/HKUDS/nanobot?style=flat-square&color=22d3ee&label=) |
-| [NanoClaw](https://github.com/qwibitai/nanoclaw) | **OpenClaw**<br>部署链路复杂且缺乏容器级文件隔离 | 主打清晰可读与容器文件系统隔离的极简 TypeScript 个人智能体复刻版。 | Linux · macOS · Windows<br>x86_64 · Apple Silicon | ![Stars](https://img.shields.io/github/stars/qwibitai/nanoclaw?style=flat-square&color=22d3ee&label=) |
-| [OpenManus](https://github.com/FoundationAgents/OpenManus) | **Manus**<br>早期邀请码准入、闭源 SaaS 且算力额度受限 | 爆火社区开源复刻版，整合任务规划、代码执行、网页浏览与 MCP 工具链，支持任意模型本地部署。 | Linux · macOS · Windows<br>CPU · GPU · Local LLM | ![Stars](https://img.shields.io/github/stars/FoundationAgents/OpenManus?style=flat-square&color=22d3ee&label=) |
-| [AgenticSeek](https://github.com/Fosowl/agenticSeek) | **Manus**<br>云端自主智能体依赖付费 API 且需将隐私浏览与本地文件上传至外部服务器 | 完全本地运行的 GPL-3.0 Manus 开源替代品，在自有硬件上离线整合自主网页浏览、代码执行、文件处理与语音交互。 | Linux · macOS · Windows<br>Apple Silicon · GPU · Local LLM | ![Stars](https://img.shields.io/github/stars/Fosowl/agenticSeek?style=flat-square&color=22d3ee&label=) |
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | **Closed Personal Agent Daemons**<br>常驻后台智能体大多与闭源模型强绑定 | Nous Research 开源的自托管常驻智能体运行时，深度适配开源权重模型、持久化记忆与多聊天渠道接入。 | Linux · macOS · Windows<br>GPU · Apple Silicon · Local LLM | ![Stars](https://img.shields.io/github/stars/NousResearch/hermes-agent?style=flat-square&color=22d3ee&label=) |
+| 项目 | 原工具与限制 | 突破点 | 系统与硬件 | 安装方式 | 星标 |
+|---|---|---|---|---|---:|
+| [PicoClaw](https://github.com/sipeed/picoclaw) | **OpenClaw**<br>原版 TypeScript 体量庞大（约 43 万行代码），难以在低内存或嵌入式设备运行 | 基于 Go 语言重写的极致轻量移植版，内存占用压至 10MB 以内，可在十美元级开发板与老旧安卓手机上常驻运行。 | Linux · Android · macOS · Windows<br>ARM · SBC / Edge · x86_64 | [Go Binary / Release](https://github.com/sipeed/picoclaw#readme) | ![Stars](https://img.shields.io/github/stars/sipeed/picoclaw?style=flat-square&color=22d3ee&label=) |
+| [ZeroClaw](https://github.com/zeroclaw-labs/zeroclaw) | **OpenClaw**<br>Node.js 运行时开销偏高、模块耦合较重 | 零开销 Rust 架构重写版，采用 Trait 驱动的可插拔模块化设计，极速冷启动、极小体积并支持自由替换组件。 | Linux · macOS · Windows<br>x86_64 · ARM · Apple Silicon | [Rust / Cargo / Release](https://github.com/zeroclaw-labs/zeroclaw#readme) | ![Stars](https://img.shields.io/github/stars/zeroclaw-labs/zeroclaw?style=flat-square&color=22d3ee&label=) |
+| [IronClaw](https://github.com/nearai/ironclaw) | **OpenClaw**<br>原版宿主机权限过大、存在提示词注入与执行安全风险 | 安全优先的 Rust 魔改重构版，引入 WASM 工具沙箱、Docker 隔离与提示词注入防护机制。 | Linux · macOS · Windows<br>x86_64 · ARM | [Rust / Docker / WASM](https://github.com/nearai/ironclaw#readme) | ![Stars](https://img.shields.io/github/stars/nearai/ironclaw?style=flat-square&color=22d3ee&label=) |
+| [NanoBot](https://github.com/HKUDS/nanobot) | **OpenClaw**<br>代码库过于庞大，科研人员与极客二次魔改门槛高 | 港大数据科学实验室推出的约 4,000 行 Python 极简精炼复刻版，完整保留核心智能体机制，极易阅读与二次魔改。 | Linux · macOS · Windows<br>CPU · GPU | [Python / pip](https://github.com/HKUDS/nanobot#readme) | ![Stars](https://img.shields.io/github/stars/HKUDS/nanobot?style=flat-square&color=22d3ee&label=) |
+| [NanoClaw](https://github.com/qwibitai/nanoclaw) | **OpenClaw**<br>部署链路复杂且缺乏容器级文件隔离 | 主打清晰可读与容器文件系统隔离的极简 TypeScript 个人智能体复刻版。 | Linux · macOS · Windows<br>x86_64 · Apple Silicon | [Node.js / Docker](https://github.com/qwibitai/nanoclaw#readme) | ![Stars](https://img.shields.io/github/stars/qwibitai/nanoclaw?style=flat-square&color=22d3ee&label=) |
+| [OpenManus](https://github.com/FoundationAgents/OpenManus) | **Manus**<br>早期邀请码准入、闭源 SaaS 且算力额度受限 | 爆火社区开源复刻版，整合任务规划、代码执行、网页浏览与 MCP 工具链，支持任意模型本地部署。 | Linux · macOS · Windows<br>CPU · GPU · Local LLM | [Python / uv or conda](https://github.com/FoundationAgents/OpenManus#readme) | ![Stars](https://img.shields.io/github/stars/FoundationAgents/OpenManus?style=flat-square&color=22d3ee&label=) |
+| [AgenticSeek](https://github.com/Fosowl/agenticSeek) | **Manus**<br>云端自主智能体依赖付费 API 且需将隐私浏览与本地文件上传至外部服务器 | 完全本地运行的 GPL-3.0 Manus 开源替代品，在自有硬件上离线整合自主网页浏览、代码执行、文件处理与语音交互。 | Linux · macOS · Windows<br>Apple Silicon · GPU · Local LLM | [Python / Docker](https://github.com/Fosowl/agenticSeek#readme) | ![Stars](https://img.shields.io/github/stars/Fosowl/agenticSeek?style=flat-square&color=22d3ee&label=) |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | **Closed Personal Agent Daemons**<br>常驻后台智能体大多与闭源模型强绑定 | Nous Research 开源的自托管常驻智能体运行时，深度适配开源权重模型、持久化记忆与多聊天渠道接入。 | Linux · macOS · Windows<br>GPU · Apple Silicon · Local LLM | [Python / Git Clone](https://github.com/NousResearch/hermes-agent#readme) | ![Stars](https://img.shields.io/github/stars/NousResearch/hermes-agent?style=flat-square&color=22d3ee&label=) |
 
 <a id="coding-agents"></a>
 ## ⚡ AI 编程智能体与跨端工作台复刻
 
-| 项目 | 原工具与限制 | 突破点 | 系统与硬件 | 星标 |
-|---|---|---|---|---:|
-| [OpenCode](https://github.com/anomalyco/opencode) | **Claude Code**<br>绑定单一闭源模型提供商 | 高口碑开源终端与桌面编程智能体，支持 LSP 代码感知、Skills 与 MCP 插件，自由切换 75+ 云端及本地模型。 | macOS · Linux · Windows<br>x86_64 · Apple Silicon · Local LLM | ![Stars](https://img.shields.io/github/stars/anomalyco/opencode?style=flat-square&color=22d3ee&label=) |
-| [OpenHands](https://github.com/All-Hands-AI/openhands) | **Devin**<br>高价闭源云端自主软件工程师服务 | 原 OpenDevin，社区最具影响力的开源自主软件工程平台，提供沙箱终端、浏览器与多模型全自动编码闭环。 | Linux · macOS · Windows<br>x86_64 · ARM | ![Stars](https://img.shields.io/github/stars/All-Hands-AI/openhands?style=flat-square&color=22d3ee&label=) |
-| [Cline](https://github.com/cline/cline) | **Cursor Agent**<br>需迁移至闭源 IDE 分支并支付订阅费 | 直接运行在原生 VS Code 内的开源自主编程插件，支持人工逐步审批、自动构建 MCP 服务与本地/BYOK 模型。 | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | ![Stars](https://img.shields.io/github/stars/cline/cline?style=flat-square&color=22d3ee&label=) |
-| [Continue](https://github.com/continuedev/continue) | **Cursor / GitHub Copilot**<br>补全与对话链路封闭、局限于单一编辑器或云端模型 | 同时覆盖 VS Code 与 JetBrains 的开源 AI 编程助手插件，支持本地 Ollama/vLLM 驱动的 Tab 补全与 Agent 模式。 | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | ![Stars](https://img.shields.io/github/stars/continuedev/continue?style=flat-square&color=22d3ee&label=) |
-| [Aider](https://github.com/Aider-AI/aider) | **Proprietary AI Pair Programmers**<br>重型闭源 IDE 绑定、代码改动不透明 | Git 原生终端 AI 结对编程工具，支持代码库索引映射、多文件精准修改与自动提交，兼容几乎所有主流与本地模型。 | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | ![Stars](https://img.shields.io/github/stars/Aider-AI/aider?style=flat-square&color=22d3ee&label=) |
-| [SWE-agent](https://github.com/princeton-nlp/SWE-agent) | **Devin**<br>闭源自动修复 GitHub Issue 的黑盒流程 | 普林斯顿团队开源的 Agent-Computer Interface（ACI）框架，让任意大模型自动定位、修复并验证 GitHub Issue。 | Linux · macOS<br>x86_64 · ARM | ![Stars](https://img.shields.io/github/stars/princeton-nlp/SWE-agent?style=flat-square&color=22d3ee&label=) |
-| [T3 Code](https://github.com/pingdotgg/t3code) | **Single-Vendor Agent Clients**<br>各厂商编码智能体客户端割裂，缺乏跨端统一协作入口 | 跨桌面、网页与移动端的开源编码智能体统一工作台，在一个界面内聚合调度多个本地与云端智能体。 | Windows · macOS · Linux · Web · Mobile<br>x86_64 · Apple Silicon | ![Stars](https://img.shields.io/github/stars/pingdotgg/t3code?style=flat-square&color=22d3ee&label=) |
-| [Orca](https://github.com/stablyai/orca) | **Single-Session Coding Agents**<br>本地并行运行多个编程智能体易产生分支冲突与环境污染 | 跨平台多智能体桌面调度器，在隔离沙箱中并行运行并实时监控多个编程智能体。 | macOS · Windows · Linux<br>x86_64 · Apple Silicon | ![Stars](https://img.shields.io/github/stars/stablyai/orca?style=flat-square&color=22d3ee&label=) |
+| 项目 | 原工具与限制 | 突破点 | 系统与硬件 | 安装方式 | 星标 |
+|---|---|---|---|---|---:|
+| [OpenCode](https://github.com/anomalyco/opencode) | **Claude Code**<br>绑定单一闭源模型提供商 | 高口碑开源终端与桌面编程智能体，支持 LSP 代码感知、Skills 与 MCP 插件，自由切换 75+ 云端及本地模型。 | macOS · Linux · Windows<br>x86_64 · Apple Silicon · Local LLM | [CLI / Homebrew / npm](https://github.com/anomalyco/opencode#readme) | ![Stars](https://img.shields.io/github/stars/anomalyco/opencode?style=flat-square&color=22d3ee&label=) |
+| [OpenHands](https://github.com/All-Hands-AI/openhands) | **Devin**<br>高价闭源云端自主软件工程师服务 | 原 OpenDevin，社区最具影响力的开源自主软件工程平台，提供沙箱终端、浏览器与多模型全自动编码闭环。 | Linux · macOS · Windows<br>x86_64 · ARM | [Docker / Python](https://github.com/All-Hands-AI/openhands#readme) | ![Stars](https://img.shields.io/github/stars/All-Hands-AI/openhands?style=flat-square&color=22d3ee&label=) |
+| [Cline](https://github.com/cline/cline) | **Cursor Agent**<br>需迁移至闭源 IDE 分支并支付订阅费 | 直接运行在原生 VS Code 内的开源自主编程插件，支持人工逐步审批、自动构建 MCP 服务与本地/BYOK 模型。 | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | [VS Code Extension](https://github.com/cline/cline#readme) | ![Stars](https://img.shields.io/github/stars/cline/cline?style=flat-square&color=22d3ee&label=) |
+| [Continue](https://github.com/continuedev/continue) | **Cursor / GitHub Copilot**<br>补全与对话链路封闭、局限于单一编辑器或云端模型 | 同时覆盖 VS Code 与 JetBrains 的开源 AI 编程助手插件，支持本地 Ollama/vLLM 驱动的 Tab 补全与 Agent 模式。 | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | [VS Code / JetBrains Plugin](https://github.com/continuedev/continue#readme) | ![Stars](https://img.shields.io/github/stars/continuedev/continue?style=flat-square&color=22d3ee&label=) |
+| [Aider](https://github.com/Aider-AI/aider) | **Proprietary AI Pair Programmers**<br>重型闭源 IDE 绑定、代码改动不透明 | Git 原生终端 AI 结对编程工具，支持代码库索引映射、多文件精准修改与自动提交，兼容几乎所有主流与本地模型。 | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | [Python / pipx or uv](https://github.com/Aider-AI/aider#readme) | ![Stars](https://img.shields.io/github/stars/Aider-AI/aider?style=flat-square&color=22d3ee&label=) |
+| [SWE-agent](https://github.com/princeton-nlp/SWE-agent) | **Devin**<br>闭源自动修复 GitHub Issue 的黑盒流程 | 普林斯顿团队开源的 Agent-Computer Interface（ACI）框架，让任意大模型自动定位、修复并验证 GitHub Issue。 | Linux · macOS<br>x86_64 · ARM | [Python / Docker](https://github.com/princeton-nlp/SWE-agent#readme) | ![Stars](https://img.shields.io/github/stars/princeton-nlp/SWE-agent?style=flat-square&color=22d3ee&label=) |
+| [T3 Code](https://github.com/pingdotgg/t3code) | **Single-Vendor Agent Clients**<br>各厂商编码智能体客户端割裂，缺乏跨端统一协作入口 | 跨桌面、网页与移动端的开源编码智能体统一工作台，在一个界面内聚合调度多个本地与云端智能体。 | Windows · macOS · Linux · Web · Mobile<br>x86_64 · Apple Silicon | [Desktop / Node.js](https://github.com/pingdotgg/t3code#readme) | ![Stars](https://img.shields.io/github/stars/pingdotgg/t3code?style=flat-square&color=22d3ee&label=) |
+| [Orca](https://github.com/stablyai/orca) | **Single-Session Coding Agents**<br>本地并行运行多个编程智能体易产生分支冲突与环境污染 | 跨平台多智能体桌面调度器，在隔离沙箱中并行运行并实时监控多个编程智能体。 | macOS · Windows · Linux<br>x86_64 · Apple Silicon | [Desktop App / Node.js](https://github.com/stablyai/orca#readme) | ![Stars](https://img.shields.io/github/stars/stablyai/orca?style=flat-square&color=22d3ee&label=) |
 
 <a id="agent-plugins"></a>
 ## 🧩 智能体插件、Skills 与中间件生态
 
-| 项目 | 原工具与限制 | 突破点 | 系统与硬件 | 星标 |
-|---|---|---|---|---:|
-| [Superpowers](https://github.com/obra/superpowers) | **Ad-hoc Coding Agent Prompts**<br>缺乏可复用的工程化插件，智能体容易跳过方案设计与测试直接乱改代码 | 爆款开源智能体工程技能框架，为主流编程智能体注入结构化规划、严格 TDD、子代理拆解与分步代码审查插件能力。 | macOS · Windows · Linux<br>Cross-Platform | ![Stars](https://img.shields.io/github/stars/obra/superpowers?style=flat-square&color=22d3ee&label=) |
-| [Skills for Real Engineers](https://github.com/mattpocock/skills) | **Proprietary IDE Workflow Templates**<br>高质量需求对齐与交接流程分散在私有模板中，无法跨智能体复用 | 跨智能体可移植的 `.agents` 工程技能包，内置广受好评的 `grill-me` 需求拷问与 `handoff` 会话交接插件。 | macOS · Windows · Linux<br>Cross-Platform | ![Stars](https://img.shields.io/github/stars/mattpocock/skills?style=flat-square&color=22d3ee&label=) |
-| [Agent Skills](https://github.com/anthropics/skills) | **Monolithic System Prompts**<br>庞大静态提示词占用上下文且难以标准化封装分发 | 定义可移植 `SKILL.md` 规范的开源技能仓库，包含 Skill Creator 评测工具与文档处理等即插即用能力模块。 | macOS · Windows · Linux<br>Cross-Platform | ![Stars](https://img.shields.io/github/stars/anthropics/skills?style=flat-square&color=22d3ee&label=) |
-| [MCP Reference Servers](https://github.com/modelcontextprotocol/servers) | **Proprietary Tool Integrations**<br>不同 AI 应用的插件互不兼容，文件、Git、记忆等能力被迫重复造轮子 | Model Context Protocol（MCP）官方参考插件集合，一套协议让所有兼容智能体安全接入文件系统、Git、抓取与知识记忆。 | Windows · macOS · Linux<br>Cross-Platform | ![Stars](https://img.shields.io/github/stars/modelcontextprotocol/servers?style=flat-square&color=22d3ee&label=) |
-| [Context7 MCP](https://github.com/upstash/context7) | **Stale LLM Training Cutoffs**<br>大模型知识滞后导致编写新版 SDK 代码时频繁产生幻觉 | 即插即用的 MCP 文档插件，实时将最新版本框架文档与代码示例注入任意编程智能体，大幅消除 API 幻觉。 | Windows · macOS · Linux<br>Cross-Platform | ![Stars](https://img.shields.io/github/stars/upstash/context7?style=flat-square&color=22d3ee&label=) |
-| [Browser Use](https://github.com/browser-use/browser-use) | **OpenAI Operator / Cloud Browsers**<br>闭源云端网页操控智能体收费昂贵且无法接入本地浏览器会话 | 跨平台开源 AI 浏览器控制内核与插件层，让任意视觉/工具大模型精准操控本地或无头浏览器完成复杂网页任务。 | Windows · macOS · Linux<br>x86_64 · Apple Silicon | ![Stars](https://img.shields.io/github/stars/browser-use/browser-use?style=flat-square&color=22d3ee&label=) |
-| [Stagehand](https://github.com/browserbase/stagehand) | **Brittle Automation Scripts &amp; Closed Web Agents**<br>传统选择器易因页面改版失效，纯云端智能体又难以精细可控 | 构建在 Playwright 之上的开源 AI 浏览器插件框架，融合自然语言操控与确定性脚本控制。 | Windows · macOS · Linux<br>Cross-Platform | ![Stars](https://img.shields.io/github/stars/browserbase/stagehand?style=flat-square&color=22d3ee&label=) |
-| [Firecrawl](https://github.com/firecrawl/firecrawl) | **Proprietary Web Search &amp; Extraction Pipelines**<br>动态渲染网页结构混乱，智能体难以稳定提取高质量上下文 | 可自托管的网页转 Markdown 抓取引擎与 MCP 插件，将任意动态站点转化为干净的智能体可读上下文。 | Linux · macOS · Windows<br>x86_64 · ARM | ![Stars](https://img.shields.io/github/stars/firecrawl/firecrawl?style=flat-square&color=22d3ee&label=) |
-| [Plannotator](https://github.com/backnotprop/plannotator) | **Opaque Terminal Plan Approvals**<br>在纯终端里审阅智能体的长篇计划和 Diff 体验极差且容易漏错 | 开源计划审查拦截器插件，在智能体动手改代码前弹出可视化批注界面，让开发者精准评审并修订执行计划。 | macOS · Windows · Linux<br>Cross-Platform | ![Stars](https://img.shields.io/github/stars/backnotprop/plannotator?style=flat-square&color=22d3ee&label=) |
+| 项目 | 原工具与限制 | 突破点 | 系统与硬件 | 安装方式 | 星标 |
+|---|---|---|---|---|---:|
+| [Superpowers](https://github.com/obra/superpowers) | **Ad-hoc Coding Agent Prompts**<br>缺乏可复用的工程化插件，智能体容易跳过方案设计与测试直接乱改代码 | 爆款开源智能体工程技能框架，为主流编程智能体注入结构化规划、严格 TDD、子代理拆解与分步代码审查插件能力。 | macOS · Windows · Linux<br>Cross-Platform | [Agent Skills Plugin](https://github.com/obra/superpowers#readme) | ![Stars](https://img.shields.io/github/stars/obra/superpowers?style=flat-square&color=22d3ee&label=) |
+| [Skills for Real Engineers](https://github.com/mattpocock/skills) | **Proprietary IDE Workflow Templates**<br>高质量需求对齐与交接流程分散在私有模板中，无法跨智能体复用 | 跨智能体可移植的 `.agents` 工程技能包，内置广受好评的 `grill-me` 需求拷问与 `handoff` 会话交接插件。 | macOS · Windows · Linux<br>Cross-Platform | [Agent Skills Pack](https://github.com/mattpocock/skills#readme) | ![Stars](https://img.shields.io/github/stars/mattpocock/skills?style=flat-square&color=22d3ee&label=) |
+| [Agent Skills](https://github.com/anthropics/skills) | **Monolithic System Prompts**<br>庞大静态提示词占用上下文且难以标准化封装分发 | 定义可移植 `SKILL.md` 规范的开源技能仓库，包含 Skill Creator 评测工具与文档处理等即插即用能力模块。 | macOS · Windows · Linux<br>Cross-Platform | [Agent Skills Spec](https://github.com/anthropics/skills#readme) | ![Stars](https://img.shields.io/github/stars/anthropics/skills?style=flat-square&color=22d3ee&label=) |
+| [MCP Reference Servers](https://github.com/modelcontextprotocol/servers) | **Proprietary Tool Integrations**<br>不同 AI 应用的插件互不兼容，文件、Git、记忆等能力被迫重复造轮子 | Model Context Protocol（MCP）官方参考插件集合，一套协议让所有兼容智能体安全接入文件系统、Git、抓取与知识记忆。 | Windows · macOS · Linux<br>Cross-Platform | [Node.js / npx / Python](https://github.com/modelcontextprotocol/servers#readme) | ![Stars](https://img.shields.io/github/stars/modelcontextprotocol/servers?style=flat-square&color=22d3ee&label=) |
+| [Context7 MCP](https://github.com/upstash/context7) | **Stale LLM Training Cutoffs**<br>大模型知识滞后导致编写新版 SDK 代码时频繁产生幻觉 | 即插即用的 MCP 文档插件，实时将最新版本框架文档与代码示例注入任意编程智能体，大幅消除 API 幻觉。 | Windows · macOS · Linux<br>Cross-Platform | [MCP Server / npx](https://github.com/upstash/context7#readme) | ![Stars](https://img.shields.io/github/stars/upstash/context7?style=flat-square&color=22d3ee&label=) |
+| [Browser Use](https://github.com/browser-use/browser-use) | **OpenAI Operator / Cloud Browsers**<br>闭源云端网页操控智能体收费昂贵且无法接入本地浏览器会话 | 跨平台开源 AI 浏览器控制内核与插件层，让任意视觉/工具大模型精准操控本地或无头浏览器完成复杂网页任务。 | Windows · macOS · Linux<br>x86_64 · Apple Silicon | [Python / pip + Playwright](https://github.com/browser-use/browser-use#readme) | ![Stars](https://img.shields.io/github/stars/browser-use/browser-use?style=flat-square&color=22d3ee&label=) |
+| [Stagehand](https://github.com/browserbase/stagehand) | **Brittle Automation Scripts &amp; Closed Web Agents**<br>传统选择器易因页面改版失效，纯云端智能体又难以精细可控 | 构建在 Playwright 之上的开源 AI 浏览器插件框架，融合自然语言操控与确定性脚本控制。 | Windows · macOS · Linux<br>Cross-Platform | [Node.js / npm + Playwright](https://github.com/browserbase/stagehand#readme) | ![Stars](https://img.shields.io/github/stars/browserbase/stagehand?style=flat-square&color=22d3ee&label=) |
+| [Firecrawl](https://github.com/firecrawl/firecrawl) | **Proprietary Web Search &amp; Extraction Pipelines**<br>动态渲染网页结构混乱，智能体难以稳定提取高质量上下文 | 可自托管的网页转 Markdown 抓取引擎与 MCP 插件，将任意动态站点转化为干净的智能体可读上下文。 | Linux · macOS · Windows<br>x86_64 · ARM | [Docker Compose / MCP](https://github.com/firecrawl/firecrawl#readme) | ![Stars](https://img.shields.io/github/stars/firecrawl/firecrawl?style=flat-square&color=22d3ee&label=) |
+| [Plannotator](https://github.com/backnotprop/plannotator) | **Opaque Terminal Plan Approvals**<br>在纯终端里审阅智能体的长篇计划和 Diff 体验极差且容易漏错 | 开源计划审查拦截器插件，在智能体动手改代码前弹出可视化批注界面，让开发者精准评审并修订执行计划。 | macOS · Windows · Linux<br>Cross-Platform | [CLI / Agent Hook Plugin](https://github.com/backnotprop/plannotator#readme) | ![Stars](https://img.shields.io/github/stars/backnotprop/plannotator?style=flat-square&color=22d3ee&label=) |
 
 <a id="ai-apps"></a>
 ## 🚀 热门闭源 AI 产品开源复刻平替
 
-| 项目 | 原工具与限制 | 突破点 | 系统与硬件 | 星标 |
-|---|---|---|---|---:|
-| [Vane (formerly Perplexica)](https://github.com/ItzCrazyKns/Vane) | **Perplexity**<br>闭源云端 AI 搜索引擎，存在次数限制与检索隐私顾虑 | 原 Perplexica，可自托管的开源 AI 搜索引擎，结合 SearxNG 元搜索与本地 Ollama / 云端模型实现带引用的私密深度检索。 | Linux · macOS · Windows · Web<br>CPU · GPU · Local LLM | ![Stars](https://img.shields.io/github/stars/ItzCrazyKns/Vane?style=flat-square&color=22d3ee&label=) |
-| [Open Notebook](https://github.com/lfnovo/open-notebook) | **Google NotebookLM**<br>仅限云端使用、强绑定单一生态且文档需上传第三方服务器 | 隐私优先的开源 NotebookLM 复刻版，支持多模型/本地模型接入、多源文档问答与 AI 播客音频生成。 | Linux · macOS · Windows · Web<br>CPU · GPU · Local LLM | ![Stars](https://img.shields.io/github/stars/lfnovo/open-notebook?style=flat-square&color=22d3ee&label=) |
-| [SurfSense](https://github.com/MODSetter/SurfSense) | **NotebookLM / Perplexity**<br>缺少可自托管且打通 Slack、Notion、Linear 与本地资料的个人研究代理 | 融合 NotebookLM 与 Perplexity 理念的开源个人知识研究代理，可对接多平台外部数据源与本地模型。 | Linux · macOS · Windows · Web<br>CPU · GPU · Local LLM | ![Stars](https://img.shields.io/github/stars/MODSetter/SurfSense?style=flat-square&color=22d3ee&label=) |
-| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | **Closed Enterprise RAG &amp; Custom GPTs**<br>企业文档问答与自定义智能体受限于付费云端平台 | 一站式跨平台桌面端与 Docker 本地知识库工作台，内置文档解析、无代码智能体与 MCP 工具接入。 | Windows · macOS · Linux · Web<br>CPU · GPU · Apple Silicon · Local LLM | ![Stars](https://img.shields.io/github/stars/Mintplex-Labs/anything-llm?style=flat-square&color=22d3ee&label=) |
-| [bolt.diy](https://github.com/stackblitz-labs/bolt.diy) | **Bolt.new / v0 / Lovable**<br>AI 全栈应用生成受限于云端 Token 计费与单一模型绑定 | Bolt 开源社区版，支持本地 Ollama 与主流云端 API 自由切换，在浏览器沙箱中即时生成并导出全栈应用。 | Windows · macOS · Linux · Web<br>x86_64 · Apple Silicon · Local LLM | ![Stars](https://img.shields.io/github/stars/stackblitz-labs/bolt.diy?style=flat-square&color=22d3ee&label=) |
-| [Dyad](https://github.com/dyad-sh/dyad) | **Lovable / v0**<br>云端应用生成器将源码与运行环境锁在远程沙箱内 | 免费、本地优先的开源 AI 应用构建桌面工具，完全掌控本地源码与 Git 历史，摆脱云端锁定。 | macOS · Windows · Linux<br>x86_64 · Apple Silicon · Local LLM | ![Stars](https://img.shields.io/github/stars/dyad-sh/dyad?style=flat-square&color=22d3ee&label=) |
+| 项目 | 原工具与限制 | 突破点 | 系统与硬件 | 安装方式 | 星标 |
+|---|---|---|---|---|---:|
+| [Vane (formerly Perplexica)](https://github.com/ItzCrazyKns/Vane) | **Perplexity**<br>闭源云端 AI 搜索引擎，存在次数限制与检索隐私顾虑 | 原 Perplexica，可自托管的开源 AI 搜索引擎，结合 SearxNG 元搜索与本地 Ollama / 云端模型实现带引用的私密深度检索。 | Linux · macOS · Windows · Web<br>CPU · GPU · Local LLM | [Docker Compose](https://github.com/ItzCrazyKns/Vane#readme) | ![Stars](https://img.shields.io/github/stars/ItzCrazyKns/Vane?style=flat-square&color=22d3ee&label=) |
+| [Open Notebook](https://github.com/lfnovo/open-notebook) | **Google NotebookLM**<br>仅限云端使用、强绑定单一生态且文档需上传第三方服务器 | 隐私优先的开源 NotebookLM 复刻版，支持多模型/本地模型接入、多源文档问答与 AI 播客音频生成。 | Linux · macOS · Windows · Web<br>CPU · GPU · Local LLM | [Docker Compose / Python](https://github.com/lfnovo/open-notebook#readme) | ![Stars](https://img.shields.io/github/stars/lfnovo/open-notebook?style=flat-square&color=22d3ee&label=) |
+| [SurfSense](https://github.com/MODSetter/SurfSense) | **NotebookLM / Perplexity**<br>缺少可自托管且打通 Slack、Notion、Linear 与本地资料的个人研究代理 | 融合 NotebookLM 与 Perplexity 理念的开源个人知识研究代理，可对接多平台外部数据源与本地模型。 | Linux · macOS · Windows · Web<br>CPU · GPU · Local LLM | [Docker Compose / Python](https://github.com/MODSetter/SurfSense#readme) | ![Stars](https://img.shields.io/github/stars/MODSetter/SurfSense?style=flat-square&color=22d3ee&label=) |
+| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | **Closed Enterprise RAG &amp; Custom GPTs**<br>企业文档问答与自定义智能体受限于付费云端平台 | 一站式跨平台桌面端与 Docker 本地知识库工作台，内置文档解析、无代码智能体与 MCP 工具接入。 | Windows · macOS · Linux · Web<br>CPU · GPU · Apple Silicon · Local LLM | [Desktop App / Docker](https://github.com/Mintplex-Labs/anything-llm#readme) | ![Stars](https://img.shields.io/github/stars/Mintplex-Labs/anything-llm?style=flat-square&color=22d3ee&label=) |
+| [bolt.diy](https://github.com/stackblitz-labs/bolt.diy) | **Bolt.new / v0 / Lovable**<br>AI 全栈应用生成受限于云端 Token 计费与单一模型绑定 | Bolt 开源社区版，支持本地 Ollama 与主流云端 API 自由切换，在浏览器沙箱中即时生成并导出全栈应用。 | Windows · macOS · Linux · Web<br>x86_64 · Apple Silicon · Local LLM | [Node.js / pnpm or Docker](https://github.com/stackblitz-labs/bolt.diy#readme) | ![Stars](https://img.shields.io/github/stars/stackblitz-labs/bolt.diy?style=flat-square&color=22d3ee&label=) |
+| [Dyad](https://github.com/dyad-sh/dyad) | **Lovable / v0**<br>云端应用生成器将源码与运行环境锁在远程沙箱内 | 免费、本地优先的开源 AI 应用构建桌面工具，完全掌控本地源码与 Git 历史，摆脱云端锁定。 | macOS · Windows · Linux<br>x86_64 · Apple Silicon · Local LLM | [Desktop App (macOS/Win/Linux)](https://github.com/dyad-sh/dyad#readme) | ![Stars](https://img.shields.io/github/stars/dyad-sh/dyad?style=flat-square&color=22d3ee&label=) |
 
 <a id="hardware-ports"></a>
 ## 🔧 跨硬件与端侧推理移植引擎
 
-| 项目 | 原工具与限制 | 突破点 | 系统与硬件 | 星标 |
-|---|---|---|---|---:|
-| [llama.cpp](https://github.com/ggml-org/llama.cpp) | **CUDA-Only PyTorch LLM Stacks**<br>传统大模型推理强依赖高端 NVIDIA CUDA 显卡与沉重的 Python 环境 | 纯 C/C++ 跨硬件推理基石，通过 GGUF 量化将前沿大语言与视觉模型移植至 CPU、Apple Metal、AMD ROCm、Vulkan 显卡及各类端侧硬件。 | Windows · macOS · Linux · Android · iOS<br>CPU · Apple Silicon · NVIDIA CUDA · AMD ROCm · Vulkan · ARM | ![Stars](https://img.shields.io/github/stars/ggml-org/llama.cpp?style=flat-square&color=22d3ee&label=) |
-| [MLX LM](https://github.com/ml-explore/mlx-lm) | **CUDA-First LLM Inference &amp; Fine-Tuning**<br>原生 CUDA 生态无法充分发挥 Apple Silicon 统一内存架构优势 | 专为 Apple Silicon 统一内存打造的原生 MLX 大模型推理、量化与 LoRA 微调工具链。 | macOS<br>Apple Silicon | ![Stars](https://img.shields.io/github/stars/ml-explore/mlx-lm?style=flat-square&color=22d3ee&label=) |
-| [exo](https://github.com/exo-explore/exo) | **Datacenter Multi-GPU Clusters**<br>运行超大参数模型通常需要昂贵的同构机房多卡集群 | 去中心化家庭 AI 集群引擎，可将多台 Apple Silicon Mac（基于 MLX）或 Linux 节点分别组网为统一推理集群（Mac 与 Linux 暂不可混组，Linux GPU 支持开发中）。 | macOS · Linux<br>Apple Silicon · MLX · Distributed Cluster | ![Stars](https://img.shields.io/github/stars/exo-explore/exo?style=flat-square&color=22d3ee&label=) |
-| [PocketPal AI](https://github.com/a-ghorbani/pocketpal-ai) | **Desktop-Only Local LLM Runners**<br>离线本地大模型主要局限于桌面电脑，缺少顺手的手机端移植 | 开源 iOS 与 Android 掌上离线大模型应用，基于 llama.cpp（Metal/Vulkan）在手机端完全断网运行量化语言与视觉模型。 | iOS · Android<br>Mobile SoC · ARM · Vulkan · Metal | ![Stars](https://img.shields.io/github/stars/a-ghorbani/pocketpal-ai?style=flat-square&color=22d3ee&label=) |
+| 项目 | 原工具与限制 | 突破点 | 系统与硬件 | 安装方式 | 星标 |
+|---|---|---|---|---|---:|
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | **CUDA-Only PyTorch LLM Stacks**<br>传统大模型推理强依赖高端 NVIDIA CUDA 显卡与沉重的 Python 环境 | 纯 C/C++ 跨硬件推理基石，通过 GGUF 量化将前沿大语言与视觉模型移植至 CPU、Apple Metal、AMD ROCm、Vulkan 显卡及各类端侧硬件。 | Windows · macOS · Linux · Android · iOS<br>CPU · Apple Silicon · NVIDIA CUDA · AMD ROCm · Vulkan · ARM | [CMake / Homebrew / Release](https://github.com/ggml-org/llama.cpp#readme) | ![Stars](https://img.shields.io/github/stars/ggml-org/llama.cpp?style=flat-square&color=22d3ee&label=) |
+| [MLX LM](https://github.com/ml-explore/mlx-lm) | **CUDA-First LLM Inference &amp; Fine-Tuning**<br>原生 CUDA 生态无法充分发挥 Apple Silicon 统一内存架构优势 | 专为 Apple Silicon 统一内存打造的原生 MLX 大模型推理、量化与 LoRA 微调工具链。 | macOS<br>Apple Silicon | [Python / pip (Apple Silicon)](https://github.com/ml-explore/mlx-lm#readme) | ![Stars](https://img.shields.io/github/stars/ml-explore/mlx-lm?style=flat-square&color=22d3ee&label=) |
+| [exo](https://github.com/exo-explore/exo) | **Datacenter Multi-GPU Clusters**<br>运行超大参数模型通常需要昂贵的同构机房多卡集群 | 去中心化家庭 AI 集群引擎，可将多台 Apple Silicon Mac（基于 MLX）或 Linux 节点分别组网为统一推理集群（Mac 与 Linux 暂不可混组，Linux GPU 支持开发中）。 | macOS · Linux<br>Apple Silicon · MLX · Distributed Cluster | [Python / Git Clone](https://github.com/exo-explore/exo#readme) | ![Stars](https://img.shields.io/github/stars/exo-explore/exo?style=flat-square&color=22d3ee&label=) |
+| [PocketPal AI](https://github.com/a-ghorbani/pocketpal-ai) | **Desktop-Only Local LLM Runners**<br>离线本地大模型主要局限于桌面电脑，缺少顺手的手机端移植 | 开源 iOS 与 Android 掌上离线大模型应用，基于 llama.cpp（Metal/Vulkan）在手机端完全断网运行量化语言与视觉模型。 | iOS · Android<br>Mobile SoC · ARM · Vulkan · Metal | [iOS App Store / Android APK](https://github.com/a-ghorbani/pocketpal-ai#readme) | ![Stars](https://img.shields.io/github/stars/a-ghorbani/pocketpal-ai?style=flat-square&color=22d3ee&label=) |
+
+<a id="voice-audio"></a>
+## 🎙️ 语音合成、听写与实时音频移植
+
+| 项目 | 原工具与限制 | 突破点 | 系统与硬件 | 安装方式 | 星标 |
+|---|---|---|---|---|---:|
+| [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | **Cloud Speech-to-Text APIs**<br>原版 PyTorch Whisper 依赖沉重的 Python/CUDA 环境或付费云端转写 API | 纯 C/C++ 零依赖 Whisper 移植版，可在 CPU、Apple Metal、Core ML、CUDA、Vulkan、Android 与 iOS 上离线高速转写。 | Windows · macOS · Linux · Android · iOS<br>CPU · Apple Silicon · NVIDIA CUDA · Vulkan · ARM | [CMake / Homebrew](https://github.com/ggml-org/whisper.cpp#readme) | ![Stars](https://img.shields.io/github/stars/ggml-org/whisper.cpp?style=flat-square&color=22d3ee&label=) |
+| [Handy](https://github.com/cjpais/Handy) | **Wispr Flow / Superwhisper**<br>热门 AI 语音输入与听写工具多为订阅制或仅支持 macOS | 免费、离线优先的 MIT 开源 Rust 桌面听写工具，将快捷键语音输入带到 macOS、Windows 与 Linux，音频完全不出本地。 | macOS · Windows · Linux<br>Apple Silicon · x86_64 · CPU | [Desktop Release / Cargo](https://github.com/cjpais/Handy#readme) | ![Stars](https://img.shields.io/github/stars/cjpais/Handy?style=flat-square&color=22d3ee&label=) |
+| [Chatterbox TTS](https://github.com/resemble-ai/chatterbox) | **ElevenLabs**<br>富有表现力的神经网络语音合成与音色克隆长期受限于昂贵的云端按字计费 API | MIT 开源神经网络语音合成模型，支持情感强度调节与零样本音色克隆，可在本地完全自主部署。 | Linux · Windows · macOS<br>NVIDIA CUDA · Apple Silicon · CPU | [Python / pip](https://github.com/resemble-ai/chatterbox#readme) | ![Stars](https://img.shields.io/github/stars/resemble-ai/chatterbox?style=flat-square&color=22d3ee&label=) |
+| [Kokoro-82M](https://github.com/hexgrad/kokoro) | **Heavy Cloud TTS Models**<br>自然流畅的语音合成往往依赖大显存显卡或承受云端网络延迟 | Apache-2.0 仅 82M 参数的超轻量语音合成引擎，在普通 CPU、Apple Silicon 与端侧设备上即可实时生成自然人声。 | Linux · macOS · Windows<br>CPU · Apple Silicon · NVIDIA CUDA | [Python / pip](https://github.com/hexgrad/kokoro#readme) | ![Stars](https://img.shields.io/github/stars/hexgrad/kokoro?style=flat-square&color=22d3ee&label=) |
+| [RealtimeSTT](https://github.com/KoljaB/RealtimeSTT) | **Proprietary Real-Time Voice Pipelines**<br>搭建低延迟唤醒词与流式语音识别链路通常被迫绑定商业云端 SDK | Apache-2.0 本地流式语音识别库，整合语音活动检测、唤醒词与实时转写，可直接驱动开源语音智能体。 | Windows · Linux · macOS<br>NVIDIA CUDA · CPU | [Python / pip](https://github.com/KoljaB/RealtimeSTT#readme) | ![Stars](https://img.shields.io/github/stars/KoljaB/RealtimeSTT?style=flat-square&color=22d3ee&label=) |
+
+<a id="creative-media"></a>
+## 🎨 图像、视频与低显存创作魔改
+
+| 项目 | 原工具与限制 | 突破点 | 系统与硬件 | 安装方式 | 星标 |
+|---|---|---|---|---|---:|
+| [ComfyUI](https://github.com/Comfy-Org/ComfyUI) | **Midjourney / Runway / Cloud Studios**<br>闭源云端图像与视频平台黑盒运行、按次计费且无法自定义底层管线 | GPL-3.0 模块化节点式图像/视频/音频生成引擎，支持智能低显存调度并覆盖 CUDA、AMD ROCm、Apple Silicon 与 Intel 显卡。 | Windows · Linux · macOS<br>NVIDIA CUDA · AMD ROCm · Apple Silicon · CPU | [Desktop App / Python](https://github.com/Comfy-Org/ComfyUI#readme) | ![Stars](https://img.shields.io/github/stars/Comfy-Org/ComfyUI?style=flat-square&color=22d3ee&label=) |
+| [FramePack](https://github.com/lllyasviel/FramePack) | **Datacenter Video Generation Models**<br>长视频扩散模型通常需要 24GB–80GB 专业显卡或高额云端算力订阅 | Apache-2.0 渐进式帧上下文压缩魔改架构，让 13B 级视频生成模型可在仅 6GB 显存的消费级笔记本显卡上本地运行。 | Windows · Linux<br>NVIDIA CUDA · Low-VRAM GPU | [Git Clone / Python](https://github.com/lllyasviel/FramePack#readme) | ![Stars](https://img.shields.io/github/stars/lllyasviel/FramePack?style=flat-square&color=22d3ee&label=) |
+| [InvokeAI](https://github.com/invoke-ai/InvokeAI) | **Adobe Firefly / Midjourney Web**<br>专业级局部重绘、扩图与统一画布体验多封闭在付费云端设计套件中 | Apache-2.0 本地 AI 创作工作台，结合类 Photoshop 统一画布与可视化工作流，适配 CUDA、ROCm 与 Apple Silicon。 | Windows · macOS · Linux<br>NVIDIA CUDA · AMD ROCm · Apple Silicon | [Launcher / Python](https://github.com/invoke-ai/InvokeAI#readme) | ![Stars](https://img.shields.io/github/stars/invoke-ai/InvokeAI?style=flat-square&color=22d3ee&label=) |
+| [SD WebUI Forge](https://github.com/lllyasviel/stable-diffusion-webui-forge) | **Stock Stable Diffusion WebUI**<br>原版 WebUI 在 6GB–8GB 显存显卡上速度偏慢且频繁爆显存 | AGPL-3.0 社区深度魔改分支，重构显存管理与注意力后端，让消费级中低端显卡大幅提速并稳定出图。 | Windows · Linux<br>NVIDIA CUDA · Low-VRAM GPU | [Git Clone / Package](https://github.com/lllyasviel/stable-diffusion-webui-forge#readme) | ![Stars](https://img.shields.io/github/stars/lllyasviel/stable-diffusion-webui-forge?style=flat-square&color=22d3ee&label=) |
+| [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) | **PyTorch-Only Diffusion Pipelines**<br>传统图像生成仓库强依赖数 GB 的 PyTorch 与 CUDA 运行环境 | MIT 纯 C/C++ GGML 扩散模型移植版，支持量化运行 FLUX/SD 模型，跨 CPU、Metal、Vulkan、ROCm 与 CUDA 极简运行。 | Windows · macOS · Linux<br>CPU · Apple Silicon · Vulkan · AMD ROCm · NVIDIA CUDA | [CMake / Release Binary](https://github.com/leejet/stable-diffusion.cpp#readme) | ![Stars](https://img.shields.io/github/stars/leejet/stable-diffusion.cpp?style=flat-square&color=22d3ee&label=) |
+
+<a id="agent-infra"></a>
+## 🧠 智能体记忆、本地网关与模型路由
+
+| 项目 | 原工具与限制 | 突破点 | 系统与硬件 | 安装方式 | 星标 |
+|---|---|---|---|---|---:|
+| [Ollama](https://github.com/ollama/ollama) | **Cloud-Only Model APIs**<br>本地运行开源大模型过去需要手动处理量化、底层参数与 API 封装 | MIT 一键式跨平台本地大模型运行时与 OpenAI 兼容服务，是绝大多数开源本地智能体的默认底层引擎。 | macOS · Linux · Windows<br>Apple Silicon · NVIDIA CUDA · AMD ROCm · CPU | [Official Installer / CLI](https://github.com/ollama/ollama#readme) | ![Stars](https://img.shields.io/github/stars/ollama/ollama?style=flat-square&color=22d3ee&label=) |
+| [vLLM](https://github.com/vllm-project/vllm) | **Proprietary High-Throughput LLM APIs**<br>高并发、低延迟的 OpenAI 兼容推理服务长期被商业 API 云平台垄断 | Apache-2.0 PagedAttention 高吞吐推理引擎，已广泛移植至 CUDA、AMD ROCm、Intel XPU、TPU 与 CPU，支持自托管生产级部署。 | Linux<br>NVIDIA CUDA · AMD ROCm · CPU | [Python / Docker](https://github.com/vllm-project/vllm#readme) | ![Stars](https://img.shields.io/github/stars/vllm-project/vllm?style=flat-square&color=22d3ee&label=) |
+| [Mem0](https://github.com/mem0ai/mem0) | **Vendor-Locked ChatGPT / Claude Memory**<br>持久化个人记忆被锁死在单一厂商的聊天应用内部，无法跨智能体共享 | Apache-2.0 可自托管的通用智能体记忆层与 MCP 连接器，让任意开源智能体共享可迁移的持久化记忆。 | Linux · macOS · Windows<br>Cross-Platform · Local LLM | [Python / pip / Docker](https://github.com/mem0ai/mem0#readme) | ![Stars](https://img.shields.io/github/stars/mem0ai/mem0?style=flat-square&color=22d3ee&label=) |
+| [LibreChat](https://github.com/LibreChat-AI/LibreChat) | **ChatGPT Plus / Claude / Gemini Web UIs**<br>用户被迫为多个封闭网页聊天界面重复付费且历史记录互相割裂 | MIT 可自托管的一站式多模型对话工作台，统一接入 OpenAI、Anthropic、Google、Ollama、MCP 工具与代码解释器。 | Linux · macOS · Windows · Web<br>x86_64 · ARM · Local LLM | [Docker Compose](https://github.com/LibreChat-AI/LibreChat#readme) | ![Stars](https://img.shields.io/github/stars/LibreChat-AI/LibreChat?style=flat-square&color=22d3ee&label=) |
+| [Graphiti](https://github.com/getzep/graphiti) | **Static Vector-Only Agent Memory**<br>普通向量检索缺乏时间演化与实体关系建模，长周期智能体记忆易冲突过时 | Apache-2.0 时序感知知识图谱记忆引擎与 MCP 服务，让智能体能够随时间准确追踪并更新事实关系。 | Linux · macOS · Windows<br>Cross-Platform · Local LLM | [Python / Docker / MCP](https://github.com/getzep/graphiti#readme) | ![Stars](https://img.shields.io/github/stars/getzep/graphiti?style=flat-square&color=22d3ee&label=) |
 
 ## 加入联盟，提交项目
 

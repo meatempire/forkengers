@@ -17,8 +17,8 @@ class CatalogValidationTests(unittest.TestCase):
         self.catalog = validate_data.load()
 
     def test_live_catalog_passes_validation(self):
-        self.assertGreaterEqual(len(self.catalog["projects"]), 40)
-        self.assertEqual(len(self.catalog["categories"]), 6)
+        self.assertGreaterEqual(len(self.catalog["projects"]), 55)
+        self.assertEqual(len(self.catalog["categories"]), 9)
 
     def test_duplicate_repo_rejected_case_insensitively(self):
         mutated = copy.deepcopy(self.catalog)
@@ -49,6 +49,12 @@ class CatalogValidationTests(unittest.TestCase):
         mutated = copy.deepcopy(self.catalog)
         mutated["projects"][0]["breakthroughZh"] = "   "
         with self.assertRaisesRegex(ValueError, "breakthroughZh"):
+            validate_data.validate(mutated)
+
+    def test_missing_agent_install_fields_rejected(self):
+        mutated = copy.deepcopy(self.catalog)
+        mutated["projects"][0]["agentInstallNotesZh"] = ""
+        with self.assertRaisesRegex(ValueError, "agentInstallNotesZh"):
             validate_data.validate(mutated)
 
 

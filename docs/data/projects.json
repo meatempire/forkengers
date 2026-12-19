@@ -54,6 +54,30 @@
       "nameZh": "跨硬件与端侧推理移植引擎",
       "description": "Community-driven runtimes and ports liberating AI models from NVIDIA-only constraints to Apple Silicon MLX, AMD ROCm, Vulkan, CPU, and mobile.",
       "descriptionZh": "打破 NVIDIA CUDA 单一硬件依赖，将大模型移植至 Apple Silicon MLX、AMD ROCm、Vulkan、纯 CPU 与手机端侧的开源引擎。"
+    },
+    {
+      "id": "voice-audio",
+      "icon": "🎙️",
+      "name": "Voice, Speech & Dictation Ports",
+      "nameZh": "语音合成、听写与实时音频移植",
+      "description": "Offline, cross-OS open-source alternatives to ElevenLabs, OpenAI Realtime Voice, and macOS-only dictation apps.",
+      "descriptionZh": "ElevenLabs、实时语音 API 与仅限 macOS 听写工具的离线、跨系统开源替代与端侧移植版。"
+    },
+    {
+      "id": "creative-media",
+      "icon": "🎨",
+      "name": "Image, Video & Low-VRAM Mods",
+      "nameZh": "图像、视频与低显存创作魔改",
+      "description": "Local creative studios, C++ ports, and low-VRAM optimizations liberating image and video generation from cloud paywalls and 24GB+ GPUs.",
+      "descriptionZh": "打破云端付费墙与高端显存门槛的本地图像/视频创作引擎、C++ 移植版与消费级低显存魔改方案。"
+    },
+    {
+      "id": "agent-infra",
+      "icon": "🧠",
+      "name": "Agent Memory, Gateways & Routers",
+      "nameZh": "智能体记忆、本地网关与模型路由",
+      "description": "Self-hosted local LLM runners, high-throughput serving engines, unified chat workspaces, and persistent agent memory graphs.",
+      "descriptionZh": "自托管本地模型运行环境、高吞吐推理服务、多模型统一工作台与持久化智能体记忆图谱。"
     }
   ],
   "projects": [
@@ -86,9 +110,12 @@
         "byok",
         "local-first"
       ],
-      "stars": 30670,
+      "stars": 30742,
       "archived": false,
-      "pushedAt": "2026-12-18T07:10:27Z"
+      "pushedAt": "2026-12-18T07:10:27Z",
+      "installMethod": "Python / Git Clone",
+      "agentInstallNotes": "Check macOS Accessibility & Screen Recording permissions; start with dry-run mode before enabling `--live`.",
+      "agentInstallNotesZh": "需授予 macOS 辅助功能与录屏权限，建议先用默认干跑模式测试再开启 `--live`。"
     },
     {
       "id": "opensky",
@@ -120,9 +147,12 @@
         "whisper",
         "workflows"
       ],
-      "stars": 5687,
+      "stars": 5695,
       "archived": false,
-      "pushedAt": "2026-12-18T13:35:21Z"
+      "pushedAt": "2026-12-18T13:35:21Z",
+      "installMethod": "Desktop Installer / Node.js",
+      "agentInstallNotes": "Check GitHub Releases for signed macOS/Windows/Linux installers, or run locally with Node.js + Ollama/Whisper.",
+      "agentInstallNotesZh": "优先查看 GitHub Releases 签名安装包，或用 Node.js 配合本地 Ollama/Whisper 启动。"
     },
     {
       "id": "spacedive",
@@ -151,7 +181,10 @@
       ],
       "stars": 33,
       "archived": false,
-      "pushedAt": "2026-12-15T19:44:21Z"
+      "pushedAt": "2026-12-15T19:44:21Z",
+      "installMethod": "Swift / Xcode (macOS)",
+      "agentInstallNotes": "Requires macOS with Swift/Xcode toolchain and a Gemini Live API key; grant screen/microphone permissions.",
+      "agentInstallNotesZh": "需 macOS Swift/Xcode 构建环境与 Gemini Live API Key，并授予麦克风与屏幕控制权限。"
     },
     {
       "id": "localdive",
@@ -182,9 +215,12 @@
         "on-device",
         "ollama"
       ],
-      "stars": 422,
+      "stars": 423,
       "archived": false,
-      "pushedAt": "2026-12-19T00:50:31Z"
+      "pushedAt": "2026-12-19T00:50:31Z",
+      "installMethod": "Python / Ollama",
+      "agentInstallNotes": "Ensure Ollama is running with a supported local VLM/Whisper stack before launching Localdive.",
+      "agentInstallNotesZh": "启动前请确保本地 Ollama 已运行并拉取所需的视觉语言与语音模型。"
     },
     {
       "id": "openskydive",
@@ -218,7 +254,10 @@
       ],
       "stars": 128,
       "archived": false,
-      "pushedAt": "2026-12-19T00:14:16Z"
+      "pushedAt": "2026-12-19T00:14:16Z",
+      "installMethod": "Python / Git Clone",
+      "agentInstallNotes": "Verify OS display-server prerequisites (X11 on Linux) and configure local Ollama or API credentials.",
+      "agentInstallNotesZh": "安装前核查桌面控制依赖（Linux 需 X11），并配置本地 Ollama 或模型 API。"
     },
     {
       "id": "openwork",
@@ -250,9 +289,12 @@
         "skills",
         "local-first"
       ],
-      "stars": 24822,
+      "stars": 24820,
       "archived": false,
-      "pushedAt": "2026-12-18T23:48:36Z"
+      "pushedAt": "2026-12-18T23:48:36Z",
+      "installMethod": "Desktop Installer / Node.js",
+      "agentInstallNotes": "Check official Releases for Windows/macOS/Linux installers and configure your OpenCode/provider keys.",
+      "agentInstallNotesZh": "查看官方 Releases 下载跨平台安装包，完成后接入你的模型供应商或本地服务。"
     },
     {
       "id": "open-cowork",
@@ -284,7 +326,10 @@
       ],
       "stars": 2313,
       "archived": false,
-      "pushedAt": "2026-10-20T10:08:13Z"
+      "pushedAt": "2026-10-20T10:08:13Z",
+      "installMethod": "Desktop App / WSL2 or Lima",
+      "agentInstallNotes": "Requires WSL2 on Windows or Lima on macOS for isolated sandboxed execution.",
+      "agentInstallNotesZh": "Windows 需启用 WSL2、macOS 需配置 Lima 以运行隔离工作区沙箱。"
     },
     {
       "id": "open-claude-cowork",
@@ -316,7 +361,10 @@
       ],
       "stars": 4330,
       "archived": false,
-      "pushedAt": "2026-05-23T11:52:19Z"
+      "pushedAt": "2026-05-23T11:52:19Z",
+      "installMethod": "Node.js / Electron",
+      "agentInstallNotes": "Clone and install Node.js dependencies; configure your LLM provider and optional Composio Tool Router key.",
+      "agentInstallNotesZh": "克隆后安装 Node.js 依赖，配置模型 Key 及可选的 Composio Tool Router 令牌。"
     },
     {
       "id": "goose",
@@ -349,7 +397,10 @@
       ],
       "stars": 57868,
       "archived": false,
-      "pushedAt": "2026-12-18T17:32:08Z"
+      "pushedAt": "2026-12-18T17:32:08Z",
+      "installMethod": "CLI / Desktop Installer",
+      "agentInstallNotes": "Install via official script, Homebrew, or Desktop release, then run `goose configure` to pick your LLM.",
+      "agentInstallNotesZh": "通过官方脚本、Homebrew 或桌面版安装，随后运行 `goose configure` 选择模型。"
     },
     {
       "id": "picoclaw",
@@ -384,7 +435,10 @@
       ],
       "stars": 30220,
       "archived": false,
-      "pushedAt": "2026-11-26T17:15:31Z"
+      "pushedAt": "2026-11-26T17:15:31Z",
+      "installMethod": "Go Binary / Release",
+      "agentInstallNotes": "Download a single prebuilt Go binary for Linux/ARM/macOS/Windows or compile with `go build`.",
+      "agentInstallNotesZh": "直接下载对应架构（含 ARM/Linux/macOS/Windows）的单文件 Go 二进制或使用 `go build` 编译。"
     },
     {
       "id": "zeroclaw",
@@ -415,9 +469,12 @@
         "modular",
         "zero-overhead"
       ],
-      "stars": 33823,
+      "stars": 33819,
       "archived": false,
-      "pushedAt": "2026-12-19T00:48:57Z"
+      "pushedAt": "2026-12-19T01:29:59Z",
+      "installMethod": "Rust / Cargo / Release",
+      "agentInstallNotes": "Download a prebuilt release binary or build from source with `cargo build --release`.",
+      "agentInstallNotesZh": "下载预编译发行版或使用 `cargo build --release` 从源码编译。"
     },
     {
       "id": "ironclaw",
@@ -447,9 +504,12 @@
         "wasm-sandbox",
         "rust"
       ],
-      "stars": 12724,
+      "stars": 12723,
       "archived": false,
-      "pushedAt": "2026-11-09T17:36:48Z"
+      "pushedAt": "2026-11-09T17:36:48Z",
+      "installMethod": "Rust / Docker / WASM",
+      "agentInstallNotes": "Verify Rust toolchain and Docker availability if enabling containerized + WASM tool sandboxes.",
+      "agentInstallNotesZh": "如需启用容器与 WASM 沙箱隔离，请先确认 Rust 工具链与 Docker 可用。"
     },
     {
       "id": "nanobot",
@@ -481,7 +541,10 @@
       ],
       "stars": 50859,
       "archived": false,
-      "pushedAt": "2026-12-18T18:27:21Z"
+      "pushedAt": "2026-12-18T18:27:21Z",
+      "installMethod": "Python / pip",
+      "agentInstallNotes": "Install in a fresh Python venv and configure your API key or local OpenAI-compatible endpoint.",
+      "agentInstallNotesZh": "在独立 Python 虚拟环境中安装，并配置模型 API Key 或本地兼容接口。"
     },
     {
       "id": "nanoclaw",
@@ -512,7 +575,10 @@
       ],
       "stars": 31313,
       "archived": false,
-      "pushedAt": "2026-12-18T21:30:42Z"
+      "pushedAt": "2026-12-18T21:30:42Z",
+      "installMethod": "Node.js / Docker",
+      "agentInstallNotes": "Ensure Node.js and Docker (or Apple Container on macOS) are installed for isolated agent runs.",
+      "agentInstallNotesZh": "确认已安装 Node.js 与 Docker（或 macOS 容器运行时）以保障隔离执行。"
     },
     {
       "id": "openmanus",
@@ -545,7 +611,10 @@
       ],
       "stars": 59116,
       "archived": false,
-      "pushedAt": "2026-11-02T08:38:21Z"
+      "pushedAt": "2026-11-02T08:38:21Z",
+      "installMethod": "Python / uv or conda",
+      "agentInstallNotes": "Clone repo, create a clean Python environment, and copy `config/config.example.toml` to `config/config.toml`.",
+      "agentInstallNotesZh": "克隆仓库并创建独立 Python 环境，从 `config.example.toml` 生成配置文件并填入模型参数。"
     },
     {
       "id": "agenticseek",
@@ -576,9 +645,12 @@
         "privacy",
         "browser-agent"
       ],
-      "stars": 27759,
+      "stars": 27758,
       "archived": false,
-      "pushedAt": "2026-12-09T19:42:15Z"
+      "pushedAt": "2026-12-09T19:42:15Z",
+      "installMethod": "Python / Docker",
+      "agentInstallNotes": "Ensure Docker and a local LLM backend (Ollama/LM Studio) are running before starting the local agent stack.",
+      "agentInstallNotesZh": "启动前请确保 Docker 与本地模型服务（Ollama/LM Studio）已就绪。"
     },
     {
       "id": "hermes-agent",
@@ -608,9 +680,12 @@
         "open-weights",
         "self-hosted"
       ],
-      "stars": 274273,
+      "stars": 274283,
       "archived": false,
-      "pushedAt": "2026-12-19T00:56:29Z"
+      "pushedAt": "2026-12-19T01:35:55Z",
+      "installMethod": "Python / Git Clone",
+      "agentInstallNotes": "Set up an isolated Python environment and configure your open-weight or cloud model provider in upstream config.",
+      "agentInstallNotesZh": "创建独立 Python 环境，按上游文档配置开源权重模型或云端接口。"
     },
     {
       "id": "opencode",
@@ -641,9 +716,12 @@
         "tui",
         "mcp"
       ],
-      "stars": 234248,
+      "stars": 234255,
       "archived": false,
-      "pushedAt": "2026-12-19T00:58:42Z"
+      "pushedAt": "2026-12-19T01:35:30Z",
+      "installMethod": "CLI / Homebrew / npm",
+      "agentInstallNotes": "Install via `npm`/`brew`/curl script from upstream README and run `opencode` inside your project directory.",
+      "agentInstallNotesZh": "按上游文档用 `npm`/`brew` 或安装脚本安装，在项目根目录运行 `opencode` 即可。"
     },
     {
       "id": "openhands",
@@ -673,9 +751,12 @@
         "sandbox",
         "autonomous"
       ],
-      "stars": 95846,
+      "stars": 95847,
       "archived": false,
-      "pushedAt": "2026-12-19T00:03:54Z"
+      "pushedAt": "2026-12-19T00:03:54Z",
+      "installMethod": "Docker / Python",
+      "agentInstallNotes": "Requires Docker to launch the sandboxed code-execution runtime; follow upstream `docker run` or CLI instructions.",
+      "agentInstallNotesZh": "需安装 Docker 以运行隔离代码执行沙箱，按上游 `docker run` 或 CLI 指引启动。"
     },
     {
       "id": "cline",
@@ -706,9 +787,12 @@
         "mcp",
         "byok"
       ],
-      "stars": 72270,
+      "stars": 72258,
       "archived": false,
-      "pushedAt": "2026-12-18T12:41:03Z"
+      "pushedAt": "2026-12-18T12:41:03Z",
+      "installMethod": "VS Code Extension",
+      "agentInstallNotes": "Install directly from the VS Code Marketplace (or Open VSX) and select your preferred local/BYOK LLM provider.",
+      "agentInstallNotesZh": "直接从 VS Code 插件市场（或 Open VSX）安装，并在设置中配置本地或自带 Key 模型。"
     },
     {
       "id": "continue",
@@ -741,7 +825,10 @@
       ],
       "stars": 36701,
       "archived": false,
-      "pushedAt": "2026-12-09T10:05:43Z"
+      "pushedAt": "2026-12-09T10:05:43Z",
+      "installMethod": "VS Code / JetBrains Plugin",
+      "agentInstallNotes": "Install from VS Code Marketplace or JetBrains Marketplace, then connect Ollama, vLLM, or cloud APIs.",
+      "agentInstallNotesZh": "从 VS Code 或 JetBrains 插件市场安装，再接入 Ollama、vLLM 或云端 API。"
     },
     {
       "id": "aider",
@@ -774,7 +861,10 @@
       ],
       "stars": 50521,
       "archived": false,
-      "pushedAt": "2026-05-22T14:02:20Z"
+      "pushedAt": "2026-05-22T14:02:20Z",
+      "installMethod": "Python / pipx or uv",
+      "agentInstallNotes": "Install globally via `pipx`/`uv tool` or in a venv, then run `aider` inside any Git repository.",
+      "agentInstallNotesZh": "推荐用 `pipx` 或 `uv tool` 安装，在任意 Git 仓库目录运行 `aider` 即可结对编程。"
     },
     {
       "id": "swe-agent",
@@ -802,9 +892,12 @@
         "benchmark",
         "issue-solver"
       ],
-      "stars": 21008,
+      "stars": 21006,
       "archived": false,
-      "pushedAt": "2026-12-14T22:56:36Z"
+      "pushedAt": "2026-12-14T22:56:36Z",
+      "installMethod": "Python / Docker",
+      "agentInstallNotes": "Requires Docker and Python on Linux/macOS to execute isolated repository evaluation containers.",
+      "agentInstallNotesZh": "需在 Linux/macOS 上配合 Docker 与 Python 运行隔离的代码修复容器。"
     },
     {
       "id": "t3code",
@@ -836,9 +929,12 @@
         "cross-platform",
         "workspace"
       ],
-      "stars": 104927,
+      "stars": 104943,
       "archived": false,
-      "pushedAt": "2026-12-19T00:58:51Z"
+      "pushedAt": "2026-12-19T01:33:16Z",
+      "installMethod": "Desktop / Node.js",
+      "agentInstallNotes": "Check GitHub Releases for desktop builds or clone and run locally via Node.js/pnpm per upstream README.",
+      "agentInstallNotesZh": "查看 GitHub Releases 桌面构建，或按上游文档使用 Node.js/pnpm 本地启动。"
     },
     {
       "id": "orca",
@@ -867,9 +963,12 @@
         "sandbox",
         "orchestrator"
       ],
-      "stars": 194485,
+      "stars": 194539,
       "archived": false,
-      "pushedAt": "2026-12-19T00:57:45Z"
+      "pushedAt": "2026-12-19T01:34:39Z",
+      "installMethod": "Desktop App / Node.js",
+      "agentInstallNotes": "Download the desktop release for your OS and connect your local Git repos and coding agents.",
+      "agentInstallNotesZh": "下载对应系统的桌面版，接入本地 Git 仓库与已有编程智能体。"
     },
     {
       "id": "superpowers",
@@ -898,9 +997,12 @@
         "tdd",
         "workflow"
       ],
-      "stars": 340443,
+      "stars": 340455,
       "archived": false,
-      "pushedAt": "2026-12-18T17:52:18Z"
+      "pushedAt": "2026-12-18T17:52:18Z",
+      "installMethod": "Agent Skills Plugin",
+      "agentInstallNotes": "Install via your coding agent's plugin/skills command or clone into your agent's skills directory.",
+      "agentInstallNotesZh": "通过编程智能体的插件/Skills 命令安装，或克隆至对应智能体的 skills 目录。"
     },
     {
       "id": "mattpocock-skills",
@@ -929,9 +1031,12 @@
         "grill-me",
         "portable"
       ],
-      "stars": 352062,
+      "stars": 352078,
       "archived": false,
-      "pushedAt": "2026-12-18T14:01:40Z"
+      "pushedAt": "2026-12-18T14:01:40Z",
+      "installMethod": "Agent Skills Pack",
+      "agentInstallNotes": "Copy or install selected `.agents` skills (such as `grill-me`) into your agent's skills folder.",
+      "agentInstallNotesZh": "按需复制或安装 `.agents` 中的工程技能（如 `grill-me`）到智能体技能目录。"
     },
     {
       "id": "anthropics-skills",
@@ -959,9 +1064,12 @@
         "standard",
         "plugin"
       ],
-      "stars": 209520,
+      "stars": 209531,
       "archived": false,
-      "pushedAt": "2026-12-17T21:38:31Z"
+      "pushedAt": "2026-12-17T21:38:31Z",
+      "installMethod": "Agent Skills Spec",
+      "agentInstallNotes": "Follow upstream instructions to load individual `SKILL.md` folders into any Agent Skills-compatible client.",
+      "agentInstallNotesZh": "按上游文档将所需 `SKILL.md` 目录挂载至支持 Agent Skills 规范的客户端。"
     },
     {
       "id": "mcp-servers",
@@ -990,9 +1098,12 @@
         "standard",
         "tools"
       ],
-      "stars": 92999,
+      "stars": 93001,
       "archived": false,
-      "pushedAt": "2026-12-18T07:16:32Z"
+      "pushedAt": "2026-12-18T07:16:32Z",
+      "installMethod": "Node.js / npx / Python",
+      "agentInstallNotes": "Add desired servers (`filesystem`, `git`, `memory`, etc.) to your agent's MCP config via `npx` or `uvx`.",
+      "agentInstallNotesZh": "使用 `npx` 或 `uvx` 将所需参考服务（如 `filesystem`、`git`）添加到智能体 MCP 配置中。"
     },
     {
       "id": "context7",
@@ -1021,9 +1132,12 @@
         "docs",
         "coding-agent"
       ],
-      "stars": 66629,
+      "stars": 66632,
       "archived": false,
-      "pushedAt": "2026-12-18T21:17:19Z"
+      "pushedAt": "2026-12-18T21:17:19Z",
+      "installMethod": "MCP Server / npx",
+      "agentInstallNotes": "Register `@upstash/context7-mcp` in your coding agent's MCP settings for live version-accurate library docs.",
+      "agentInstallNotesZh": "在编程智能体的 MCP 配置中注册 `@upstash/context7-mcp` 即可注入最新框架文档。"
     },
     {
       "id": "browser-use",
@@ -1053,9 +1167,12 @@
         "plugin",
         "playwright"
       ],
-      "stars": 123854,
+      "stars": 123856,
       "archived": false,
-      "pushedAt": "2026-12-16T19:51:26Z"
+      "pushedAt": "2026-12-16T19:51:26Z",
+      "installMethod": "Python / pip + Playwright",
+      "agentInstallNotes": "Install `browser-use` in a Python venv and run `playwright install chromium` for browser automation.",
+      "agentInstallNotesZh": "在 Python 虚拟环境中安装 `browser-use` 并运行 `playwright install chromium` 安装浏览器内核。"
     },
     {
       "id": "stagehand",
@@ -1086,7 +1203,10 @@
       ],
       "stars": 26368,
       "archived": false,
-      "pushedAt": "2026-12-19T00:18:21Z"
+      "pushedAt": "2026-12-19T00:18:21Z",
+      "installMethod": "Node.js / npm + Playwright",
+      "agentInstallNotes": "Install `@browserbasehq/stagehand` via npm/pnpm with Playwright and configure your LLM provider.",
+      "agentInstallNotesZh": "使用 npm/pnpm 安装 `@browserbasehq/stagehand` 与 Playwright，并配置模型密钥。"
     },
     {
       "id": "firecrawl",
@@ -1116,9 +1236,12 @@
         "plugin",
         "web-data"
       ],
-      "stars": 221731,
+      "stars": 221735,
       "archived": false,
-      "pushedAt": "2026-12-18T23:07:23Z"
+      "pushedAt": "2026-12-18T23:07:23Z",
+      "installMethod": "Docker Compose / MCP",
+      "agentInstallNotes": "Self-host with upstream `docker compose` or attach the Firecrawl MCP server to your coding agent.",
+      "agentInstallNotesZh": "按上游 `docker compose` 自托管部署，或直接将 Firecrawl MCP 服务接入智能体。"
     },
     {
       "id": "plannotator",
@@ -1147,9 +1270,12 @@
         "coding-agent",
         "middleware"
       ],
-      "stars": 17575,
+      "stars": 17577,
       "archived": false,
-      "pushedAt": "2026-12-19T00:58:41Z"
+      "pushedAt": "2026-12-19T01:34:58Z",
+      "installMethod": "CLI / Agent Hook Plugin",
+      "agentInstallNotes": "Install via upstream CLI/hook setup to intercept plan approvals in your supported coding agent.",
+      "agentInstallNotesZh": "按上游 CLI 或 Hook 指引安装，即可在智能体提交计划时自动弹出可视化批注页。"
     },
     {
       "id": "vane-perplexica",
@@ -1183,7 +1309,10 @@
       ],
       "stars": 38577,
       "archived": false,
-      "pushedAt": "2026-12-01T18:45:16Z"
+      "pushedAt": "2026-12-01T18:45:16Z",
+      "installMethod": "Docker Compose",
+      "agentInstallNotes": "Clone and run via `docker compose up -d` (includes SearxNG), then configure Ollama or cloud LLMs in Settings.",
+      "agentInstallNotesZh": "克隆后运行 `docker compose up -d`（内置 SearxNG），在设置页绑定 Ollama 或云端模型。"
     },
     {
       "id": "open-notebook",
@@ -1217,7 +1346,10 @@
       ],
       "stars": 43000,
       "archived": false,
-      "pushedAt": "2026-12-18T12:52:32Z"
+      "pushedAt": "2026-12-18T12:52:32Z",
+      "installMethod": "Docker Compose / Python",
+      "agentInstallNotes": "Deploy via upstream `docker compose` or Python setup, then add your preferred LLM and TTS providers.",
+      "agentInstallNotesZh": "通过上游 `docker compose` 或 Python 方式部署，再配置所需大语言与语音模型。"
     },
     {
       "id": "surfsense",
@@ -1250,7 +1382,10 @@
       ],
       "stars": 17520,
       "archived": false,
-      "pushedAt": "2026-12-19T00:34:28Z"
+      "pushedAt": "2026-12-19T00:34:28Z",
+      "installMethod": "Docker Compose / Python",
+      "agentInstallNotes": "Follow upstream Docker setup to initialize backend services, Postgres/pgvector, and workspace connectors.",
+      "agentInstallNotesZh": "参照上游 Docker 文档启动后端、向量数据库与外部知识源连接器。"
     },
     {
       "id": "anything-llm",
@@ -1285,7 +1420,10 @@
       ],
       "stars": 69393,
       "archived": false,
-      "pushedAt": "2026-12-19T00:54:50Z"
+      "pushedAt": "2026-12-19T01:23:43Z",
+      "installMethod": "Desktop App / Docker",
+      "agentInstallNotes": "Download the native Windows/macOS/Linux desktop installer or run the official Docker image.",
+      "agentInstallNotesZh": "下载原生桌面安装包或运行官方 Docker 镜像，即可开箱体验本地 RAG 与 MCP 智能体。"
     },
     {
       "id": "bolt-diy",
@@ -1319,7 +1457,10 @@
       ],
       "stars": 20221,
       "archived": false,
-      "pushedAt": "2026-12-04T22:45:46Z"
+      "pushedAt": "2026-12-04T22:45:46Z",
+      "installMethod": "Node.js / pnpm or Docker",
+      "agentInstallNotes": "Clone, install with `pnpm` (or run Docker), and configure Ollama/OpenRouter/API keys in the UI.",
+      "agentInstallNotesZh": "克隆后用 `pnpm` 安装或用 Docker 启动，在界面中自由配置 Ollama 或云端 API。"
     },
     {
       "id": "dyad",
@@ -1350,9 +1491,12 @@
         "app-builder",
         "desktop"
       ],
-      "stars": 22615,
+      "stars": 22614,
       "archived": false,
-      "pushedAt": "2026-12-17T03:23:13Z"
+      "pushedAt": "2026-12-17T03:23:13Z",
+      "installMethod": "Desktop App (macOS/Win/Linux)",
+      "agentInstallNotes": "Download the official local desktop installer from GitHub Releases and connect your BYOK or local model.",
+      "agentInstallNotesZh": "从 GitHub Releases 下载本地桌面安装包，接入自有 API Key 或本地模型即可构建应用。"
     },
     {
       "id": "llama-cpp",
@@ -1389,9 +1533,12 @@
         "rocm",
         "cpu-inference"
       ],
-      "stars": 139766,
+      "stars": 139769,
       "archived": false,
-      "pushedAt": "2026-12-19T00:47:46Z"
+      "pushedAt": "2026-12-19T01:34:27Z",
+      "installMethod": "CMake / Homebrew / Release",
+      "agentInstallNotes": "Install via `brew`/`winget`/prebuilt release binaries or compile with CMake for CUDA/ROCm/Vulkan/Metal.",
+      "agentInstallNotesZh": "可通过 `brew`/`winget`/预编译包安装，或用 CMake 启用 CUDA/ROCm/Vulkan/Metal 加速编译。"
     },
     {
       "id": "mlx-lm",
@@ -1420,7 +1567,10 @@
       ],
       "stars": 8015,
       "archived": false,
-      "pushedAt": "2026-12-17T04:38:29Z"
+      "pushedAt": "2026-12-17T04:38:29Z",
+      "installMethod": "Python / pip (Apple Silicon)",
+      "agentInstallNotes": "Requires Apple Silicon macOS; install `mlx-lm` in a Python venv to run and fine-tune MLX models natively.",
+      "agentInstallNotesZh": "仅限 Apple Silicon macOS，在 Python 虚拟环境中安装 `mlx-lm` 即可原生推理与微调。"
     },
     {
       "id": "exo",
@@ -1450,9 +1600,12 @@
         "cluster",
         "mlx"
       ],
-      "stars": 48865,
+      "stars": 48864,
       "archived": false,
-      "pushedAt": "2026-11-06T22:00:57Z"
+      "pushedAt": "2026-11-06T22:00:57Z",
+      "installMethod": "Python / Git Clone",
+      "agentInstallNotes": "Requires Python on Apple Silicon Macs (or separate Linux nodes); follow upstream source setup per OS.",
+      "agentInstallNotesZh": "按上游文档在多台 Apple Silicon Mac（或独立 Linux 节点）上通过源码环境组网部署。"
     },
     {
       "id": "pocketpal-ai",
@@ -1485,7 +1638,553 @@
       ],
       "stars": 10504,
       "archived": false,
-      "pushedAt": "2026-12-18T20:03:09Z"
+      "pushedAt": "2026-12-18T20:03:09Z",
+      "installMethod": "iOS App Store / Android APK",
+      "agentInstallNotes": "Install directly from App Store / Google Play / GitHub Releases, or build with React Native per upstream README.",
+      "agentInstallNotesZh": "可直接从应用商店或 GitHub Releases 安装移动端，或按上游 React Native 说明自行编译。"
+    },
+    {
+      "id": "whisper-cpp",
+      "name": "whisper.cpp",
+      "repo": "ggml-org/whisper.cpp",
+      "category": "voice-audio",
+      "featured": true,
+      "originalProject": "Cloud Speech-to-Text APIs",
+      "originalLimitation": "PyTorch Whisper required heavy Python/CUDA stacks or paid cloud transcription APIs",
+      "originalLimitationZh": "原版 PyTorch Whisper 依赖沉重的 Python/CUDA 环境或付费云端转写 API",
+      "breakthrough": "Pure C/C++ zero-dependency Whisper port running offline across CPU, Apple Metal, Core ML, NVIDIA CUDA, Vulkan, Android, and iOS.",
+      "breakthroughZh": "纯 C/C++ 零依赖 Whisper 移植版，可在 CPU、Apple Metal、Core ML、CUDA、Vulkan、Android 与 iOS 上离线高速转写。",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "hardware": [
+        "CPU",
+        "Apple Silicon",
+        "NVIDIA CUDA",
+        "Vulkan",
+        "ARM"
+      ],
+      "language": "C++",
+      "license": "MIT",
+      "tags": [
+        "whisper",
+        "stt",
+        "offline",
+        "ggml",
+        "hardware-port"
+      ],
+      "stars": 56235,
+      "installMethod": "CMake / Homebrew",
+      "agentInstallNotes": "Build with CMake using the matching hardware flag (Metal, CUDA, Vulkan, or CPU) and download a GGML Whisper model file.",
+      "agentInstallNotesZh": "使用 CMake 按本机硬件开启对应后端（Metal/CUDA/Vulkan/CPU）编译，并下载所需 GGML 语音模型文件。",
+      "archived": false,
+      "pushedAt": "2026-12-11T11:43:49Z"
+    },
+    {
+      "id": "handy",
+      "name": "Handy",
+      "repo": "cjpais/Handy",
+      "category": "voice-audio",
+      "featured": true,
+      "originalProject": "Wispr Flow / Superwhisper",
+      "originalLimitation": "Popular AI voice dictation tools are subscription-gated or locked to macOS",
+      "originalLimitationZh": "热门 AI 语音输入与听写工具多为订阅制或仅支持 macOS",
+      "breakthrough": "Free, offline-first MIT Rust desktop speech-to-text app bringing hotkey dictation to macOS, Windows, and Linux with zero cloud audio uploads.",
+      "breakthroughZh": "免费、离线优先的 MIT 开源 Rust 桌面听写工具，将快捷键语音输入带到 macOS、Windows 与 Linux，音频完全不出本地。",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "hardware": [
+        "Apple Silicon",
+        "x86_64",
+        "CPU"
+      ],
+      "language": "Rust",
+      "license": "MIT",
+      "tags": [
+        "dictation",
+        "offline",
+        "rust",
+        "cross-os",
+        "privacy"
+      ],
+      "stars": 43116,
+      "installMethod": "Desktop Release / Cargo",
+      "agentInstallNotes": "Prefer the official GitHub Release installer for your OS; check microphone and accessibility permissions after install.",
+      "agentInstallNotesZh": "优先下载对应系统的官方 Release 安装包，安装后按需授予麦克风与辅助功能权限。",
+      "archived": false,
+      "pushedAt": "2026-12-09T21:32:26Z"
+    },
+    {
+      "id": "chatterbox",
+      "name": "Chatterbox TTS",
+      "repo": "resemble-ai/chatterbox",
+      "category": "voice-audio",
+      "featured": true,
+      "originalProject": "ElevenLabs",
+      "originalLimitation": "Expressive neural TTS and voice cloning are locked behind pricey per-character cloud APIs",
+      "originalLimitationZh": "富有表现力的神经网络语音合成与音色克隆长期受限于昂贵的云端按字计费 API",
+      "breakthrough": "MIT-licensed open-source neural TTS with emotion exaggeration control and zero-shot voice cloning runnable locally.",
+      "breakthroughZh": "MIT 开源神经网络语音合成模型，支持情感强度调节与零样本音色克隆，可在本地完全自主部署。",
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "hardware": [
+        "NVIDIA CUDA",
+        "Apple Silicon",
+        "CPU"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "tags": [
+        "elevenlabs-clone",
+        "tts",
+        "voice-cloning",
+        "local-first"
+      ],
+      "stars": 28936,
+      "installMethod": "Python / pip",
+      "agentInstallNotes": "Upstream tests on Debian 11 Linux (Windows/macOS via community Python setups); create an isolated venv matching PyTorch before installing `chatterbox-tts`.",
+      "agentInstallNotesZh": "上游官方基于 Debian 11 Linux 测试（Windows/macOS 需社区 Python 环境适配）；请先创建独立虚拟环境并匹配 PyTorch 版本后再安装 `chatterbox-tts`。",
+      "archived": false,
+      "pushedAt": "2026-11-04T18:48:12Z"
+    },
+    {
+      "id": "kokoro",
+      "name": "Kokoro-82M",
+      "repo": "hexgrad/kokoro",
+      "category": "voice-audio",
+      "featured": false,
+      "originalProject": "Heavy Cloud TTS Models",
+      "originalLimitation": "Natural-sounding speech synthesis typically required multi-gigabyte GPUs or cloud latency",
+      "originalLimitationZh": "自然流畅的语音合成往往依赖大显存显卡或承受云端网络延迟",
+      "breakthrough": "Apache-2.0 ultra-lightweight 82M-parameter TTS engine delivering crisp real-time speech on modest CPUs, Apple Silicon, and edge devices.",
+      "breakthroughZh": "Apache-2.0 仅 82M 参数的超轻量语音合成引擎，在普通 CPU、Apple Silicon 与端侧设备上即可实时生成自然人声。",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "hardware": [
+        "CPU",
+        "Apple Silicon",
+        "NVIDIA CUDA"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "tags": [
+        "tts",
+        "lightweight",
+        "cpu-inference",
+        "offline"
+      ],
+      "stars": 10895,
+      "installMethod": "Python / pip",
+      "agentInstallNotes": "Install in a clean Python venv and check whether `espeak-ng` is needed on your OS for phonemization.",
+      "agentInstallNotesZh": "在独立 Python 环境中安装，并根据操作系统检查是否需要安装 `espeak-ng` 音素依赖。",
+      "archived": false,
+      "pushedAt": "2025-08-06T22:28:53Z"
+    },
+    {
+      "id": "realtimestt",
+      "name": "RealtimeSTT",
+      "repo": "KoljaB/RealtimeSTT",
+      "category": "voice-audio",
+      "featured": false,
+      "originalProject": "Proprietary Real-Time Voice Pipelines",
+      "originalLimitation": "Building low-latency wake-word and streaming dictation loops usually meant cloud SDK lock-in",
+      "originalLimitationZh": "搭建低延迟唤醒词与流式语音识别链路通常被迫绑定商业云端 SDK",
+      "breakthrough": "Apache-2.0 local Python speech-to-text library combining VAD, wake-word detection, and fast streaming transcription for voice agents.",
+      "breakthroughZh": "Apache-2.0 本地流式语音识别库，整合语音活动检测、唤醒词与实时转写，可直接驱动开源语音智能体。",
+      "platforms": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "hardware": [
+        "NVIDIA CUDA",
+        "CPU"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "tags": [
+        "stt",
+        "voice-agent",
+        "wake-word",
+        "local-first"
+      ],
+      "stars": 10286,
+      "installMethod": "Python / pip",
+      "agentInstallNotes": "Check PortAudio / PyAudio system prerequisites for your OS and verify GPU vs CPU backend for `faster-whisper`.",
+      "agentInstallNotesZh": "先核查系统 PortAudio / PyAudio 音频依赖，并确认 `faster-whisper` 选用 GPU 或 CPU 推理后端。",
+      "archived": false,
+      "pushedAt": "2026-12-18T18:50:52Z"
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "repo": "Comfy-Org/ComfyUI",
+      "category": "creative-media",
+      "featured": true,
+      "originalProject": "Midjourney / Runway / Cloud Studios",
+      "originalLimitation": "Closed cloud generators hide pipelines, censor workflows, and charge per generation",
+      "originalLimitationZh": "闭源云端图像与视频平台黑盒运行、按次计费且无法自定义底层管线",
+      "breakthrough": "GPL-3.0 modular node-based image, video, and audio engine with smart low-VRAM offloading across CUDA, AMD ROCm, Apple Silicon, and Intel GPUs.",
+      "breakthroughZh": "GPL-3.0 模块化节点式图像/视频/音频生成引擎，支持智能低显存调度并覆盖 CUDA、AMD ROCm、Apple Silicon 与 Intel 显卡。",
+      "platforms": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "hardware": [
+        "NVIDIA CUDA",
+        "AMD ROCm",
+        "Apple Silicon",
+        "CPU"
+      ],
+      "language": "Python",
+      "license": "GPL-3.0",
+      "tags": [
+        "midjourney-clone",
+        "node-graph",
+        "low-vram",
+        "video-ai"
+      ],
+      "stars": 151939,
+      "installMethod": "Desktop App / Python",
+      "agentInstallNotes": "Check official Desktop installer vs git clone + venv; match PyTorch wheel to your exact GPU backend (CUDA/ROCm/MPS).",
+      "agentInstallNotesZh": "可根据系统选择官方桌面版或源码虚拟环境安装，并按本机显卡类型（CUDA/ROCm/MPS）安装对应 PyTorch。",
+      "archived": false,
+      "pushedAt": "2026-12-19T01:21:17Z"
+    },
+    {
+      "id": "framepack",
+      "name": "FramePack",
+      "repo": "lllyasviel/FramePack",
+      "category": "creative-media",
+      "featured": true,
+      "originalProject": "Datacenter Video Generation Models",
+      "originalLimitation": "Long-form AI video diffusion required 24GB–80GB server GPUs or expensive cloud subscriptions",
+      "originalLimitationZh": "长视频扩散模型通常需要 24GB–80GB 专业显卡或高额云端算力订阅",
+      "breakthrough": "Apache-2.0 progressive next-frame compression architecture enabling 13B-scale video generation on consumer 6GB laptop GPUs.",
+      "breakthroughZh": "Apache-2.0 渐进式帧上下文压缩魔改架构，让 13B 级视频生成模型可在仅 6GB 显存的消费级笔记本显卡上本地运行。",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "hardware": [
+        "NVIDIA CUDA",
+        "Low-VRAM GPU"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "tags": [
+        "video-ai",
+        "low-vram",
+        "sora-clone",
+        "optimization"
+      ],
+      "stars": 17487,
+      "installMethod": "Git Clone / Python",
+      "agentInstallNotes": "Verify NVIDIA GPU architecture (RTX 30/40/50 series) and install upstream PyTorch + CUDA dependencies in a fresh venv.",
+      "agentInstallNotesZh": "先核查本机 NVIDIA 显卡架构（RTX 30/40/50 系列）及显存，在独立虚拟环境中安装上游指定的 PyTorch 与 CUDA 依赖。",
+      "archived": false,
+      "pushedAt": "2025-10-16T01:28:50Z"
+    },
+    {
+      "id": "invokeai",
+      "name": "InvokeAI",
+      "repo": "invoke-ai/InvokeAI",
+      "category": "creative-media",
+      "featured": false,
+      "originalProject": "Adobe Firefly / Midjourney Web",
+      "originalLimitation": "Pro-grade inpainting, outpainting, and unified canvas tools were locked in SaaS suites",
+      "originalLimitationZh": "专业级局部重绘、扩图与统一画布体验多封闭在付费云端设计套件中",
+      "breakthrough": "Apache-2.0 local creative studio pairing a polished Photoshop-like Unified Canvas with visual workflows across CUDA, ROCm, and Apple Silicon.",
+      "breakthroughZh": "Apache-2.0 本地 AI 创作工作台，结合类 Photoshop 统一画布与可视化工作流，适配 CUDA、ROCm 与 Apple Silicon。",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "hardware": [
+        "NVIDIA CUDA",
+        "AMD ROCm",
+        "Apple Silicon"
+      ],
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "tags": [
+        "midjourney-clone",
+        "canvas",
+        "local-first",
+        "creative-ai"
+      ],
+      "stars": 29381,
+      "installMethod": "Launcher / Python",
+      "agentInstallNotes": "Use the official Invoke Community Launcher or isolated Python install; verify available disk space for base image models.",
+      "agentInstallNotesZh": "推荐使用官方启动器或独立 Python 环境安装，并提前预留足够磁盘空间用于存放模型权重。",
+      "archived": false,
+      "pushedAt": "2026-12-18T19:26:35Z"
+    },
+    {
+      "id": "sd-webui-forge",
+      "name": "SD WebUI Forge",
+      "repo": "lllyasviel/stable-diffusion-webui-forge",
+      "category": "creative-media",
+      "featured": false,
+      "originalProject": "Stock Stable Diffusion WebUI",
+      "originalLimitation": "Baseline Python WebUI struggled with slow inference and OOM crashes on 6GB–8GB cards",
+      "originalLimitationZh": "原版 WebUI 在 6GB–8GB 显存显卡上速度偏慢且频繁爆显存",
+      "breakthrough": "AGPL-3.0 community-engineered fork overhauling VRAM management and attention backends for dramatic speedups on consumer GPUs.",
+      "breakthroughZh": "AGPL-3.0 社区深度魔改分支，重构显存管理与注意力后端，让消费级中低端显卡大幅提速并稳定出图。",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "hardware": [
+        "NVIDIA CUDA",
+        "Low-VRAM GPU"
+      ],
+      "language": "Python",
+      "license": "AGPL-3.0",
+      "tags": [
+        "low-vram",
+        "fork",
+        "image-gen",
+        "optimization"
+      ],
+      "stars": 13217,
+      "installMethod": "Git Clone / Package",
+      "agentInstallNotes": "Inspect upstream release package vs git clone instructions and confirm matching Python/CUDA versions before first launch.",
+      "agentInstallNotesZh": "查阅上游一键包或源码启动说明，确认匹配的 Python 与 CUDA 版本后再启动。",
+      "archived": false,
+      "pushedAt": "2025-07-31T01:33:17Z"
+    },
+    {
+      "id": "stable-diffusion-cpp",
+      "name": "stable-diffusion.cpp",
+      "repo": "leejet/stable-diffusion.cpp",
+      "category": "creative-media",
+      "featured": false,
+      "originalProject": "PyTorch-Only Diffusion Pipelines",
+      "originalLimitation": "Image generation repos demanded multi-GB PyTorch/CUDA environments",
+      "originalLimitationZh": "传统图像生成仓库强依赖数 GB 的 PyTorch 与 CUDA 运行环境",
+      "breakthrough": "MIT pure C/C++ GGML diffusion port running FLUX and SD models quantized across CPU, Metal, Vulkan, ROCm, and CUDA with minimal RAM.",
+      "breakthroughZh": "MIT 纯 C/C++ GGML 扩散模型移植版，支持量化运行 FLUX/SD 模型，跨 CPU、Metal、Vulkan、ROCm 与 CUDA 极简运行。",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "hardware": [
+        "CPU",
+        "Apple Silicon",
+        "Vulkan",
+        "AMD ROCm",
+        "NVIDIA CUDA"
+      ],
+      "language": "C++",
+      "license": "MIT",
+      "tags": [
+        "hardware-port",
+        "gguf",
+        "vulkan",
+        "cpu-inference",
+        "image-gen"
+      ],
+      "stars": 8378,
+      "installMethod": "CMake / Release Binary",
+      "agentInstallNotes": "Download a prebuilt release binary for your backend (Vulkan/Metal/CUDA/CPU) or compile via CMake per upstream README.",
+      "agentInstallNotesZh": "按本机后端（Vulkan/Metal/CUDA/CPU）下载预编译二进制或参照上游文档使用 CMake 编译。",
+      "archived": false,
+      "pushedAt": "2026-12-18T16:44:08Z"
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "repo": "ollama/ollama",
+      "category": "agent-infra",
+      "featured": true,
+      "originalProject": "Cloud-Only Model APIs",
+      "originalLimitation": "Running open-weight LLMs locally required manual quantization, flags, and custom servers",
+      "originalLimitationZh": "本地运行开源大模型过去需要手动处理量化、底层参数与 API 封装",
+      "breakthrough": "MIT single-command local LLM runtime and OpenAI-compatible server for macOS, Linux, and Windows powering almost every local Forkenger.",
+      "breakthroughZh": "MIT 一键式跨平台本地大模型运行时与 OpenAI 兼容服务，是绝大多数开源本地智能体的默认底层引擎。",
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "hardware": [
+        "Apple Silicon",
+        "NVIDIA CUDA",
+        "AMD ROCm",
+        "CPU"
+      ],
+      "language": "Go",
+      "license": "MIT",
+      "tags": [
+        "local-llm",
+        "runtime",
+        "openai-compatible",
+        "cross-os"
+      ],
+      "stars": 190656,
+      "installMethod": "Official Installer / CLI",
+      "agentInstallNotes": "Install via the official OS installer or `brew`/`winget`, start the daemon, and pull a model sized for your RAM/VRAM.",
+      "agentInstallNotesZh": "通过官方安装包或 `brew`/`winget` 安装后启动服务，并按本机内存/显存拉取合适尺寸的开源模型。",
+      "archived": false,
+      "pushedAt": "2026-12-19T00:16:17Z"
+    },
+    {
+      "id": "vllm",
+      "name": "vLLM",
+      "repo": "vllm-project/vllm",
+      "category": "agent-infra",
+      "featured": true,
+      "originalProject": "Proprietary High-Throughput LLM APIs",
+      "originalLimitation": "Fast batched OpenAI-compatible serving was largely restricted to commercial API clouds",
+      "originalLimitationZh": "高并发、低延迟的 OpenAI 兼容推理服务长期被商业 API 云平台垄断",
+      "breakthrough": "Apache-2.0 PagedAttention inference engine ported across NVIDIA CUDA, AMD ROCm, Intel XPU, TPU, and CPU for self-hosted production serving.",
+      "breakthroughZh": "Apache-2.0 PagedAttention 高吞吐推理引擎，已广泛移植至 CUDA、AMD ROCm、Intel XPU、TPU 与 CPU，支持自托管生产级部署。",
+      "platforms": [
+        "Linux"
+      ],
+      "hardware": [
+        "NVIDIA CUDA",
+        "AMD ROCm",
+        "CPU"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "tags": [
+        "serving",
+        "rocm",
+        "openai-compatible",
+        "hardware-port"
+      ],
+      "stars": 99117,
+      "installMethod": "Python / Docker",
+      "agentInstallNotes": "Best deployed on Linux (or Docker/WSL2 on Windows); verify GPU driver and CUDA/ROCm version before installing.",
+      "agentInstallNotesZh": "推荐在 Linux（或 Windows 的 Docker/WSL2）部署，安装前请核对显卡驱动与 CUDA/ROCm 版本。",
+      "archived": false,
+      "pushedAt": "2026-12-19T01:28:28Z"
+    },
+    {
+      "id": "mem0",
+      "name": "Mem0",
+      "repo": "mem0ai/mem0",
+      "category": "agent-infra",
+      "featured": true,
+      "originalProject": "Vendor-Locked ChatGPT / Claude Memory",
+      "originalLimitation": "Persistent user memory was trapped inside single proprietary chat apps",
+      "originalLimitationZh": "持久化个人记忆被锁死在单一厂商的聊天应用内部，无法跨智能体共享",
+      "breakthrough": "Apache-2.0 self-hostable universal memory layer and MCP connector giving any open-source AI agent persistent, portable user memory.",
+      "breakthroughZh": "Apache-2.0 可自托管的通用智能体记忆层与 MCP 连接器，让任意开源智能体共享可迁移的持久化记忆。",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "hardware": [
+        "Cross-Platform",
+        "Local LLM"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "tags": [
+        "agent-memory",
+        "mcp",
+        "self-hosted",
+        "plugin"
+      ],
+      "stars": 70691,
+      "installMethod": "Python / pip / Docker",
+      "agentInstallNotes": "Install `mem0ai` in an isolated Python venv and configure your preferred local (Ollama/Qdrant) or cloud LLM/vector backend.",
+      "agentInstallNotesZh": "在独立 Python 虚拟环境中安装 `mem0ai`，按需配置本地（Ollama/Qdrant）或云端模型与向量库后端。",
+      "archived": false,
+      "pushedAt": "2026-12-16T11:30:24Z"
+    },
+    {
+      "id": "librechat",
+      "name": "LibreChat",
+      "repo": "LibreChat-AI/LibreChat",
+      "category": "agent-infra",
+      "featured": false,
+      "originalProject": "ChatGPT Plus / Claude / Gemini Web UIs",
+      "originalLimitation": "Users paid multiple monthly subscriptions across separate closed web chat interfaces",
+      "originalLimitationZh": "用户被迫为多个封闭网页聊天界面重复付费且历史记录互相割裂",
+      "breakthrough": "MIT self-hosted all-in-one AI chat workspace unifying OpenAI, Anthropic, Google, Ollama, MCP tools, artifacts, and code interpreter.",
+      "breakthroughZh": "MIT 可自托管的一站式多模型对话工作台，统一接入 OpenAI、Anthropic、Google、Ollama、MCP 工具与代码解释器。",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Web"
+      ],
+      "hardware": [
+        "x86_64",
+        "ARM",
+        "Local LLM"
+      ],
+      "language": "TypeScript",
+      "license": "MIT",
+      "tags": [
+        "chatgpt-clone",
+        "self-hosted",
+        "mcp",
+        "byok"
+      ],
+      "stars": 48358,
+      "installMethod": "Docker Compose",
+      "agentInstallNotes": "Use upstream `docker compose` setup, copy `.env.example` to `.env`, and configure your chosen API keys or Ollama endpoint.",
+      "agentInstallNotesZh": "按上游 `docker compose` 方式部署，从 `.env.example` 复制生成 `.env` 并填入 API Key 或本地 Ollama 地址。",
+      "archived": false,
+      "pushedAt": "2026-12-19T01:32:34Z"
+    },
+    {
+      "id": "graphiti",
+      "name": "Graphiti",
+      "repo": "getzep/graphiti",
+      "category": "agent-infra",
+      "featured": false,
+      "originalProject": "Static Vector-Only Agent Memory",
+      "originalLimitation": "Flat vector RAG loses temporal history and entity relationships across long agent runs",
+      "originalLimitationZh": "普通向量检索缺乏时间演化与实体关系建模，长周期智能体记忆易冲突过时",
+      "breakthrough": "Apache-2.0 temporally-aware knowledge graph memory framework with an MCP server so agents track evolving facts over time.",
+      "breakthroughZh": "Apache-2.0 时序感知知识图谱记忆引擎与 MCP 服务，让智能体能够随时间准确追踪并更新事实关系。",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "hardware": [
+        "Cross-Platform",
+        "Local LLM"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "tags": [
+        "agent-memory",
+        "knowledge-graph",
+        "mcp",
+        "self-hosted"
+      ],
+      "stars": 33667,
+      "installMethod": "Python / Docker / MCP",
+      "agentInstallNotes": "Requires a graph database backend (such as Neo4j or FalkorDB via Docker) alongside the `graphiti-core` Python package or MCP server.",
+      "agentInstallNotesZh": "需配合图数据库后端（如 Docker 启动 Neo4j 或 FalkorDB）以及 `graphiti-core` Python 包或 MCP 服务使用。",
+      "archived": false,
+      "pushedAt": "2026-12-18T02:17:41Z"
     }
   ]
 }

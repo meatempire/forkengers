@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" role="img" aria-label="How Forkengers works: From Platform Lock-In to Community Replicas and AI-Agent One-Click Installation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accentCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="accentAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="accentGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <rect width="1120" height="340" rx="18" fill="url(#bg)"/>
+  <rect width="1120" height="340" rx="18" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1118" height="338" rx="17" fill="none" stroke="#283346" stroke-width="1.5"/>
+
+  <text x="48" y="44" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="2">FORKENGERS WORKFLOW · 9 CATEGORIES · 59 VERIFIED REPOS</text>
+  <text x="48" y="74" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="24" font-weight="700">From Platform Lock-In to Open-Source Freedom on Your Hardware</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(48, 102)">
+    <rect width="308" height="196" rx="14" fill="#111827" stroke="#3b2f2f" stroke-width="1.5"/>
+    <rect x="0" y="0" width="308" height="4" rx="2" fill="url(#accentAmber)"/>
+    <text x="22" y="34" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="12" font-weight="700">01 · THE LOCK-IN</text>
+    <text x="22" y="62" fill="#f8fafc" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700">Breakout AI Tool Ships</text>
+    <text x="22" y="92" fill="#94a3b8" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13.5">• macOS-only or closed SaaS</text>
+    <text x="22" y="116" fill="#94a3b8" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13.5">• 24GB+ NVIDIA CUDA required</text>
+    <text x="22" y="140" fill="#94a3b8" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13.5">• High monthly paywall &amp; cloud-only</text>
+    <rect x="22" y="156" width="264" height="24" rx="6" fill="#1f2937"/>
+    <text x="34" y="172" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="11.5">e.g. Skydive · Cowork · OpenClaw · Sora</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <g stroke="#22d3ee" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="366" y1="200" x2="394" y2="200"/>
+    <polyline points="386,192 394,200 386,208"/>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(406, 102)">
+    <rect width="308" height="196" rx="14" fill="#111827" stroke="#2e3a59" stroke-width="1.5"/>
+    <rect x="0" y="0" width="308" height="4" rx="2" fill="url(#accentCyan)"/>
+    <text x="22" y="34" fill="#22d3ee" font-family="ui-monospace, monospace" font-size="12" font-weight="700">02 · FORKENGERS ASSEMBLE</text>
+    <text x="22" y="62" fill="#f8fafc" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700">Community Forks &amp; Ports</text>
+    <text x="22" y="92" fill="#cbd5e1" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13.5">• Cross-OS ports (Win / Linux / Mac)</text>
+    <text x="22" y="116" fill="#cbd5e1" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13.5">• Go / Rust / C++ ultra-light rewrites</text>
+    <text x="22" y="140" fill="#cbd5e1" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13.5">• MLX, Vulkan, ROCm &amp; 6GB VRAM mods</text>
+    <rect x="22" y="156" width="264" height="24" rx="6" fill="#172554"/>
+    <text x="30" y="172" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="10.5">Freefall · Opensky · PicoClaw · FramePack</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <g stroke="#34d399" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="724" y1="200" x2="752" y2="200"/>
+    <polyline points="744,192 752,200 744,208"/>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(764, 102)">
+    <rect width="308" height="196" rx="14" fill="#111827" stroke="#1f443c" stroke-width="1.5"/>
+    <rect x="0" y="0" width="308" height="4" rx="2" fill="url(#accentGreen)"/>
+    <text x="22" y="34" fill="#34d399" font-family="ui-monospace, monospace" font-size="12" font-weight="700">03 · RUN ON YOUR MACHINE</text>
+    <text x="22" y="62" fill="#f8fafc" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700">Filter &amp; Agent-Install</text>
+    <text x="22" y="92" fill="#cbd5e1" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13.5">• Filter by OS, GPU &amp; original tool</text>
+    <text x="22" y="116" fill="#cbd5e1" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13.5">• 1-click Copy Agent Install Prompt</text>
+    <text x="22" y="140" fill="#cbd5e1" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13.5">• Works in Claude Code, Codex, Cursor</text>
+    <rect x="22" y="156" width="264" height="24" rx="6" fill="#064e3b"/>
+    <text x="30" y="172" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11">Open-Source Core · GitHub Star Sync</text>
+  </g>
+</svg>

@@ -46,7 +46,8 @@ def validate(data):
                 categories.add(row["id"])
                 continue
             fields(row, "repo category originalProject originalLimitation originalLimitationZh "
-                   "breakthrough breakthroughZh language license", path)
+                   "breakthrough breakthroughZh language license installMethod "
+                   "agentInstallNotes agentInstallNotesZh", path)
             repo = row["repo"].casefold()
             require(REPO.fullmatch(row["repo"]) and not {".", ".."}.intersection(repo.split("/")),
                     f"{path}.repo: expected owner/repo")

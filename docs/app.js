@@ -16,9 +16,13 @@ const labels = {
   "desktop-agents": ["Desktop agents", "桌面智能体"], "personal-agents": ["Personal agents", "个人智能体"],
   "coding-agents": ["Coding agents", "编程智能体"], "agent-plugins": ["Skills & MCP", "技能与 MCP"],
   "ai-apps": ["AI apps", "AI 应用"], "hardware-ports": ["Hardware ports", "硬件移植"],
+  "voice-audio": ["Voice & STT", "语音与听写"], "creative-media": ["Image & Video", "图像与视频"],
+  "agent-infra": ["Memory & Routers", "记忆与路由"],
   clear: ["Clear filters", "清除筛选"], empty: ["No projects match these filters.", "没有符合条件的项目。"],
   origin: ["Replaces / ports", "对照工具"], lock: ["Lock-in", "原有限制"], unlock: ["Breakthrough", "突破点"],
-  copy: ["Copy git clone", "复制克隆命令"], copied: ["Clone command copied", "已复制克隆命令"],
+  install: ["Agent install", "AI 安装"], installCopied: ["Agent install prompt copied — paste into Claude Code / Codex / Cursor", "已复制 Agent 安装指令 — 直接粘贴到 Claude Code / Codex / Cursor"],
+  setup: ["Install", "安装方式"],
+  copy: ["git clone", "克隆"], copied: ["Clone command copied", "已复制克隆命令"],
   manual: ["Copy this command", "请复制此命令"], archived: ["Archived", "已归档"],
   starLink: ["View stars on GitHub", "在 GitHub 查看星标"], star: ["stars", "个星标"],
   note: ["Check each repository for compatibility and license terms.", "兼容性与许可条款请以各仓库为准。"],
@@ -36,14 +40,29 @@ const esc = text => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;"
 const icon = path => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 const find = id => projects.find(p => p.id === id);
 const facets = { platforms: new Set(), hardware: new Set() };
-let category = "";
+const validCategories = new Set(categories.map(c => c.id));
+const validPlatforms = new Set(projects.flatMap(p => p.platforms));
+const validHardware = new Set(projects.flatMap(p => p.hardware));
+const params = new URLSearchParams(location.search);
+const rawCat = params.get("cat") || "";
+let category = validCategories.has(rawCat) ? rawCat : "";
 let zh = false;
 try { zh = localStorage.getItem("forkengers.lang") === "zh"; } catch { /* Private browsing */ }
+if (params.get("lang") === "zh") zh = true;
+if (params.get("lang") === "en") zh = false;
+if (params.get("q")) $("#search").value = params.get("q");
+if (params.get("os")) params.get("os").split(",").filter(v => validPlatforms.has(v)).forEach(v => facets.platforms.add(v));
+if (params.get("hw")) params.get("hw").split(",").filter(v => validHardware.has(v)).forEach(v => facets.hardware.add(v));
+if (params.get("facets") === "1") {
+  $("#facets").hidden = false;
+  $("#filters").setAttribute("aria-expanded", "true");
+}
 const t = key => labels[key][Number(zh)];
 const local = (row, key) => row[key + (zh ? "Zh" : "")];
 const catalog = projects.map(p => [p, [
   p.name, p.repo, p.originalProject, p.originalLimitation, p.originalLimitationZh,
-  p.breakthrough, p.breakthroughZh, p.language, p.license, ...p.tags, ...p.platforms, ...p.hardware,
+  p.breakthrough, p.breakthroughZh, p.installMethod, p.agentInstallNotes, p.agentInstallNotesZh,
+  p.language, p.license, ...p.tags, ...p.platforms, ...p.hardware,
 ].join(" ").toLowerCase()]);
 if (config.repoOwner !== "YOUR_GITHUB_USERNAME") {
   $("#repo").href = `https://github.com/${config.repoOwner}/${config.repoName}`;
@@ -82,11 +101,15 @@ function card(p) {
     <dl>
       <dt>${t("lock")}</dt><dd>${esc(local(p, "originalLimitation"))}</dd>
       <dt>${t("unlock")}</dt><dd>${esc(local(p, "breakthrough"))}</dd>
+      <dt>${t("setup")} · ${esc(p.installMethod)}</dt><dd>${esc(local(p, "agentInstallNotes"))}</dd>
     </dl>
     <div class="pills">${pills(p.platforms)}</div>
     <div class="pills hardware">${pills(p.hardware)}</div>
     <div class="meta"><span>${esc(p.language)} · ${esc(p.license)}${p.archived ? " · " + t("archived") : ""}</span>
-      <button data-copy="${p.id}" aria-label="${t("copy")} · ${esc(p.name)}">${icon("M9 9h12v12H9zM15 6V3H3v12h3")}${t("copy")}</button>
+      <div class="actions">
+        <button class="agent-btn" data-agent="${p.id}" aria-label="${t("install")} · ${esc(p.name)}">${icon("M12 3v3m0 12v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M3 12h3m12 0h3M4.9 19.1 7 17m10-10 2.1-2.1")}${t("install")}</button>
+        <button data-copy="${p.id}" aria-label="${t("copy")} · ${esc(p.name)}">${icon("M9 9h12v12H9zM15 6V3H3v12h3")}${t("copy")}</button>
+      </div>
     </div>
   </article>`;
 }
@@ -167,16 +190,38 @@ for (const [key, selected] of Object.entries(facets)) {
     $(`#${key} [data-index="${button.dataset.index}"]`).focus();
   };
 }
+function agentPrompt(p) {
+  const url = "https://github.com/" + p.repo;
+  if (zh) {
+    return `请帮我在本机安全安装开源项目 ${p.name}（${url}）。\n1. 先查阅该仓库最新的 README、许可证（${p.license}）和系统依赖（参考安装方式：${p.installMethod}；注意事项：${p.agentInstallNotesZh}）。\n2. 检测我当前的操作系统、硬件（目标平台：${p.platforms.join("/")}；硬件：${p.hardware.join("/")}）及已安装运行时。\n3. 给出清晰的隔离安装与验证步骤，在安装依赖或执行脚本前先向我确认。`;
+  }
+  return `Help me safely install ${p.name} (${url}) on my machine.\n1. Inspect the repository's latest README, license (${p.license}), and prerequisites (typical method: ${p.installMethod}; setup note: ${p.agentInstallNotes}).\n2. Check my OS, hardware (supported: ${p.platforms.join(", ")} / ${p.hardware.join(", ")}), and installed runtimes.\n3. Propose an isolated installation and smoke-test plan, and ask for my confirmation before installing dependencies or running scripts.`;
+}
+
 let timer;
+function showToast(msg) {
+  $("#toast").textContent = msg;
+  clearTimeout(timer);
+  timer = setTimeout(() => $("#toast").textContent = "", 3200);
+}
 $("#cards").onclick = async event => {
+  const agentBtn = event.target.closest("[data-agent]");
+  if (agentBtn) {
+    const promptText = agentPrompt(find(agentBtn.dataset.agent));
+    try {
+      await navigator.clipboard.writeText(promptText);
+      showToast(t("installCopied"));
+    } catch {
+      window.prompt(t("manual"), promptText);
+    }
+    return;
+  }
   const button = event.target.closest("[data-copy]");
   if (!button) return;
   const cmd = "git clone https://github.com/" + find(button.dataset.copy).repo + ".git";
   try {
     await navigator.clipboard.writeText(cmd);
-    $("#toast").textContent = t("copied");
-    clearTimeout(timer);
-    timer = setTimeout(() => $("#toast").textContent = "", 2400);
+    showToast(t("copied"));
   } catch {
     window.prompt(t("manual"), cmd);
   }
