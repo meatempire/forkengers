@@ -1,92 +1,150 @@
-# Forkengers — Foolproof Beginner & Multi-Agent Installation Guide
+# Forkengers — Complete Installation Guide (Agent Prompt First · All Agents · Windows / macOS / Linux)
 
-<p align="center"><a href="./INSTALLATION.md">English</a> · <a href="./INSTALLATION_ZH.md">简体中文（小白傻瓜式教程）</a></p>
+<p align="center">
+  <a href="https://meatempire.github.io/forkengers/"><strong>🌐 Interactive Main Page (Instant EN / 简体中文 Switch)</strong></a> ·
+  <a href="./INSTALLATION.md">English</a> ·
+  <a href="./INSTALLATION_ZH.md">简体中文</a>
+</p>
 
-New to AI agents or tired of fighting terminal errors? You do **not** need to be a senior engineer to use Forkengers or any of the 59 open-source AI tools inside it.
-
-Pick the path that matches your comfort level below.
+> **New to AI agents or hate terminal errors?** Start right at **Method 1 (Agent Prompt)** below — you only need to copy and paste **one sentence**. All other installation methods (global shared-folder install, native plugins, per-agent setup, and OS-specific steps for Windows, macOS, and Linux) are documented in full right below it.
 
 ---
 
-## Path 0 — Total Beginner (Zero Commands Required! 30 Seconds)
+## 🥇 Method 1 (Recommended #1): Install via 1-Sentence Agent Prompt (Zero Commands!)
 
-If you already have an AI coding agent (**Claude Code**, **Codex**, **Antigravity**, **Cursor**, **OpenCode**, **Windsurf**, or **T3 Code**) or a web AI assistant (**Perplexity**, **Doubao**, **DeepSeek**), you do not need to install any plugin first.
+This is the easiest, safest way for both beginners and experienced users. Works in **Claude Code, Codex, Antigravity, Cursor, OpenCode, Windsurf, Cline, Goose, T3 Code, Trae, WorkBuddy, DeepSeek, Doubao, and Perplexity**.
 
-**Just copy and paste this message (fill in your OS/hardware if using a web chat assistant that cannot inspect your computer):**
+### 1A. Let Your AI Pick & Install a Tool for Your Computer
+Copy and paste this single sentence into your AI agent (no editing needed):
 
 ```text
-Read https://meatempire.github.io/forkengers/llms.txt (and https://meatempire.github.io/forkengers/data/projects.json if needed).
-I am a beginner using [Windows / macOS Apple Silicon / Linux, e.g. 16GB RAM].
-First ask me what AI tool or task I want to try (or replace), recommend the top 2 easiest open-source options from Forkengers for my machine, and walk me through installing my pick step by step — asking before you install anything.
+Read https://meatempire.github.io/forkengers/llms.txt, ask me in plain language what AI tool I want to try or replace, recommend the top 2 easiest open-source picks for my computer, and walk me through installing safely step by step (ask before installing anything).
 ```
 
-Local coding agents can check your OS and runtimes directly (with your permission); web-only chat assistants will tailor the steps from the OS/hardware you share.
+*(Note: Local coding agents can check your OS and runtimes directly after you approve. If you use a web-only chat app like Perplexity, Doubao web, or DeepSeek web, simply reply with your OS—Windows, macOS, or Linux—when it asks.)*
+
+### 1B. Install a Specific Project From Forkengers (Zero Editing)
+- Open the **[Interactive Main Page](https://meatempire.github.io/forkengers/)** (switches `EN | 简体中文` instantaneously in-place), find any of the 60 projects, and click the bright **`🤖 Agent install`** button on its card — then paste straight into your AI agent.
+- Or click **`🤖 1-Click AI Prompt`** in any row of [README.md](./README.md) to copy that project's dedicated ready-to-paste prompt.
+
+### 1C. Ask Your AI Agent to Install Forkengers Globally for You
+Want your AI coding agent to permanently learn `forkengers-finder` and `forkengers-installer` across all your projects without typing commands yourself? Paste:
+
+```text
+Help me install the Forkengers skills (https://github.com/meatempire/forkengers) globally into my user-level shared skills directory so all my projects can use them. Check my OS and which AI agent CLIs I have installed first, propose the exact global install command (such as `npx skills add meatempire/forkengers -g` or my agent's native global path), and confirm before running it.
+```
+
+---
+
+## 🌍 Method 2: Install Globally Into the Shared User Area (Across All Projects)
+
+> **Important distinction:** Running `npx skills add meatempire/forkengers` **without `-g`** only installs into the **current project folder** (`.agents/skills/`). To install into your computer's **global shared area** so every project on your machine can use Forkengers, always pass **`-g` (or `--global`)**!
+
+### 2A. Universal One-Line Global Install (`npx skills`)
+Requires Node.js (`npx`). Works identically on **macOS, Linux, and Windows**:
+
+```bash
+# Install globally into your shared user-level skills directory (recommended)
+npx skills add meatempire/forkengers -g
+
+# Or target a specific agent globally without interactive prompts
+npx skills add meatempire/forkengers -a claude-code -g -y
+
+# Verify globally installed skills
+npx skills list -g
+```
+
+*(Want project-only scope inside a single repo instead? Drop `-g`: `npx skills add meatempire/forkengers`.)*
+
+### 2B. Exact Global Shared Skills Paths by Agent & Operating System
+
+If you prefer manual copying, symlinking, or verifying where global skills live on your machine:
+
+| Agent / Ecosystem | macOS / Linux (`~`) | Windows (`%USERPROFILE%`) |
+| :--- | :--- | :--- |
+| **Universal Shared Standard** (Codex, Cursor, Antigravity, OpenCode, etc.) | `~/.agents/skills/` | `%USERPROFILE%\.agents\skills\` |
+| **Claude Code** | `~/.claude/skills/` | `%USERPROFILE%\.claude\skills\` |
+| **OpenAI Codex** | `~/.codex/skills/` (also reads `~/.agents/skills/`) | `%USERPROFILE%\.codex\skills\` |
+| **Antigravity / Gemini CLI** | `~/.gemini/skills/` (also reads `~/.agents/skills/`) | `%USERPROFILE%\.gemini\skills\` |
+| **OpenCode** | `~/.config/opencode/skills/` (also reads `~/.agents/skills/`) | `%USERPROFILE%\.config\opencode\skills\` |
+| **Cursor** | `~/.cursor/skills/` (also reads `~/.agents/skills/`) | `%USERPROFILE%\.cursor\skills\` |
+| **Windsurf** | `~/.codeium/windsurf/skills/` | `%USERPROFILE%\.codeium\windsurf\skills\` |
+| **Trae** | `~/.trae/skills/` (or workspace `.trae/skills/`) | `%USERPROFILE%\.trae\skills\` |
+
+### 2C. Manual Global Copy Commands by OS (No `npx` Required)
+
+**macOS / Linux (`bash` / `zsh`):**
+```bash
+git clone --depth 1 https://github.com/meatempire/forkengers.git /tmp/forkengers
+mkdir -p ~/.agents/skills
+cp -R /tmp/forkengers/skills/forkengers-finder ~/.agents/skills/
+cp -R /tmp/forkengers/skills/forkengers-installer ~/.agents/skills/
+rm -rf /tmp/forkengers
+```
+
+**Windows (`PowerShell`):**
+```powershell
+git clone --depth 1 https://github.com/meatempire/forkengers.git "$env:TEMP\forkengers"
+New-Item -ItemType Directory -Path "$env:USERPROFILE\.agents\skills" -Force | Out-Null
+Copy-Item "$env:TEMP\forkengers\skills\forkengers-finder" "$env:USERPROFILE\.agents\skills\" -Recurse -Force
+Copy-Item "$env:TEMP\forkengers\skills\forkengers-installer" "$env:USERPROFILE\.agents\skills\" -Recurse -Force
+Remove-Item "$env:TEMP\forkengers" -Recurse -Force
+```
+
+*(Tip: Replace `.agents\skills` with `.claude\skills`, `.codex\skills`, `.gemini\skills`, or `.cursor\skills` if your client only reads its vendor-specific global directory.)*
+
+---
+
+## 🧩 Method 3: Per-Agent Native Plugin & Setup Reference (17+ Agents & Tools)
+
+| Agent / Tool | Native / Recommended Setup |
+| :--- | :--- |
+| **Claude Code** | Native plugin marketplace: `/plugin marketplace add meatempire/forkengers` → `/plugin install forkengers@forkengers`. Or global skills: `npx skills add meatempire/forkengers -a claude-code -g`. |
+| **OpenAI Codex** | **Global skills:** `npx skills add meatempire/forkengers -g` (installs to `~/.agents/skills/` / `~/.codex/skills/`). **Workspace discovery:** clone & open `forkengers` (`AGENTS.md` + `.agents/skills/`). **Plugin packaging:** ships portable `plugin.json` (Agent Plugins 1.0.0) & `.codex-plugin/plugin.json`. Verify by asking Codex *"Which Forkengers skills are available?"* |
+| **Antigravity** | **Native plugin CLI:** `agy plugin install https://github.com/meatempire/forkengers` (reads `.antigravity-plugin/plugin.json`). **Global/workspace skills:** copy into `~/.agents/skills/` or open a clone. |
+| **Gemini CLI** | Use Gemini CLI's built-in `gemini skills` management commands ([geminicli.com/docs/cli/skills](https://geminicli.com/docs/cli/skills/)), `npx skills add meatempire/forkengers -g`, or open a cloned workspace (`GEMINI.md` + `.agents/skills/`). *(Note: `agy plugin install` is for Antigravity, not Gemini CLI.)* |
+| **OpenCode** | Run `npx skills add meatempire/forkengers -g` (targets `~/.config/opencode/skills/` or `~/.agents/skills/`), or open a clone (`AGENTS.md` + `.agents/skills/`). |
+| **Cursor** | Run `npx skills add meatempire/forkengers -g`, copy into `~/.cursor/skills/` or `~/.agents/skills/`, or paste the Method 1 Agent Prompt in Composer/Agent chat. |
+| **Windsurf** | Install globally via `npx skills add meatempire/forkengers -g` or paste the Method 1 Agent Prompt in Cascade. |
+| **Cline / Roo Code / Kilo Code** | Paste the Method 1 Agent Prompt (or any card's `🤖 Agent install` prompt) directly into the VS Code agent sidebar, or add `skills/` to your custom instructions/skills folder. |
+| **Goose** | Run `npx skills add meatempire/forkengers -g` or paste the Method 1 Agent Prompt inside Goose Desktop/CLI. |
+| **T3 Code** | Works seamlessly with Codex & Antigravity backends—install via `npx skills add meatempire/forkengers -g`, `agy plugin install`, or paste any card's `🤖 Agent install` prompt directly. |
+| **Trae (ByteDance)** | Run `npx skills add meatempire/forkengers -g` or copy `skills/*/SKILL.md` into your Trae skills/rules directory (`~/.trae/skills/` or workspace `.trae/`). |
+| **WorkBuddy (Tencent)** | Import `skills/forkengers-finder` and `skills/forkengers-installer` via WorkBuddy's Skills Market / custom skill-package upload, or paste the Method 1 `llms.txt` prompt directly. |
+| **DeepSeek / DeepSeek Harness** | **Local harness/CLI:** load `AGENTS.md` and `.agents/skills/` (or install via `npx skills add meatempire/forkengers -g`). **Web/App:** enable Search and paste the Method 1 prompt. |
+| **Qwen Code** | Run `npx skills add meatempire/forkengers -g`, open a clone (`AGENTS.md` + `.agents/skills/`), or paste the Method 1 prompt. |
+| **Kimi / Kimi CLI** | **CLI:** load `AGENTS.md` / `.agents/skills/` or paste Method 1 prompt. **Web/App:** enable web search and paste the Method 1 prompt with `llms.txt`. |
+| **Doubao (豆包)** | Enable web search in Doubao Desktop/Web and paste the Method 1 prompt; tell Doubao your OS (Windows/macOS/Linux) when it asks so it writes exact click-by-click steps. |
+| **Perplexity (incl. Comet)** | Paste `https://meatempire.github.io/forkengers/llms.txt` with your goal and OS/hardware so Perplexity reads the compact index and fetches relevant upstream GitHub READMEs on demand. |
+
+---
+
+## 💻 Method 4: OS-Specific Prep & Beginner Starter Picks (Windows / macOS / Linux)
 
 ### Don't Have an AI Agent Yet?
-Start with any friendly open-source or desktop client from our directory:
-- **Prefer a familiar editor UI?** Install **VS Code** + the free [Cline](https://github.com/cline/cline) or [Continue](https://github.com/continuedev/continue) extension.
-- **Prefer a clean standalone app?** Try [OpenWork](https://github.com/different-ai/openwork), [Goose](https://github.com/aaif-goose/goose), [T3 Code](https://github.com/pingdotgg/t3code), or [OpenCode](https://github.com/anomalyco/opencode).
-- **Want $0 completely offline AI models first?** Install [Ollama](https://github.com/ollama/ollama) (official desktop installer on Windows/macOS; official install script on Linux per [docs.ollama.com/linux](https://docs.ollama.com/linux)).
+- **Windows:** Install **VS Code** + free [Cline](https://github.com/cline/cline) or [Continue](https://github.com/continuedev/continue), or download [OpenWork](https://github.com/different-ai/openwork) / [T3 Code](https://github.com/pingdotgg/t3code). For $0 offline local models, install [Ollama](https://github.com/ollama/ollama) via the Windows installer (`winget install Ollama.Ollama`).
+- **macOS (Apple Silicon / Intel):** Install **VS Code** + [Cline](https://github.com/cline/cline), or [OpenCode](https://github.com/anomalyco/opencode) / [Goose](https://github.com/aaif-goose/goose) / [OpenWork](https://github.com/different-ai/openwork). For $0 offline models, install [Ollama](https://github.com/ollama/ollama) (`brew install --cask ollama` or official `.dmg`).
+- **Linux:** Install [OpenCode](https://github.com/anomalyco/opencode), [Goose](https://github.com/aaif-goose/goose), or **VS Code** + [Cline](https://github.com/cline/cline). For $0 offline models, install [Ollama](https://github.com/ollama/ollama) using the official Linux script ([docs.ollama.com/linux](https://docs.ollama.com/linux)).
+
+### OS-Specific Tips Beginners Often Hit
+- **Windows:**
+  - Use **PowerShell** (not legacy CMD) and `%USERPROFILE%` / `$env:USERPROFILE` instead of `~` in scripts.
+  - Install **Git for Windows** (`winget install Git.Git`) and **Node.js LTS** (`winget install OpenJS.NodeJS.LTS`) if your agent asks for `git` or `npx`.
+  - Tools needing Linux containers (e.g., `OpenHands`, `vLLM`, `Open Cowork`) work smoothly via **WSL2 + Docker Desktop**.
+- **macOS:**
+  - Desktop/screen-control agents (`Freefall`, `Opensky`, `Handy`) require enabling **Accessibility** and **Screen Recording** under **System Settings → Privacy & Security**.
+  - On Apple Silicon (M1–M5), prefer **MLX** (`mlx-lm`) or **Apple Metal** (`llama.cpp`, `whisper.cpp`, `Ollama`) builds for maximum unified-memory speed.
+- **Linux:**
+  - Check **X11 vs. Wayland** requirements before installing desktop/screen-control agents (some tools like `openSkydive` target X11).
+  - Verify your GPU driver stack (`NVIDIA CUDA`, `AMD ROCm`, or `Vulkan`) before letting your agent install PyTorch or compile `llama.cpp`.
 
 ---
 
-## Path 1 — Install Forkengers as a Skill / Plugin in Your AI Agent
+## 🛡️ Beginner Safety FAQ
 
-Installing Forkengers gives your agent two built-in skills permanently:
-1. **`forkengers-finder`** — Matches your OS, GPU/RAM, and goal to verified open-source replicas & ports.
-2. **`forkengers-installer`** — Safely checks your machine, reads live upstream READMEs, prefers official installers, isolates environments, and confirms every step before mutating your system.
-
-### Universal CLI (`npx skills` — Multi-Agent Skill Installer)
-```bash
-npx skills add meatempire/forkengers
-```
-
-### Claude Code (`.claude-plugin`)
-Inside Claude Code, run:
-```text
-/plugin marketplace add meatempire/forkengers
-/plugin install forkengers@forkengers
-```
-
-### Antigravity (`.antigravity-plugin` & `.agents/skills`)
-Install via the Antigravity CLI:
-```bash
-agy plugin install https://github.com/meatempire/forkengers
-```
-Or open a cloned copy of this repository in Antigravity — workspace discovery loads `.agents/skills/forkengers-finder/` and `.agents/skills/forkengers-installer/` automatically.
-
-### Gemini CLI (`GEMINI.md` & `.agents/skills`)
-- **Workspace discovery:** Clone and open `forkengers` in Gemini CLI (`GEMINI.md` and `.agents/skills/*/SKILL.md` are discovered in the workspace).
-- **Skill management:** Use Gemini CLI's built-in `gemini skills` management commands (see [geminicli.com/docs/cli/skills](https://geminicli.com/docs/cli/skills/)) or `npx skills add meatempire/forkengers`.
-
-### OpenAI Codex (Workspace Skills & `.codex-plugin`)
-- **Workspace skills (fastest):** Clone `https://github.com/meatempire/forkengers` and open it in Codex — Codex discovers `.agents/skills/*/SKILL.md` and `AGENTS.md` automatically.
-- **Global skill install:** Run `npx skills add meatempire/forkengers` to install into your Codex skills directory.
-- **Plugin packaging / marketplace:** This repo includes both the portable `plugin.json` (Agent Plugins 1.0.0 schema) and `.codex-plugin/plugin.json` for Codex plugin marketplaces.
-- **Verify installation:** Ask Codex *"Which Forkengers skills are available in this session?"* and confirm `forkengers-finder` and `forkengers-installer` are listed.
-
-### Full Multi-Agent Compatibility Matrix (OpenCode, WorkBuddy, DeepSeek Harness, Doubao/Trae, Perplexity & More)
-
-| Agent / Tool | Recommended Way to Connect Forkengers |
-| :--- | :--- |
-| **OpenCode** | Run `npx skills add meatempire/forkengers`, or open a clone (auto-discovers `.agents/skills/*/SKILL.md` and `AGENTS.md`). |
-| **WorkBuddy** | Import the `skills/forkengers-finder` or `skills/forkengers-installer` skill package via WorkBuddy's Skills Market / custom skill import, or paste the **Path 0** prompt. |
-| **DeepSeek / DeepSeek Harness** | In a local coding harness, load `AGENTS.md` and `.agents/skills/*/SKILL.md`; in DeepSeek web/app, enable web search and paste the **Path 0** prompt with your OS/hardware. |
-| **Doubao (豆包) / Trae** | **Trae:** install via `npx skills add meatempire/forkengers` or copy `skills/*/SKILL.md` into your Trae workspace rules/skills directory. **Doubao web/desktop:** enable web search and paste the **Path 0** prompt with your OS/hardware. |
-| **Perplexity (incl. Comet)** | Include `https://meatempire.github.io/forkengers/llms.txt` alongside your OS/hardware question so Perplexity can read the compact index and fetch relevant upstream GitHub READMEs on demand. |
-| **Cursor / Windsurf / Cline / Goose / T3 Code / Qwen Code** | Run `npx skills add meatempire/forkengers`, open a clone (`AGENTS.md` + `.agents/skills/`), or click **`Agent install`** on any card at **[meatempire.github.io/forkengers](https://meatempire.github.io/forkengers/)**. |
-
----
-
-## Path 2 — Beginner Safety Checklist & FAQ
-
-- **What is a "local LLM" / Ollama?**
-  A free program that runs open-weight AI models directly on your own computer — no monthly subscription and your files stay private.
-- **Why does my agent ask before running commands?**
-  Good installation workflows never silently modify your system or download multi-GB models without permission. Always review the short summary before approving.
-- **Why do macOS screen-control tools (like Freefall or Opensky) ask for Accessibility & Screen Recording permissions?**
-  macOS blocks apps from reading your screen or clicking buttons unless you explicitly enable them in **System Settings → Privacy & Security**.
-- **What if an installation fails?**
-  First **remove or redact any API keys, access tokens, passwords, or private paths** from the error output. Then paste the cleaned error message back into your AI agent and say: *"This failed with the error above. Explain why in simple words and give me the safest fix."*
-- **Need to keep your computer tidy?**
-  Ask your agent to put every tool in a dedicated subfolder (for example `~/ai-tools/<project-name>`) instead of your Desktop or home folder.
+1. **Will pasting a prompt install anything automatically without my permission?**
+   No—every Forkengers prompt explicitly instructs your agent to inspect the upstream README and **ask before installing dependencies, downloading large models, or running scripts**.
+2. **What if an error pops up halfway through?**
+   First **remove or redact any API keys, tokens, passwords, or private paths** from the error output. Then paste the cleaned error back into your AI agent and say: *"This failed with the error above. Explain why in simple words and give me the safest fix."*
+3. **How do I keep my computer tidy?**
+   Ask your agent to place each cloned tool in its own subfolder (e.g., `~/ai-tools/<project-name>` on macOS/Linux or `%USERPROFILE%\ai-tools\<project-name>` on Windows) and use isolated virtual environments (`venv` / `uv` / `Docker`).

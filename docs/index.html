@@ -27,8 +27,12 @@
       <circle cx="16" cy="28" r="2" fill="#f59e0b"/><circle cx="22" cy="14" r="2" fill="#22d3ee"/>
     </svg>Forkengers</a>
     <a href="#directory" data-text="browse"></a>
+    <button id="open-guide" type="button" class="nav-btn" data-text="guideNav"></button>
     <a id="repo" hidden>GitHub ↗</a>
-    <button id="lang"></button>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false">简体中文</button>
+    </div>
     <a class="submit" id="submit" hidden data-text="submit"></a>
   </div></header>
   <main class="wrap">
@@ -40,7 +44,7 @@
         <div class="qp-head">
           <span class="qp-label" data-text="quickLabel"></span>
           <div class="qp-actions">
-            <a id="guide-link" target="_blank" rel="noopener" data-text="fullGuide"></a>
+            <button id="guide-inline-btn" type="button" class="text-link" data-text="fullGuide"></button>
             <button id="copy-quick" type="button" class="agent-btn"></button>
           </div>
         </div>
@@ -93,6 +97,17 @@
         <a id="lb-demo" target="_blank" rel="noopener" hidden></a>
       </div>
       <button id="lb-agent" type="button" class="agent-btn"></button>
+    </div>
+  </dialog>
+  <dialog id="guide-modal" aria-labelledby="gm-title">
+    <div class="lb-head">
+      <div><h3 id="gm-title"></h3><span id="gm-sub"></span></div>
+      <button id="gm-close" type="button" aria-label="Close guide">✕</button>
+    </div>
+    <div id="gm-body" class="gm-body"></div>
+    <div class="lb-foot">
+      <a id="gm-full-link" target="_blank" rel="noopener"></a>
+      <button id="gm-copy-starter" type="button" class="agent-btn"></button>
     </div>
   </dialog>
   <div id="toast" role="status"></div>

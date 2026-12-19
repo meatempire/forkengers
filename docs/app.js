@@ -4,7 +4,7 @@ const { projects, categories, starsSyncedAt } = window.FORKENGERS_DATA;
 const config = window.FORKENGERS_CONFIG;
 const $ = selector => document.querySelector(selector);
 const labels = {
-  browse: ["Directory", "浏览目录"], submit: ["+ Submit project", "＋ 提交项目"],
+  browse: ["Directory", "浏览目录"], guideNav: ["How to install", "安装指南"], submit: ["+ Submit project", "＋ 提交项目"],
   title: ["Fork. Port. Assemble.", "复刻。移植。集结。"],
   intro: ["Find open-source AI alternatives, hardware ports and agent plugins that work on your machine.",
     "探索适合你设备的开源 AI 复刻项目、跨硬件移植方案与智能体插件。"],
@@ -20,20 +20,21 @@ const labels = {
   "agent-infra": ["Memory & Routers", "记忆与路由"],
   clear: ["Clear filters", "清除筛选"], empty: ["No projects match these filters.", "没有符合条件的项目。"],
   origin: ["Replaces / ports", "对照工具"], lock: ["Lock-in", "原有限制"], unlock: ["Breakthrough", "突破点"],
-  install: ["Agent install", "AI 安装"], installCopied: ["Agent install prompt copied — paste into Claude Code / Codex / Cursor", "已复制 Agent 安装指令 — 直接粘贴到 Claude Code / Codex / Cursor"],
-  setup: ["Install", "安装方式"],
+  install: ["🤖 Agent install", "🤖 AI 一键安装"], installCopied: ["Agent install prompt copied — paste into your AI Agent!", "已复制 AI 安装指令 — 直接粘贴发给你的 AI Agent！"],
+  setup: ["Install method", "安装方式"],
   video: ["▶ VIDEO DEMO", "▶ 视频演示"], gif: ["GIF DEMO", "实战动图"], screenshot: ["UI PREVIEW", "界面预览"], og: ["GITHUB CARD", "仓库卡片"],
   watchDemo: ["▶ Watch official demo video ↗", "▶ 观看官方演示视频 ↗"],
   zoom: ["Expand preview", "放大预览"], credit: ["Official preview from", "官方预览出自"],
   openRepo: ["Open on GitHub ↗", "前往 GitHub 查看 ↗"],
-  showPrompt: ["1-sentence AI install prompt", "查看本项目的专属一句话安装指令"],
-  quickLabel: ["⚡ Paste 1 sentence into any AI Agent (Claude Code / Codex / Antigravity / Cursor / OpenCode / Doubao / DeepSeek)", "⚡ 零门槛起步：复制这 1 句话发给任意 AI Agent（Claude Code / Codex / Antigravity / Cursor / OpenCode / 豆包 / DeepSeek）"],
+  showPrompt: ["View 1-sentence AI install prompt", "查看本项目的专属一句话安装指令"],
+  quickLabel: ["⚡ Zero-barrier start: paste 1 sentence into ANY AI Agent (no commands needed!)", "⚡ 零门槛首选：复制这 1 句话发给任意 AI Agent（零命令行，自动帮你选并一步步安全装好）"],
   quickCopy: ["Copy 1-sentence prompt", "一键复制提示词"],
   quickCopied: ["1-sentence starter prompt copied — paste into your AI Agent!", "已复制一句话安装提示词 — 直接粘贴发给你的 AI Agent！"],
-  fullGuide: ["All agents & beginner guide ↗", "查看全生态与小白完整教程 ↗"],
+  fullGuide: ["All agents & OS setup guide", "查看各 Agent 与全系统安装方法"],
+  fullDocLink: ["Open full INSTALLATION guide on GitHub ↗", "在 GitHub 打开完整图文安装手册 ↗"],
   quickPromptText: [
-    "Read https://meatempire.github.io/forkengers/llms.txt, ask what AI tool I want to try or replace, recommend the top 2 easiest open-source picks for my OS/hardware, and guide me step-by-step to install safely (confirm before installing anything).",
-    "请阅读 https://meatempire.github.io/forkengers/llms.txt，先问我想体验或替代哪款 AI 工具，结合我的电脑系统与硬件推荐 2 个最容易上手的开源项目，并一步步带我安全安装（每次安装或下载前先向我确认）。"
+    "Read https://meatempire.github.io/forkengers/llms.txt, ask me in plain language what AI tool I want to try or replace, recommend the top 2 easiest open-source picks for my computer, and walk me through installing safely step by step (ask before installing anything).",
+    "请阅读 https://meatempire.github.io/forkengers/llms.txt，用最简单的大白话先问我想体验或替代哪款 AI 工具，结合我的电脑推荐 2 个最容易装的开源项目，并一步步带我安全安装（每次装软件或下载大文件前先问我同意）。"
   ],
   copy: ["git clone", "克隆"], copied: ["Clone command copied", "已复制克隆命令"],
   manual: ["Copy this command", "请复制此命令"], archived: ["Archived", "已归档"],
@@ -87,8 +88,9 @@ function translate() {
   document.documentElement.lang = zh ? "zh-Hans" : "en";
   document.title = zh ? "复制者联盟 — Forkengers" : "Forkengers — Fork. Port. Assemble.";
   document.querySelectorAll("[data-text]").forEach(el => el.textContent = t(el.dataset.text));
-  $("#lang").textContent = zh ? "EN" : "中文";
-  $("#lang").setAttribute("aria-label", t("language"));
+  document.querySelectorAll(".lang-switch button").forEach(btn => {
+    btn.setAttribute("aria-pressed", String((btn.dataset.lang === "zh") === zh));
+  });
   $("#search").placeholder = t("search");
   $("#search").setAttribute("aria-label", t("search"));
   $("#sort").setAttribute("aria-label", t("sort"));
@@ -96,10 +98,7 @@ function translate() {
     : `${projects.length} projects / ${categories.length} categories`;
   $("#quick-text").textContent = t("quickPromptText");
   $("#copy-quick").textContent = t("quickCopy");
-  const baseRepo = config.repoOwner !== "YOUR_GITHUB_USERNAME"
-    ? `https://github.com/${config.repoOwner}/${config.repoName}/blob/${config.defaultBranch}/`
-    : "./";
-  $("#guide-link").href = baseRepo + (zh ? "INSTALLATION_ZH.md" : "INSTALLATION.md");
+  if ($("#guide-modal") && $("#guide-modal").open) fillGuideModal();
   $("#cases").innerHTML = cases.map((ids, i) => `
     <button data-case="${ids[0]}">${icon(paths[i])}<span>${esc(find(ids[0]).originalProject)}
     <strong>${ids.map(id => esc(find(id).name)).join(" · ")}</strong></span><b>↘</b></button>`).join("");
@@ -193,11 +192,91 @@ function reset(query = "") {
   $("#directory").scrollIntoView();
 }
 
-$("#lang").onclick = () => {
-  zh = !zh;
+function setLang(isZh) {
+  zh = isZh;
   try { localStorage.setItem("forkengers.lang", zh ? "zh" : "en"); } catch { /* Session only */ }
+  try {
+    const u = new URL(location.href);
+    u.searchParams.set("lang", zh ? "zh" : "en");
+    history.replaceState(null, "", u);
+  } catch { /* file:// */ }
   translate();
-};
+}
+document.querySelectorAll(".lang-switch button").forEach(btn => {
+  btn.onclick = () => setLang(btn.dataset.lang === "zh");
+});
+const guideModal = $("#guide-modal");
+function fillGuideModal() {
+  if (!guideModal) return;
+  const slug = config.repoOwner !== "YOUR_GITHUB_USERNAME"
+    ? `${config.repoOwner}/${config.repoName}` : "meatempire/forkengers";
+  const baseRepo = `https://github.com/${slug}/blob/${config.defaultBranch}/`;
+  $("#gm-title").textContent = zh ? "零门槛与全平台安装指南" : "Zero-Barrier & Multi-Agent Install Guide";
+  $("#gm-sub").textContent = zh ? "优先推荐「一句话发给 AI」，也支持全局公共安装与各家客户端" : "Agent Prompt first (zero commands) — plus global shared installs for every agent & OS";
+  $("#gm-full-link").href = baseRepo + (zh ? "INSTALLATION_ZH.md" : "INSTALLATION.md");
+  $("#gm-full-link").textContent = t("fullDocLink");
+  $("#gm-copy-starter").textContent = t("quickCopy");
+  $("#gm-body").innerHTML = zh ? `
+    <div class="gm-card gm-primary">
+      <h4>🥇 方法一（首选推荐）：直接复制 1 句话发给任意 AI Agent</h4>
+      <p>不用懂命令行、不用先装任何插件！发给 Claude Code、Codex、Antigravity、Cursor、OpenCode、WorkBuddy、DeepSeek、豆包或 Perplexity 即可：</p>
+      <code>${esc(t("quickPromptText"))}</code>
+      <p class="gm-tip">如果已经看中下方某个项目，直接点卡片右下角 <strong>🤖 AI 一键安装</strong> 即可复制该项目专属指令！</p>
+    </div>
+    <div class="gm-card">
+      <h4>🌍 方法二：安装到电脑「全局公共技能目录」（跨所有项目通用）</h4>
+      <p><strong>一行全局安装（推荐，注意加 <code>-g</code>）：</strong></p>
+      <code>npx skills add ${slug} -g</code>
+      <p><strong>全局公共目录位置：</strong>macOS / Linux 为 <code>~/.agents/skills/</code>（Claude Code 为 <code>~/.claude/skills/</code>、Codex 为 <code>~/.codex/skills/</code>、OpenCode 为 <code>~/.config/opencode/skills/</code>）；Windows 为 <code>%USERPROFILE%\\.agents\\skills\\</code>。</p>
+    </div>
+    <div class="gm-card">
+      <h4>🧩 方法三：各家原生插件与全系统覆盖</h4>
+      <ul>
+        <li><strong>Claude Code：</strong><code>/plugin marketplace add ${slug}</code> → <code>/plugin install forkengers@forkengers</code></li>
+        <li><strong>Antigravity：</strong><code>agy plugin install https://github.com/${slug}</code></li>
+        <li><strong>Codex / OpenCode / Cursor / Windsurf / Cline / Trae / Gemini CLI：</strong>运行 <code>npx skills add ${slug} -g</code> 或打开克隆目录</li>
+        <li><strong>WorkBuddy / DeepSeek / 豆包 / Perplexity：</strong>发送上方 <code>llms.txt</code> 提示词或导入 <code>skills/</code> 包</li>
+      </ul>
+    </div>
+  ` : `
+    <div class="gm-card gm-primary">
+      <h4>🥇 Method 1 (Best for Beginners): Paste 1 Sentence Into ANY AI Agent</h4>
+      <p>Zero terminal commands or plugins required — paste into Claude Code, Codex, Antigravity, Cursor, OpenCode, WorkBuddy, DeepSeek, Doubao, or Perplexity:</p>
+      <code>${esc(t("quickPromptText"))}</code>
+      <p class="gm-tip">Already spotted a project below? Click <strong>🤖 Agent install</strong> on that card to copy its dedicated zero-edit prompt!</p>
+    </div>
+    <div class="gm-card">
+      <h4>🌍 Method 2: Install Globally to Shared User Skills (Works Across All Projects)</h4>
+      <p><strong>One-line global install (note the <code>-g</code> flag):</strong></p>
+      <code>npx skills add ${slug} -g</code>
+      <p><strong>Global paths by OS:</strong> macOS / Linux uses <code>~/.agents/skills/</code> (<code>~/.claude/skills/</code>, <code>~/.codex/skills/</code>, <code>~/.config/opencode/skills/</code>); Windows uses <code>%USERPROFILE%\\.agents\\skills\\</code>.</p>
+    </div>
+    <div class="gm-card">
+      <h4>🧩 Method 3: Native Plugins & Full Agent Coverage</h4>
+      <ul>
+        <li><strong>Claude Code:</strong> <code>/plugin marketplace add ${slug}</code> → <code>/plugin install forkengers@forkengers</code></li>
+        <li><strong>Antigravity:</strong> <code>agy plugin install https://github.com/${slug}</code></li>
+        <li><strong>Codex / OpenCode / Cursor / Windsurf / Cline / Trae / Gemini CLI:</strong> run <code>npx skills add ${slug} -g</code> or open a clone</li>
+        <li><strong>WorkBuddy / DeepSeek / Doubao / Perplexity:</strong> paste the <code>llms.txt</code> prompt above or import <code>skills/</code></li>
+      </ul>
+    </div>
+  `;
+}
+function openGuideModal() {
+  fillGuideModal();
+  if (guideModal) guideModal.showModal();
+}
+if ($("#open-guide")) $("#open-guide").onclick = openGuideModal;
+if ($("#guide-inline-btn")) $("#guide-inline-btn").onclick = openGuideModal;
+if (guideModal) {
+  $("#gm-close").onclick = () => guideModal.close();
+  guideModal.onclick = event => { if (event.target === guideModal) guideModal.close(); };
+  $("#gm-copy-starter").onclick = async () => {
+    const promptText = t("quickPromptText");
+    try { await navigator.clipboard.writeText(promptText); showToast(t("quickCopied")); }
+    catch { window.prompt(t("manual"), promptText); }
+  };
+}
 $("#filters").onclick = () => {
   $("#facets").hidden = !$("#facets").hidden;
   $("#filters").setAttribute("aria-expanded", String(!$("#facets").hidden));

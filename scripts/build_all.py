@@ -57,7 +57,7 @@ def readme(data, config, zh):
     badges = [
         (tr("Projects", "项目"), f"Projects-{len(projects)}-22d3ee", "#directory"),
         (tr("Categories", "分类"), f"Categories-{len(categories)}-8b5cf6", "#directory"),
-        (tr("Beginner & Agent Guide", "小白与 Agent 指南"), "Agent_Install-Guide-10b981", tr("./INSTALLATION.md", "./INSTALLATION_ZH.md")),
+        (tr("Agent Install Guide", "零门槛与 Agent 指南"), "Agent_Install-Guide-10b981", tr("./INSTALLATION.md", "./INSTALLATION_ZH.md")),
         ("MIT", "License-MIT-f59e0b", "./LICENSE"),
         (tr("PRs welcome", "欢迎贡献"), "PRs-welcome-34d399", "./CONTRIBUTING.md"),
     ]
@@ -71,16 +71,18 @@ def readme(data, config, zh):
         *(f'  <a href="{escape(url)}"><img alt="{label}" src="https://img.shields.io/badge/{badge}?style=flat-square"></a>'
           for label, badge, url in badges),
         "</p>", "",
-        '<p align="center"><a href="./README.md">English</a> · <a href="./README_ZH.md">简体中文</a> · '
-        + tr('<a href="./INSTALLATION.md">Beginner &amp; Agent Setup</a> · <a href="./CHANGELOG.md">Changelog</a>',
-             '<a href="./INSTALLATION_ZH.md">小白 3 分钟安装指南</a> · <a href="./CHANGELOG.md">更新日志</a>')
+        '<p align="center">'
+        + (f'<a href="{escape(site)}"><strong>🌐 ' + tr("Interactive Directory (Instant EN / 简体中文 Switch)", "在线交互目录（支持原位平切 EN / 简体中文）") + '</strong></a> · ' if site else "")
+        + '<a href="./README.md">English</a> · <a href="./README_ZH.md">简体中文</a> · '
+        + tr('<a href="./INSTALLATION.md">Full Install Guide</a> · <a href="./CHANGELOG.md">Changelog</a>',
+             '<a href="./INSTALLATION_ZH.md">完整安装指南（含零门槛教程）</a> · <a href="./CHANGELOG.md">更新日志</a>')
         + "</p>", "",
-        tr("## ⚡ 1-Sentence Quick Start (Paste Into Any AI Agent)", "## ⚡ 一句话零门槛起步（复制发给任意 AI Agent）"), "",
-        tr("New to AI agents or want the fastest setup? Paste this single sentence into **Claude Code, Codex, Antigravity, Cursor, OpenCode, WorkBuddy, DeepSeek, Doubao, or Perplexity** (see the full **[Beginner & Multi-Agent Guide](./INSTALLATION.md)** or install as a skill via `npx skills add {slug}`):".format(slug=slug),
-           "刚接触 AI Agent 或想最省心上手？直接把下面这 **1 句话** 复制发给 **Claude Code、Codex、Antigravity、Cursor、OpenCode、WorkBuddy、DeepSeek、豆包或 Perplexity**（也可查看 **[小白 3 分钟傻瓜式教程](./INSTALLATION_ZH.md)**，或运行 `npx skills add {slug}` 一键安装技能）：".format(slug=slug)), "",
+        tr("## 🥇 Fastest Way (Zero Commands): Paste 1 Sentence Into Any AI Agent", "## 🥇 最推荐（零命令行）：复制这 1 句话发给任意 AI Agent"), "",
+        tr("Don't want to fight terminal commands? Paste this single sentence into **Claude Code, Codex, Antigravity, Cursor, OpenCode, Windsurf, Cline, WorkBuddy, DeepSeek, Doubao, or Perplexity** — or open the **[Full Multi-Agent & OS Install Guide](./INSTALLATION.md)** for global shared-folder (`-g`), plugin, and manual OS setup:".format(slug=slug),
+           "不想折腾黑框命令行？直接把下面这 **1 句话** 复制发给 **Claude Code、Codex、Antigravity、Cursor、OpenCode、Windsurf、Cline、WorkBuddy、DeepSeek、豆包或 Perplexity** —— 也欢迎查看 **[全生态与多系统完整安装指南](./INSTALLATION_ZH.md)**（含全局公共目录 `-g`、各家插件与 Windows/macOS/Linux 分系统教程）：".format(slug=slug)), "",
         "```text",
-        tr(f"Read {site or 'https://github.com/' + slug}llms.txt, ask what AI tool I want to try or replace, recommend the top 2 easiest open-source picks for my OS/hardware, and guide me step-by-step to install safely (confirm before installing anything)." if site else f"Read https://github.com/{slug}/blob/main/llms.txt, ask what AI tool I want to try or replace, recommend the top 2 easiest open-source picks for my OS/hardware, and guide me step-by-step to install safely (confirm before installing anything).",
-           f"请阅读 {site or 'https://github.com/' + slug}llms.txt，先问我想体验或替代哪款 AI 工具，结合我的电脑系统与硬件推荐 2 个最容易上手的开源项目，并一步步带我安全安装（每次安装或下载前先向我确认）。" if site else f"请阅读 https://github.com/{slug}/blob/main/llms.txt，先问我想体验或替代哪款 AI 工具，结合我的电脑系统与硬件推荐 2 个最容易上手的开源项目，并一步步带我安全安装（每次安装或下载前先向我确认）。"),
+        tr(f"Read {site or 'https://github.com/' + slug}llms.txt, ask me in plain language what AI tool I want to try or replace, recommend the top 2 easiest open-source picks for my computer, and walk me through installing safely step by step (ask before installing anything)." if site else f"Read https://github.com/{slug}/blob/main/llms.txt, ask me in plain language what AI tool I want to try or replace, recommend the top 2 easiest open-source picks for my computer, and walk me through installing safely step by step (ask before installing anything).",
+           f"请阅读 {site or 'https://github.com/' + slug}llms.txt，用最简单的大白话先问我想体验或替代哪款 AI 工具，结合我的电脑推荐 2 个最容易装的开源项目，并一步步带我安全安装（每次装软件或下载大文件前先问我同意）。" if site else f"请阅读 https://github.com/{slug}/blob/main/llms.txt，用最简单的大白话先问我想体验或替代哪款 AI 工具，结合我的电脑推荐 2 个最容易装的开源项目，并一步步带我安全安装（每次装软件或下载大文件前先问我同意）。"),
         "```", "",
         tr("## Why Forkengers?", "## 为什么要做复制者联盟？"), "",
         tr("A new AI tool ships for one OS, one GPU or one subscription. Then someone ports it to Linux, swaps in a local model or rewrites it for a tiny board. **Forkengers** tracks those choices so you can find a project that fits your machine.",
@@ -118,7 +120,7 @@ def readme(data, config, zh):
            f"**Claude Cowork →** {link('openwork')} 为 OpenCode 提供桌面界面。还可以浏览[智能体技能与 MCP 插件](#agent-plugins)、[语音与听写移植](#voice-audio)、[低显存图像/视频魔改](#creative-media)、[AI 应用复刻](#ai-apps)、[智能体记忆与本地网关](#agent-infra)以及[跨硬件移植](#hardware-ports)。"), "",
         tr("## 🤖 Per-Project 1-Click Agent Install (Zero Editing Needed)", "## 🤖 每个项目自带专属 AI 安装指令（无需手改任何参数）"), "",
         tr("Every single project below has its own **ready-to-copy 1-sentence Agent Install prompt** (no `<owner>/<repo>` editing needed) — click **🤖 Prompt** in any table row below, or click **Agent install** on any card in the [interactive directory]({site}). New to agents? See the **[Beginner & Multi-Agent Guide](./INSTALLATION.md)**.".format(site=site or "./docs/index.html"),
-           "下方**全部 {n} 个项目均已生成各自专属的一句话 AI 安装指令**（绝无需手动替换链接或参数）——直接点击任意表格行中的 **🤖 安装指令** 展开复制，或在[在线交互目录]({site})点击卡片右下角 **AI 安装** 一键复制。零基础新手可先看 **[小白 3 分钟傻瓜式教程](./INSTALLATION_ZH.md)**。".format(n=len(projects), site=site or "./docs/index.html")), "",
+           "下方**全部 {n} 个项目均已生成各自专属的一句话 AI 安装指令**（绝无需手动替换链接或参数）——直接点击任意表格行中的 **🤖 安装指令** 展开复制，或在[在线交互目录]({site})点击卡片右下角 **🤖 AI 一键安装** 按钮一键复制。初次接触 Agent 可先看 **[零门槛完整安装指南](./INSTALLATION_ZH.md)**。".format(n=len(projects), site=site or "./docs/index.html")), "",
         '<a id="directory"></a>', tr("## Quick Navigation", "## 快速导航"), "",
         tr("| Category | Focus | Count |", "| 分类 | 方向 | 数量 |"), "|---|---|---:|",
     ]
@@ -134,7 +136,7 @@ def readme(data, config, zh):
         for p in rows:
             original = f"**{cell(p['originalProject'])}**<br>{local(p, 'originalLimitation')}"
             env = "<br>".join(cell(" · ".join(p[k])) for k in ("platforms", "hardware"))
-            install = f"[{cell(p['installMethod'])}](https://github.com/{p['repo']}#readme)<br>[{tr('🤖 Prompt', '🤖 安装指令')}](#install-{p['id']})"
+            install = f"**[{tr('🤖 1-Click AI Prompt', '🤖 一句话 AI 安装')}](#install-{p['id']})**<br><sub>[{cell(p['installMethod'])}](https://github.com/{p['repo']}#readme)</sub>"
             stars = f"![Stars](https://img.shields.io/github/stars/{p['repo']}?style=flat-square&color=22d3ee&label=)"
             lines.append(f"| {link(p['id'])} | {original} | {local(p, 'breakthrough')} | {env} | {install} | {stars} |")
         cname = c["name"]

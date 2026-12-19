@@ -29,8 +29,13 @@ header { border-bottom: 1px solid var(--line) }
 .bar { min-height: 68px; gap: 26px; color: var(--dim); font-size: 14px; font-weight: 600 }
 .brand { margin-right: auto; font-size: 22px; font-weight: 750; letter-spacing: -.8px; color: white }
 .brand svg { width: 31px; color: var(--cyan) }
-#lang, .submit, #reset { border: 1px solid #354158; padding: 7px 15px; border-radius: 8px; color: var(--text) }
-#lang:hover { border-color: var(--cyan) }
+.nav-btn { color: var(--dim); font-size: 14px; font-weight: 600 }
+.lang-switch { display: inline-flex; border: 1px solid #354158; border-radius: 8px; overflow: hidden; background: #0d1424 }
+.lang-switch button { padding: 6px 12px; font-size: 13px; color: var(--dim); font-weight: 600 }
+.lang-switch button[aria-pressed="true"] { background: #10303e; color: var(--cyan); box-shadow: none }
+.text-link { font-size: 12.5px; color: var(--dim); text-decoration: underline; text-underline-offset: 3px }
+.text-link:hover { color: var(--cyan) }
+.submit, #reset { border: 1px solid #354158; padding: 7px 15px; border-radius: 8px; color: var(--text) }
 .submit, #reset { background: var(--cyan); border-color: transparent; color: #05202a; font-weight: 650 }
 .submit:hover, #reset:hover { background: #a5f3fc; color: #05202a }
 .hero {
@@ -138,17 +143,30 @@ article:hover { border-color: #455878 }
 .preview-badge.kind-video { border-color: var(--amber); color: #fde68a; background: rgba(69, 26, 3, 0.9) }
 .preview-badge.kind-gif { border-color: var(--cyan); color: #67e8f9; background: rgba(8, 47, 73, 0.88) }
 .preview-badge.kind-screenshot { border-color: #6d28d9; color: #ddd6fe; background: rgba(30, 27, 75, 0.86) }
-dialog#lightbox {
+dialog#lightbox, dialog#guide-modal {
   max-width: min(980px, 92vw); width: 100%; padding: 0; border-radius: 16px;
   border: 1px solid #354158; background: #0d1321; color: var(--text); box-shadow: 0 24px 80px #000b;
 }
-dialog#lightbox::backdrop { background: rgba(5, 8, 16, 0.82); backdrop-filter: blur(4px) }
+dialog#guide-modal { max-width: min(760px, 92vw) }
+dialog#lightbox::backdrop, dialog#guide-modal::backdrop { background: rgba(5, 8, 16, 0.82); backdrop-filter: blur(4px) }
 .lb-head, .lb-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px }
 .lb-head { border-bottom: 1px solid var(--line) }
 .lb-head h3 { font-size: 18px }
-#lb-credit { display: block; font-size: 12px; color: var(--dim); margin-top: 2px }
-#lb-close { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); color: var(--dim); font-size: 16px }
-#lb-close:hover { border-color: var(--cyan); color: white }
+#lb-credit, #gm-sub { display: block; font-size: 12px; color: var(--dim); margin-top: 2px }
+#lb-close, #gm-close { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); color: var(--dim); font-size: 16px }
+#lb-close:hover, #gm-close:hover { border-color: var(--cyan); color: white }
+.gm-body { padding: 16px 18px; max-height: 66vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px }
+.gm-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #111827 }
+.gm-card.gm-primary { border-color: #1e6575; background: #0b1c26 }
+.gm-card h4 { margin: 0 0 8px; font-size: 15px; color: white }
+.gm-card p, .gm-card li { font-size: 13.5px; color: #cbd5e1; line-height: 1.6 }
+.gm-card ul { margin: 6px 0 0; padding-left: 18px }
+.gm-card code { display: inline-block; padding: 2px 6px; border-radius: 5px; background: #090d16; border: 1px solid #243047; color: #67e8f9; font: 12.5px/1.5 ui-monospace, Consolas, monospace }
+.gm-card > code { display: block; padding: 10px 12px; margin: 8px 0; white-space: pre-wrap; user-select: all; color: #e2e8f0 }
+.gm-tip { margin-top: 6px; color: #94a3b8; font-size: 12.5px }
+#gm-full-link { color: var(--cyan); font-weight: 600 }
+#gm-copy-starter { background: var(--cyan); color: #05202a; border-radius: 8px; padding: 7px 14px; font-weight: 700 }
+#gm-copy-starter:hover { background: #a5f3fc; color: #05202a }
 #lb-img, #lb-video { display: block; width: 100%; max-height: 68vh; object-fit: contain; background: #060a12 }
 .lb-foot { border-top: 1px solid var(--line); font-size: 13px; flex-wrap: wrap }
 .lb-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap }
@@ -179,9 +197,9 @@ dd:first-of-type { color: #b5c1d4 }
 .card-prompt code { display: block; margin-top: 8px; font: 12px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; color: #dbeafe; white-space: pre-wrap; user-select: all }
 .meta { font-size: 12px; margin-top: 18px; border-top: 1px solid var(--line); padding-top: 13px; color: var(--dim); flex-wrap: wrap }
 .actions { display: flex; align-items: center; gap: 10px }
-.meta button { color: var(--cyan); gap: 5px; font-size: 12.5px; white-space: nowrap; min-height: 30px }
-.meta .agent-btn { background: #10303e; border: 1px solid #1e6575; border-radius: 7px; padding: 4px 9px; color: #67e8f9; font-weight: 600 }
-.meta .agent-btn:hover { background: #164e63; color: white; text-decoration: none }
+.meta button { color: var(--dim); gap: 5px; font-size: 12.5px; white-space: nowrap; min-height: 30px }
+.meta .agent-btn { background: var(--cyan); border: 1px solid transparent; border-radius: 7px; padding: 4px 10px; color: #05202a; font-weight: 700 }
+.meta .agent-btn:hover { background: #a5f3fc; color: #05202a; text-decoration: none }
 .meta button:hover { text-decoration: underline }
 .meta .icon { width: 14px; height: 14px }
 #empty { padding: 60px 10px; text-align: center }
