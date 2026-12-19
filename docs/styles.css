@@ -168,6 +168,11 @@ dd:first-of-type { color: #b5c1d4 }
 .pills span { padding: 3px 8px; background: #202d43; color: #cedbee; border-radius: 5px; font-size: 12px }
 .hardware { margin-top: 6px }
 .hardware span { background: #272342; color: #c8baff }
+.card-prompt { margin-top: 12px; border: 1px solid #223047; border-radius: 8px; background: #0a101d; padding: 7px 10px }
+.card-prompt summary { cursor: pointer; font-size: 12px; color: #67e8f9; font-weight: 600; list-style: none }
+.card-prompt summary::before { content: "▸ "; color: var(--cyan) }
+.card-prompt[open] summary::before { content: "▾ " }
+.card-prompt code { display: block; margin-top: 8px; font: 12px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; color: #dbeafe; white-space: pre-wrap; user-select: all }
 .meta { font-size: 12px; margin-top: 18px; border-top: 1px solid var(--line); padding-top: 13px; color: var(--dim); flex-wrap: wrap }
 .actions { display: flex; align-items: center; gap: 10px }
 .meta button { color: var(--cyan); gap: 5px; font-size: 12.5px; white-space: nowrap; min-height: 30px }

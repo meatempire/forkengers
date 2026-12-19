@@ -25,6 +25,7 @@ const labels = {
   gif: ["GIF DEMO", "实战动图"], screenshot: ["UI PREVIEW", "界面预览"], og: ["GITHUB CARD", "仓库卡片"],
   zoom: ["Expand preview", "放大预览"], credit: ["Official preview from", "官方预览出自"],
   openRepo: ["Open on GitHub ↗", "前往 GitHub 查看 ↗"],
+  showPrompt: ["1-sentence AI install prompt", "查看本项目的专属一句话安装指令"],
   quickLabel: ["⚡ Paste 1 sentence into any AI Agent (Claude Code / Codex / Antigravity / Cursor / OpenCode / Doubao / DeepSeek)", "⚡ 零门槛起步：复制这 1 句话发给任意 AI Agent（Claude Code / Codex / Antigravity / Cursor / OpenCode / 豆包 / DeepSeek）"],
   quickCopy: ["Copy 1-sentence prompt", "一键复制提示词"],
   quickCopied: ["1-sentence starter prompt copied — paste into your AI Agent!", "已复制一句话安装提示词 — 直接粘贴发给你的 AI Agent！"],
@@ -129,6 +130,7 @@ function card(p) {
     </dl>
     <div class="pills">${pills(p.platforms)}</div>
     <div class="pills hardware">${pills(p.hardware)}</div>
+    <details class="card-prompt"><summary>${t("showPrompt")}</summary><code>${esc(agentPrompt(p))}</code></details>
     <div class="meta"><span>${esc(p.language)} · ${esc(p.license)}${p.archived ? " · " + t("archived") : ""}</span>
       <div class="actions">
         <button class="agent-btn" data-agent="${p.id}" aria-label="${t("install")} · ${esc(p.name)}">${icon("M12 3v3m0 12v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M3 12h3m12 0h3M4.9 19.1 7 17m10-10 2.1-2.1")}${t("install")}</button>

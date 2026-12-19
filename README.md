@@ -63,13 +63,9 @@ _All previews link directly to each open-source project's official GitHub reposi
 
 **Claude Cowork →** [OpenWork](https://github.com/different-ai/openwork) puts a desktop interface on OpenCode. Also explore [agent skills & MCP plugins](#agent-plugins), [voice & dictation ports](#voice-audio), [low-VRAM image/video mods](#creative-media), [AI app clones](#ai-apps), [agent memory & routers](#agent-infra) and [cross-hardware ports](#hardware-ports).
 
-## 🤖 Install Any Project With Your AI Agent
+## 🤖 Per-Project 1-Click Agent Install (Zero Editing Needed)
 
-New to AI agents? Start with our **[Beginner & Multi-Agent Installation Guide](./INSTALLATION.md)** (supports Claude Code, Codex, Antigravity, Cursor, OpenCode, and `npx skills add meatempire/forkengers`). Every card in the [interactive directory](https://meatempire.github.io/forkengers/) also includes a one-click **Agent install** button:
-
-```text
-Inspect https://github.com/<owner>/<repo> (latest README, license, and prerequisites). Check my OS, hardware, and installed runtimes, propose the safest installation plan for this project on my machine, and ask before installing dependencies or running scripts.
-```
+Every single project below has its own **ready-to-copy 1-sentence Agent Install prompt** (no `<owner>/<repo>` editing needed) — click **🤖 Prompt** in any table row below, or click **Agent install** on any card in the [interactive directory](https://meatempire.github.io/forkengers/). New to agents? See the **[Beginner & Multi-Agent Guide](./INSTALLATION.md)**.
 
 <a id="directory"></a>
 ## Quick Navigation
@@ -93,113 +89,512 @@ Comparisons describe a use case. Some projects are independent implementations. 
 
 | Project | Breaks Lock-In From | What It Unlocks | OS & Hardware | Install | Stars |
 |---|---|---|---|---|---:|
-| [Freefall](https://github.com/walidboulanouar/freefall) | **OpenAI Skydive**<br>Closed-source, macOS-only at launch, gated behind paid ChatGPT/Codex tiers | MIT open-source dual-brain voice &amp; screen agent for macOS (with Windows/Linux previews), adding BYOK/Ollama local models, non-intrusive background mode, dry-run safety, and a built-in MCP server. | macOS<br>Apple Silicon · CPU · Local LLM | [Python / Git Clone](https://github.com/walidboulanouar/freefall#readme) | ![Stars](https://img.shields.io/github/stars/walidboulanouar/freefall?style=flat-square&color=22d3ee&label=) |
-| [Opensky](https://github.com/saadkamal/opensky) | **OpenAI Skydive**<br>macOS-only restriction &amp; mandatory cloud API dependency | Native cross-platform (macOS/Windows/Linux) MIT desktop operator with numbered UI element overlays, workflow macros, and offline Ollama + Whisper support. | macOS · Windows · Linux<br>Apple Silicon · x86_64 · Local LLM | [Desktop Installer / Node.js](https://github.com/saadkamal/opensky#readme) | ![Stars](https://img.shields.io/github/stars/saadkamal/opensky?style=flat-square&color=22d3ee&label=) |
-| [Spacedive](https://github.com/abuzar0013/spacedive) | **OpenAI Skydive**<br>Locked to OpenAI proprietary models and subscription quotas | Native Swift macOS desktop voice agent re-engineered around Gemini Live native audio-in/audio-out and low-latency function calling. | macOS<br>Apple Silicon | [Swift / Xcode (macOS)](https://github.com/abuzar0013/spacedive#readme) | ![Stars](https://img.shields.io/github/stars/abuzar0013/spacedive?style=flat-square&color=22d3ee&label=) |
-| [Localdive](https://github.com/EschatiaLabs/localdive) | **OpenAI Skydive**<br>Streams private screen frames and voice to cloud servers | Apache-2.0 privacy-first replica running speech recognition, UI element detection, and action planning fully on-device via Ollama. | macOS · Linux · Windows<br>Local LLM · CPU · GPU | [Python / Ollama](https://github.com/EschatiaLabs/localdive#readme) | ![Stars](https://img.shields.io/github/stars/EschatiaLabs/localdive?style=flat-square&color=22d3ee&label=) |
-| [openSkydive](https://github.com/ThinkFlowLab/openSkydive) | **OpenAI Skydive**<br>Closed-source macOS-only launch gated behind paid subscriptions | Apache-2.0 cross-platform real-time voice &amp; screen control loop for macOS, Windows, and Linux (X11) with $0 local Ollama support. | macOS · Windows · Linux<br>Apple Silicon · x86_64 · GPU · Local LLM | [Python / Git Clone](https://github.com/ThinkFlowLab/openSkydive#readme) | ![Stars](https://img.shields.io/github/stars/ThinkFlowLab/openSkydive?style=flat-square&color=22d3ee&label=) |
-| [OpenWork](https://github.com/different-ai/openwork) | **Claude Cowork**<br>Platform-restricted and tied to Anthropic official ecosystem | Local-first cross-platform (Windows/macOS/Linux) GUI agent powered by OpenCode, supporting 50+ LLM providers, local servers, shared skills, and MCP. | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | [Desktop Installer / Node.js](https://github.com/different-ai/openwork#readme) | ![Stars](https://img.shields.io/github/stars/different-ai/openwork?style=flat-square&color=22d3ee&label=) |
-| [Open Cowork](https://github.com/OpenCoworkAI/open-cowork) | **Claude Cowork**<br>Closed execution sandbox and limited Windows parity | Cross-platform desktop agent with isolated WSL2 (Windows) / Lima (macOS) sandboxes, built-in Office document generators (PPTX/DOCX/XLSX), and MCP. | Windows · macOS<br>x86_64 · Apple Silicon | [Desktop App / WSL2 or Lima](https://github.com/OpenCoworkAI/open-cowork#readme) | ![Stars](https://img.shields.io/github/stars/OpenCoworkAI/open-cowork?style=flat-square&color=22d3ee&label=) |
-| [Open Claude Cowork](https://github.com/ComposioHQ/open-claude-cowork) | **Claude Cowork**<br>Lacks turnkey cross-OS SaaS tool routing | Cross-platform Electron desktop replica bridging agent workflows with 250+ external SaaS actions via Composio Tool Router. | Windows · macOS · Linux<br>x86_64 · Apple Silicon | [Node.js / Electron](https://github.com/ComposioHQ/open-claude-cowork#readme) | ![Stars](https://img.shields.io/github/stars/ComposioHQ/open-claude-cowork?style=flat-square&color=22d3ee&label=) |
-| [Goose](https://github.com/aaif-goose/goose) | **Proprietary Desktop Agents**<br>Vendor-locked desktop and terminal agent runtimes | Open-source extensible general AI agent (CLI + Desktop) governed under the Agentic AI Foundation with first-class MCP toolkits and any-LLM support. | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | [CLI / Desktop Installer](https://github.com/aaif-goose/goose#readme) | ![Stars](https://img.shields.io/github/stars/aaif-goose/goose?style=flat-square&color=22d3ee&label=) |
+| [Freefall](https://github.com/walidboulanouar/freefall) | **OpenAI Skydive**<br>Closed-source, macOS-only at launch, gated behind paid ChatGPT/Codex tiers | MIT open-source dual-brain voice &amp; screen agent for macOS (with Windows/Linux previews), adding BYOK/Ollama local models, non-intrusive background mode, dry-run safety, and a built-in MCP server. | macOS<br>Apple Silicon · CPU · Local LLM | [Python / Git Clone](https://github.com/walidboulanouar/freefall#readme)<br>[🤖 Prompt](#install-freefall) | ![Stars](https://img.shields.io/github/stars/walidboulanouar/freefall?style=flat-square&color=22d3ee&label=) |
+| [Opensky](https://github.com/saadkamal/opensky) | **OpenAI Skydive**<br>macOS-only restriction &amp; mandatory cloud API dependency | Native cross-platform (macOS/Windows/Linux) MIT desktop operator with numbered UI element overlays, workflow macros, and offline Ollama + Whisper support. | macOS · Windows · Linux<br>Apple Silicon · x86_64 · Local LLM | [Desktop Installer / Node.js](https://github.com/saadkamal/opensky#readme)<br>[🤖 Prompt](#install-opensky) | ![Stars](https://img.shields.io/github/stars/saadkamal/opensky?style=flat-square&color=22d3ee&label=) |
+| [Spacedive](https://github.com/abuzar0013/spacedive) | **OpenAI Skydive**<br>Locked to OpenAI proprietary models and subscription quotas | Native Swift macOS desktop voice agent re-engineered around Gemini Live native audio-in/audio-out and low-latency function calling. | macOS<br>Apple Silicon | [Swift / Xcode (macOS)](https://github.com/abuzar0013/spacedive#readme)<br>[🤖 Prompt](#install-spacedive) | ![Stars](https://img.shields.io/github/stars/abuzar0013/spacedive?style=flat-square&color=22d3ee&label=) |
+| [Localdive](https://github.com/EschatiaLabs/localdive) | **OpenAI Skydive**<br>Streams private screen frames and voice to cloud servers | Apache-2.0 privacy-first replica running speech recognition, UI element detection, and action planning fully on-device via Ollama. | macOS · Linux · Windows<br>Local LLM · CPU · GPU | [Python / Ollama](https://github.com/EschatiaLabs/localdive#readme)<br>[🤖 Prompt](#install-localdive) | ![Stars](https://img.shields.io/github/stars/EschatiaLabs/localdive?style=flat-square&color=22d3ee&label=) |
+| [openSkydive](https://github.com/ThinkFlowLab/openSkydive) | **OpenAI Skydive**<br>Closed-source macOS-only launch gated behind paid subscriptions | Apache-2.0 cross-platform real-time voice &amp; screen control loop for macOS, Windows, and Linux (X11) with $0 local Ollama support. | macOS · Windows · Linux<br>Apple Silicon · x86_64 · GPU · Local LLM | [Python / Git Clone](https://github.com/ThinkFlowLab/openSkydive#readme)<br>[🤖 Prompt](#install-openskydive) | ![Stars](https://img.shields.io/github/stars/ThinkFlowLab/openSkydive?style=flat-square&color=22d3ee&label=) |
+| [OpenWork](https://github.com/different-ai/openwork) | **Claude Cowork**<br>Platform-restricted and tied to Anthropic official ecosystem | Local-first cross-platform (Windows/macOS/Linux) GUI agent powered by OpenCode, supporting 50+ LLM providers, local servers, shared skills, and MCP. | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | [Desktop Installer / Node.js](https://github.com/different-ai/openwork#readme)<br>[🤖 Prompt](#install-openwork) | ![Stars](https://img.shields.io/github/stars/different-ai/openwork?style=flat-square&color=22d3ee&label=) |
+| [Open Cowork](https://github.com/OpenCoworkAI/open-cowork) | **Claude Cowork**<br>Closed execution sandbox and limited Windows parity | Cross-platform desktop agent with isolated WSL2 (Windows) / Lima (macOS) sandboxes, built-in Office document generators (PPTX/DOCX/XLSX), and MCP. | Windows · macOS<br>x86_64 · Apple Silicon | [Desktop App / WSL2 or Lima](https://github.com/OpenCoworkAI/open-cowork#readme)<br>[🤖 Prompt](#install-open-cowork) | ![Stars](https://img.shields.io/github/stars/OpenCoworkAI/open-cowork?style=flat-square&color=22d3ee&label=) |
+| [Open Claude Cowork](https://github.com/ComposioHQ/open-claude-cowork) | **Claude Cowork**<br>Lacks turnkey cross-OS SaaS tool routing | Cross-platform Electron desktop replica bridging agent workflows with 250+ external SaaS actions via Composio Tool Router. | Windows · macOS · Linux<br>x86_64 · Apple Silicon | [Node.js / Electron](https://github.com/ComposioHQ/open-claude-cowork#readme)<br>[🤖 Prompt](#install-open-claude-cowork) | ![Stars](https://img.shields.io/github/stars/ComposioHQ/open-claude-cowork?style=flat-square&color=22d3ee&label=) |
+| [Goose](https://github.com/aaif-goose/goose) | **Proprietary Desktop Agents**<br>Vendor-locked desktop and terminal agent runtimes | Open-source extensible general AI agent (CLI + Desktop) governed under the Agentic AI Foundation with first-class MCP toolkits and any-LLM support. | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | [CLI / Desktop Installer](https://github.com/aaif-goose/goose#readme)<br>[🤖 Prompt](#install-goose) | ![Stars](https://img.shields.io/github/stars/aaif-goose/goose?style=flat-square&color=22d3ee&label=) |
+
+<details>
+<summary><strong>🤖 Copy 1-sentence Agent Install Prompts — Desktop & Computer-Use Replicas (9 projects)</strong></summary>
+
+<a id="install-freefall"></a>
+**Freefall** (`Python / Git Clone`)
+```text
+Safely install Freefall (https://github.com/walidboulanouar/freefall) on my machine: read its latest README and MIT license first, check my OS/hardware (supports macOS), follow its setup notes (Python / Git Clone: Check macOS Accessibility & Screen Recording permissions; start with dry-run mode before enabling `--live`.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-opensky"></a>
+**Opensky** (`Desktop Installer / Node.js`)
+```text
+Safely install Opensky (https://github.com/saadkamal/opensky) on my machine: read its latest README and MIT license first, check my OS/hardware (supports macOS/Windows/Linux), follow its setup notes (Desktop Installer / Node.js: Check GitHub Releases for signed macOS/Windows/Linux installers, or run locally with Node.js + Ollama/Whisper.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-spacedive"></a>
+**Spacedive** (`Swift / Xcode (macOS)`)
+```text
+Safely install Spacedive (https://github.com/abuzar0013/spacedive) on my machine: read its latest README and MIT license first, check my OS/hardware (supports macOS), follow its setup notes (Swift / Xcode (macOS): Requires macOS with Swift/Xcode toolchain and a Gemini Live API key; grant screen/microphone permissions.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-localdive"></a>
+**Localdive** (`Python / Ollama`)
+```text
+Safely install Localdive (https://github.com/EschatiaLabs/localdive) on my machine: read its latest README and Apache-2.0 license first, check my OS/hardware (supports macOS/Linux/Windows), follow its setup notes (Python / Ollama: Ensure Ollama is running with a supported local VLM/Whisper stack before launching Localdive.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-openskydive"></a>
+**openSkydive** (`Python / Git Clone`)
+```text
+Safely install openSkydive (https://github.com/ThinkFlowLab/openSkydive) on my machine: read its latest README and Apache-2.0 license first, check my OS/hardware (supports macOS/Windows/Linux), follow its setup notes (Python / Git Clone: Verify OS display-server prerequisites (X11 on Linux) and configure local Ollama or API credentials.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-openwork"></a>
+**OpenWork** (`Desktop Installer / Node.js`)
+```text
+Safely install OpenWork (https://github.com/different-ai/openwork) on my machine: read its latest README and MIT (Core) / EE license first, check my OS/hardware (supports Windows/macOS/Linux), follow its setup notes (Desktop Installer / Node.js: Check official Releases for Windows/macOS/Linux installers and configure your OpenCode/provider keys.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-open-cowork"></a>
+**Open Cowork** (`Desktop App / WSL2 or Lima`)
+```text
+Safely install Open Cowork (https://github.com/OpenCoworkAI/open-cowork) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Windows/macOS), follow its setup notes (Desktop App / WSL2 or Lima: Requires WSL2 on Windows or Lima on macOS for isolated sandboxed execution.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-open-claude-cowork"></a>
+**Open Claude Cowork** (`Node.js / Electron`)
+```text
+Safely install Open Claude Cowork (https://github.com/ComposioHQ/open-claude-cowork) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Windows/macOS/Linux), follow its setup notes (Node.js / Electron: Clone and install Node.js dependencies; configure your LLM provider and optional Composio Tool Router key.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-goose"></a>
+**Goose** (`CLI / Desktop Installer`)
+```text
+Safely install Goose (https://github.com/aaif-goose/goose) on my machine: read its latest README and Apache-2.0 license first, check my OS/hardware (supports Windows/macOS/Linux), follow its setup notes (CLI / Desktop Installer: Install via official script, Homebrew, or Desktop release, then run `goose configure` to pick your LLM.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+</details>
 
 <a id="personal-agents"></a>
 ## 🤖 Personal &amp; Autonomous Agent Rewrites
 
 | Project | Breaks Lock-In From | What It Unlocks | OS & Hardware | Install | Stars |
 |---|---|---|---|---|---:|
-| [PicoClaw](https://github.com/sipeed/picoclaw) | **OpenClaw**<br>Heavy TypeScript runtime (~430k LOC) unsuitable for low-RAM or embedded hardware | Go-based edge/embedded port shrinking memory footprint to &lt;10 MB RAM so an always-on personal AI agent runs on $10 SBCs and old Android phones. | Linux · Android · macOS · Windows<br>ARM · SBC / Edge · x86_64 | [Go Binary / Release](https://github.com/sipeed/picoclaw#readme) | ![Stars](https://img.shields.io/github/stars/sipeed/picoclaw?style=flat-square&color=22d3ee&label=) |
-| [ZeroClaw](https://github.com/zeroclaw-labs/zeroclaw) | **OpenClaw**<br>High Node.js overhead and monolithic coupling | Zero-overhead Rust rewrite with trait-driven modular architecture for blazing startup speed, tiny binary size, and swappable memory/tool providers. | Linux · macOS · Windows<br>x86_64 · ARM · Apple Silicon | [Rust / Cargo / Release](https://github.com/zeroclaw-labs/zeroclaw#readme) | ![Stars](https://img.shields.io/github/stars/zeroclaw-labs/zeroclaw?style=flat-square&color=22d3ee&label=) |
-| [IronClaw](https://github.com/nearai/ironclaw) | **OpenClaw**<br>Broad host permissions &amp; prompt-injection attack surface | Security-first Rust re-implementation adding WASM-sandboxed tools, Docker isolation, and prompt-injection guardrails. | Linux · macOS · Windows<br>x86_64 · ARM | [Rust / Docker / WASM](https://github.com/nearai/ironclaw#readme) | ![Stars](https://img.shields.io/github/stars/nearai/ironclaw?style=flat-square&color=22d3ee&label=) |
-| [NanoBot](https://github.com/HKUDS/nanobot) | **OpenClaw**<br>Massive codebase barrier for researchers and custom hackers | Ultra-clean Python distillation (~4,000 LOC) preserving core OpenClaw autonomous assistant mechanics in an easily readable, hackable codebase. | Linux · macOS · Windows<br>CPU · GPU | [Python / pip](https://github.com/HKUDS/nanobot#readme) | ![Stars](https://img.shields.io/github/stars/HKUDS/nanobot?style=flat-square&color=22d3ee&label=) |
-| [NanoClaw](https://github.com/qwibitai/nanoclaw) | **OpenClaw**<br>Complex deployment and unisolated host file access | Minimalist TypeScript personal assistant replica designed for clarity and strict container/filesystem isolation. | Linux · macOS · Windows<br>x86_64 · Apple Silicon | [Node.js / Docker](https://github.com/qwibitai/nanoclaw#readme) | ![Stars](https://img.shields.io/github/stars/qwibitai/nanoclaw?style=flat-square&color=22d3ee&label=) |
-| [OpenManus](https://github.com/FoundationAgents/OpenManus) | **Manus**<br>Invite-only closed SaaS with strict credit limits | Rapidly built open-source multi-agent replica combining planning, code execution, web browsing, and MCP tooling with any LLM. | Linux · macOS · Windows<br>CPU · GPU · Local LLM | [Python / uv or conda](https://github.com/FoundationAgents/OpenManus#readme) | ![Stars](https://img.shields.io/github/stars/FoundationAgents/OpenManus?style=flat-square&color=22d3ee&label=) |
-| [AgenticSeek](https://github.com/Fosowl/agenticSeek) | **Manus**<br>Cloud-hosted autonomous agents require paid APIs and send private browsing/files off-device | 100% local GPL-3.0 Manus alternative combining autonomous web browsing, code execution, file tasks, and voice control strictly on your own hardware. | Linux · macOS · Windows<br>Apple Silicon · GPU · Local LLM | [Python / Docker](https://github.com/Fosowl/agenticSeek#readme) | ![Stars](https://img.shields.io/github/stars/Fosowl/agenticSeek?style=flat-square&color=22d3ee&label=) |
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | **Closed Personal Agent Daemons**<br>Proprietary always-on agent ecosystems tied to closed weights | Self-hosted autonomous agent runtime from Nous Research tuned for open-weight models, persistent memory, and cross-channel chat integration. | Linux · macOS · Windows<br>GPU · Apple Silicon · Local LLM | [Python / Git Clone](https://github.com/NousResearch/hermes-agent#readme) | ![Stars](https://img.shields.io/github/stars/NousResearch/hermes-agent?style=flat-square&color=22d3ee&label=) |
+| [PicoClaw](https://github.com/sipeed/picoclaw) | **OpenClaw**<br>Heavy TypeScript runtime (~430k LOC) unsuitable for low-RAM or embedded hardware | Go-based edge/embedded port shrinking memory footprint to &lt;10 MB RAM so an always-on personal AI agent runs on $10 SBCs and old Android phones. | Linux · Android · macOS · Windows<br>ARM · SBC / Edge · x86_64 | [Go Binary / Release](https://github.com/sipeed/picoclaw#readme)<br>[🤖 Prompt](#install-picoclaw) | ![Stars](https://img.shields.io/github/stars/sipeed/picoclaw?style=flat-square&color=22d3ee&label=) |
+| [ZeroClaw](https://github.com/zeroclaw-labs/zeroclaw) | **OpenClaw**<br>High Node.js overhead and monolithic coupling | Zero-overhead Rust rewrite with trait-driven modular architecture for blazing startup speed, tiny binary size, and swappable memory/tool providers. | Linux · macOS · Windows<br>x86_64 · ARM · Apple Silicon | [Rust / Cargo / Release](https://github.com/zeroclaw-labs/zeroclaw#readme)<br>[🤖 Prompt](#install-zeroclaw) | ![Stars](https://img.shields.io/github/stars/zeroclaw-labs/zeroclaw?style=flat-square&color=22d3ee&label=) |
+| [IronClaw](https://github.com/nearai/ironclaw) | **OpenClaw**<br>Broad host permissions &amp; prompt-injection attack surface | Security-first Rust re-implementation adding WASM-sandboxed tools, Docker isolation, and prompt-injection guardrails. | Linux · macOS · Windows<br>x86_64 · ARM | [Rust / Docker / WASM](https://github.com/nearai/ironclaw#readme)<br>[🤖 Prompt](#install-ironclaw) | ![Stars](https://img.shields.io/github/stars/nearai/ironclaw?style=flat-square&color=22d3ee&label=) |
+| [NanoBot](https://github.com/HKUDS/nanobot) | **OpenClaw**<br>Massive codebase barrier for researchers and custom hackers | Ultra-clean Python distillation (~4,000 LOC) preserving core OpenClaw autonomous assistant mechanics in an easily readable, hackable codebase. | Linux · macOS · Windows<br>CPU · GPU | [Python / pip](https://github.com/HKUDS/nanobot#readme)<br>[🤖 Prompt](#install-nanobot) | ![Stars](https://img.shields.io/github/stars/HKUDS/nanobot?style=flat-square&color=22d3ee&label=) |
+| [NanoClaw](https://github.com/qwibitai/nanoclaw) | **OpenClaw**<br>Complex deployment and unisolated host file access | Minimalist TypeScript personal assistant replica designed for clarity and strict container/filesystem isolation. | Linux · macOS · Windows<br>x86_64 · Apple Silicon | [Node.js / Docker](https://github.com/qwibitai/nanoclaw#readme)<br>[🤖 Prompt](#install-nanoclaw) | ![Stars](https://img.shields.io/github/stars/qwibitai/nanoclaw?style=flat-square&color=22d3ee&label=) |
+| [OpenManus](https://github.com/FoundationAgents/OpenManus) | **Manus**<br>Invite-only closed SaaS with strict credit limits | Rapidly built open-source multi-agent replica combining planning, code execution, web browsing, and MCP tooling with any LLM. | Linux · macOS · Windows<br>CPU · GPU · Local LLM | [Python / uv or conda](https://github.com/FoundationAgents/OpenManus#readme)<br>[🤖 Prompt](#install-openmanus) | ![Stars](https://img.shields.io/github/stars/FoundationAgents/OpenManus?style=flat-square&color=22d3ee&label=) |
+| [AgenticSeek](https://github.com/Fosowl/agenticSeek) | **Manus**<br>Cloud-hosted autonomous agents require paid APIs and send private browsing/files off-device | 100% local GPL-3.0 Manus alternative combining autonomous web browsing, code execution, file tasks, and voice control strictly on your own hardware. | Linux · macOS · Windows<br>Apple Silicon · GPU · Local LLM | [Python / Docker](https://github.com/Fosowl/agenticSeek#readme)<br>[🤖 Prompt](#install-agenticseek) | ![Stars](https://img.shields.io/github/stars/Fosowl/agenticSeek?style=flat-square&color=22d3ee&label=) |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | **Closed Personal Agent Daemons**<br>Proprietary always-on agent ecosystems tied to closed weights | Self-hosted autonomous agent runtime from Nous Research tuned for open-weight models, persistent memory, and cross-channel chat integration. | Linux · macOS · Windows<br>GPU · Apple Silicon · Local LLM | [Python / Git Clone](https://github.com/NousResearch/hermes-agent#readme)<br>[🤖 Prompt](#install-hermes-agent) | ![Stars](https://img.shields.io/github/stars/NousResearch/hermes-agent?style=flat-square&color=22d3ee&label=) |
+
+<details>
+<summary><strong>🤖 Copy 1-sentence Agent Install Prompts — Personal & Autonomous Agent Rewrites (8 projects)</strong></summary>
+
+<a id="install-picoclaw"></a>
+**PicoClaw** (`Go Binary / Release`)
+```text
+Safely install PicoClaw (https://github.com/sipeed/picoclaw) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Linux/Android/macOS/Windows), follow its setup notes (Go Binary / Release: Download a single prebuilt Go binary for Linux/ARM/macOS/Windows or compile with `go build`.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-zeroclaw"></a>
+**ZeroClaw** (`Rust / Cargo / Release`)
+```text
+Safely install ZeroClaw (https://github.com/zeroclaw-labs/zeroclaw) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Linux/macOS/Windows), follow its setup notes (Rust / Cargo / Release: Download a prebuilt release binary or build from source with `cargo build --release`.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-ironclaw"></a>
+**IronClaw** (`Rust / Docker / WASM`)
+```text
+Safely install IronClaw (https://github.com/nearai/ironclaw) on my machine: read its latest README and Apache-2.0 license first, check my OS/hardware (supports Linux/macOS/Windows), follow its setup notes (Rust / Docker / WASM: Verify Rust toolchain and Docker availability if enabling containerized + WASM tool sandboxes.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-nanobot"></a>
+**NanoBot** (`Python / pip`)
+```text
+Safely install NanoBot (https://github.com/HKUDS/nanobot) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Linux/macOS/Windows), follow its setup notes (Python / pip: Install in a fresh Python venv and configure your API key or local OpenAI-compatible endpoint.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-nanoclaw"></a>
+**NanoClaw** (`Node.js / Docker`)
+```text
+Safely install NanoClaw (https://github.com/qwibitai/nanoclaw) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Linux/macOS/Windows), follow its setup notes (Node.js / Docker: Ensure Node.js and Docker (or Apple Container on macOS) are installed for isolated agent runs.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-openmanus"></a>
+**OpenManus** (`Python / uv or conda`)
+```text
+Safely install OpenManus (https://github.com/FoundationAgents/OpenManus) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Linux/macOS/Windows), follow its setup notes (Python / uv or conda: Clone repo, create a clean Python environment, and copy `config/config.example.toml` to `config/config.toml`.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-agenticseek"></a>
+**AgenticSeek** (`Python / Docker`)
+```text
+Safely install AgenticSeek (https://github.com/Fosowl/agenticSeek) on my machine: read its latest README and GPL-3.0 license first, check my OS/hardware (supports Linux/macOS/Windows), follow its setup notes (Python / Docker: Ensure Docker and a local LLM backend (Ollama/LM Studio) are running before starting the local agent stack.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-hermes-agent"></a>
+**Hermes Agent** (`Python / Git Clone`)
+```text
+Safely install Hermes Agent (https://github.com/NousResearch/hermes-agent) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Linux/macOS/Windows), follow its setup notes (Python / Git Clone: Set up an isolated Python environment and configure your open-weight or cloud model provider in upstream config.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+</details>
 
 <a id="coding-agents"></a>
 ## ⚡ Coding Agent &amp; AI Workspace Clones
 
 | Project | Breaks Lock-In From | What It Unlocks | OS & Hardware | Install | Stars |
 |---|---|---|---|---|---:|
-| [OpenCode](https://github.com/anomalyco/opencode) | **Claude Code**<br>Locked to a single closed-source model provider | Open-source terminal &amp; desktop coding agent bringing sleek TUI editing, LSP awareness, skills, and MCP support across 75+ LLM providers. | macOS · Linux · Windows<br>x86_64 · Apple Silicon · Local LLM | [CLI / Homebrew / npm](https://github.com/anomalyco/opencode#readme) | ![Stars](https://img.shields.io/github/stars/anomalyco/opencode?style=flat-square&color=22d3ee&label=) |
-| [OpenHands](https://github.com/All-Hands-AI/openhands) | **Devin**<br>Expensive closed-source SaaS autonomous software engineer | Leading open-source autonomous software engineering platform (formerly OpenDevin) with sandboxed bash, browser, and code editing across any LLM. | Linux · macOS · Windows<br>x86_64 · ARM | [Docker / Python](https://github.com/All-Hands-AI/openhands#readme) | ![Stars](https://img.shields.io/github/stars/All-Hands-AI/openhands?style=flat-square&color=22d3ee&label=) |
-| [Cline](https://github.com/cline/cline) | **Cursor Agent**<br>Requires switching to a proprietary VS Code fork and subscription | Open-source autonomous coding agent directly inside stock VS Code with human-in-the-loop approvals, MCP server builder, and local/BYOK models. | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | [VS Code Extension](https://github.com/cline/cline#readme) | ![Stars](https://img.shields.io/github/stars/cline/cline?style=flat-square&color=22d3ee&label=) |
-| [Continue](https://github.com/continuedev/continue) | **Cursor / GitHub Copilot**<br>Closed autocomplete/chat pipelines limited to one editor or cloud model | Open-source AI coding assistant plugin for both VS Code and JetBrains with customizable tab-autocomplete, agent mode, and local Ollama/vLLM backends. | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | [VS Code / JetBrains Plugin](https://github.com/continuedev/continue#readme) | ![Stars](https://img.shields.io/github/stars/continuedev/continue?style=flat-square&color=22d3ee&label=) |
-| [Aider](https://github.com/Aider-AI/aider) | **Proprietary AI Pair Programmers**<br>Heavy Electron IDEs with opaque diffs and lock-in | Git-native terminal AI pair programmer that edits multi-file repos cleanly with automatic commits, repo maps, and broad cloud/local model support. | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | [Python / pipx or uv](https://github.com/Aider-AI/aider#readme) | ![Stars](https://img.shields.io/github/stars/Aider-AI/aider?style=flat-square&color=22d3ee&label=) |
-| [SWE-agent](https://github.com/princeton-nlp/SWE-agent) | **Devin**<br>Closed-source autonomous issue-fixing agent pipelines | Research-backed open-source Agent-Computer Interface (ACI) turning any LLM into an autonomous GitHub issue resolver and debugger. | Linux · macOS<br>x86_64 · ARM | [Python / Docker](https://github.com/princeton-nlp/SWE-agent#readme) | ![Stars](https://img.shields.io/github/stars/princeton-nlp/SWE-agent?style=flat-square&color=22d3ee&label=) |
-| [T3 Code](https://github.com/pingdotgg/t3code) | **Single-Vendor Agent Clients**<br>Fragmented per-vendor CLI/desktop tools with no unified multi-device workspace | Cross-platform desktop, web, and mobile command center aggregating multiple local and cloud coding agents into one unified interface. | Windows · macOS · Linux · Web · Mobile<br>x86_64 · Apple Silicon | [Desktop / Node.js](https://github.com/pingdotgg/t3code#readme) | ![Stars](https://img.shields.io/github/stars/pingdotgg/t3code?style=flat-square&color=22d3ee&label=) |
-| [Orca](https://github.com/stablyai/orca) | **Single-Session Coding Agents**<br>Running parallel coding agents locally risks git conflicts and environment clashes | Cross-platform desktop runner to orchestrate and supervise multiple coding agents concurrently in isolated sandboxes. | macOS · Windows · Linux<br>x86_64 · Apple Silicon | [Desktop App / Node.js](https://github.com/stablyai/orca#readme) | ![Stars](https://img.shields.io/github/stars/stablyai/orca?style=flat-square&color=22d3ee&label=) |
+| [OpenCode](https://github.com/anomalyco/opencode) | **Claude Code**<br>Locked to a single closed-source model provider | Open-source terminal &amp; desktop coding agent bringing sleek TUI editing, LSP awareness, skills, and MCP support across 75+ LLM providers. | macOS · Linux · Windows<br>x86_64 · Apple Silicon · Local LLM | [CLI / Homebrew / npm](https://github.com/anomalyco/opencode#readme)<br>[🤖 Prompt](#install-opencode) | ![Stars](https://img.shields.io/github/stars/anomalyco/opencode?style=flat-square&color=22d3ee&label=) |
+| [OpenHands](https://github.com/All-Hands-AI/openhands) | **Devin**<br>Expensive closed-source SaaS autonomous software engineer | Leading open-source autonomous software engineering platform (formerly OpenDevin) with sandboxed bash, browser, and code editing across any LLM. | Linux · macOS · Windows<br>x86_64 · ARM | [Docker / Python](https://github.com/All-Hands-AI/openhands#readme)<br>[🤖 Prompt](#install-openhands) | ![Stars](https://img.shields.io/github/stars/All-Hands-AI/openhands?style=flat-square&color=22d3ee&label=) |
+| [Cline](https://github.com/cline/cline) | **Cursor Agent**<br>Requires switching to a proprietary VS Code fork and subscription | Open-source autonomous coding agent directly inside stock VS Code with human-in-the-loop approvals, MCP server builder, and local/BYOK models. | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | [VS Code Extension](https://github.com/cline/cline#readme)<br>[🤖 Prompt](#install-cline) | ![Stars](https://img.shields.io/github/stars/cline/cline?style=flat-square&color=22d3ee&label=) |
+| [Continue](https://github.com/continuedev/continue) | **Cursor / GitHub Copilot**<br>Closed autocomplete/chat pipelines limited to one editor or cloud model | Open-source AI coding assistant plugin for both VS Code and JetBrains with customizable tab-autocomplete, agent mode, and local Ollama/vLLM backends. | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | [VS Code / JetBrains Plugin](https://github.com/continuedev/continue#readme)<br>[🤖 Prompt](#install-continue) | ![Stars](https://img.shields.io/github/stars/continuedev/continue?style=flat-square&color=22d3ee&label=) |
+| [Aider](https://github.com/Aider-AI/aider) | **Proprietary AI Pair Programmers**<br>Heavy Electron IDEs with opaque diffs and lock-in | Git-native terminal AI pair programmer that edits multi-file repos cleanly with automatic commits, repo maps, and broad cloud/local model support. | Windows · macOS · Linux<br>x86_64 · Apple Silicon · Local LLM | [Python / pipx or uv](https://github.com/Aider-AI/aider#readme)<br>[🤖 Prompt](#install-aider) | ![Stars](https://img.shields.io/github/stars/Aider-AI/aider?style=flat-square&color=22d3ee&label=) |
+| [SWE-agent](https://github.com/princeton-nlp/SWE-agent) | **Devin**<br>Closed-source autonomous issue-fixing agent pipelines | Research-backed open-source Agent-Computer Interface (ACI) turning any LLM into an autonomous GitHub issue resolver and debugger. | Linux · macOS<br>x86_64 · ARM | [Python / Docker](https://github.com/princeton-nlp/SWE-agent#readme)<br>[🤖 Prompt](#install-swe-agent) | ![Stars](https://img.shields.io/github/stars/princeton-nlp/SWE-agent?style=flat-square&color=22d3ee&label=) |
+| [T3 Code](https://github.com/pingdotgg/t3code) | **Single-Vendor Agent Clients**<br>Fragmented per-vendor CLI/desktop tools with no unified multi-device workspace | Cross-platform desktop, web, and mobile command center aggregating multiple local and cloud coding agents into one unified interface. | Windows · macOS · Linux · Web · Mobile<br>x86_64 · Apple Silicon | [Desktop / Node.js](https://github.com/pingdotgg/t3code#readme)<br>[🤖 Prompt](#install-t3code) | ![Stars](https://img.shields.io/github/stars/pingdotgg/t3code?style=flat-square&color=22d3ee&label=) |
+| [Orca](https://github.com/stablyai/orca) | **Single-Session Coding Agents**<br>Running parallel coding agents locally risks git conflicts and environment clashes | Cross-platform desktop runner to orchestrate and supervise multiple coding agents concurrently in isolated sandboxes. | macOS · Windows · Linux<br>x86_64 · Apple Silicon | [Desktop App / Node.js](https://github.com/stablyai/orca#readme)<br>[🤖 Prompt](#install-orca) | ![Stars](https://img.shields.io/github/stars/stablyai/orca?style=flat-square&color=22d3ee&label=) |
+
+<details>
+<summary><strong>🤖 Copy 1-sentence Agent Install Prompts — Coding Agent & AI Workspace Clones (8 projects)</strong></summary>
+
+<a id="install-opencode"></a>
+**OpenCode** (`CLI / Homebrew / npm`)
+```text
+Safely install OpenCode (https://github.com/anomalyco/opencode) on my machine: read its latest README and MIT license first, check my OS/hardware (supports macOS/Linux/Windows), follow its setup notes (CLI / Homebrew / npm: Install via `npm`/`brew`/curl script from upstream README and run `opencode` inside your project directory.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-openhands"></a>
+**OpenHands** (`Docker / Python`)
+```text
+Safely install OpenHands (https://github.com/All-Hands-AI/openhands) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Linux/macOS/Windows), follow its setup notes (Docker / Python: Requires Docker to launch the sandboxed code-execution runtime; follow upstream `docker run` or CLI instructions.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-cline"></a>
+**Cline** (`VS Code Extension`)
+```text
+Safely install Cline (https://github.com/cline/cline) on my machine: read its latest README and Apache-2.0 license first, check my OS/hardware (supports Windows/macOS/Linux), follow its setup notes (VS Code Extension: Install directly from the VS Code Marketplace (or Open VSX) and select your preferred local/BYOK LLM provider.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-continue"></a>
+**Continue** (`VS Code / JetBrains Plugin`)
+```text
+Safely install Continue (https://github.com/continuedev/continue) on my machine: read its latest README and Apache-2.0 license first, check my OS/hardware (supports Windows/macOS/Linux), follow its setup notes (VS Code / JetBrains Plugin: Install from VS Code Marketplace or JetBrains Marketplace, then connect Ollama, vLLM, or cloud APIs.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-aider"></a>
+**Aider** (`Python / pipx or uv`)
+```text
+Safely install Aider (https://github.com/Aider-AI/aider) on my machine: read its latest README and Apache-2.0 license first, check my OS/hardware (supports Windows/macOS/Linux), follow its setup notes (Python / pipx or uv: Install globally via `pipx`/`uv tool` or in a venv, then run `aider` inside any Git repository.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-swe-agent"></a>
+**SWE-agent** (`Python / Docker`)
+```text
+Safely install SWE-agent (https://github.com/princeton-nlp/SWE-agent) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Linux/macOS), follow its setup notes (Python / Docker: Requires Docker and Python on Linux/macOS to execute isolated repository evaluation containers.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-t3code"></a>
+**T3 Code** (`Desktop / Node.js`)
+```text
+Safely install T3 Code (https://github.com/pingdotgg/t3code) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Windows/macOS/Linux/Web/Mobile), follow its setup notes (Desktop / Node.js: Check GitHub Releases for desktop builds or clone and run locally via Node.js/pnpm per upstream README.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-orca"></a>
+**Orca** (`Desktop App / Node.js`)
+```text
+Safely install Orca (https://github.com/stablyai/orca) on my machine: read its latest README and MIT license first, check my OS/hardware (supports macOS/Windows/Linux), follow its setup notes (Desktop App / Node.js: Download the desktop release for your OS and connect your local Git repos and coding agents.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+</details>
 
 <a id="agent-plugins"></a>
 ## 🧩 Agent Plugins, Skills &amp; Middleware
 
 | Project | Breaks Lock-In From | What It Unlocks | OS & Hardware | Install | Stars |
 |---|---|---|---|---|---:|
-| [Superpowers](https://github.com/obra/superpowers) | **Ad-hoc Coding Agent Prompts**<br>Coding agents skip specs, TDD, and structured review without repeatable workflow plugins | Modular open-source agent skills framework adding rigorous brainstorming, TDD execution, subagent dispatch, and systematic code review to major coding agents. | macOS · Windows · Linux<br>Cross-Platform | [Agent Skills Plugin](https://github.com/obra/superpowers#readme) | ![Stars](https://img.shields.io/github/stars/obra/superpowers?style=flat-square&color=22d3ee&label=) |
-| [Skills for Real Engineers](https://github.com/mattpocock/skills) | **Proprietary IDE Workflow Templates**<br>Engineering alignment workflows locked inside individual editors or undocumented prompts | Portable `.agents` skill pack (including viral `grill-me` spec interrogation and `handoff` session transfer) pluggable across coding agents. | macOS · Windows · Linux<br>Cross-Platform | [Agent Skills Pack](https://github.com/mattpocock/skills#readme) | ![Stars](https://img.shields.io/github/stars/mattpocock/skills?style=flat-square&color=22d3ee&label=) |
-| [Agent Skills](https://github.com/anthropics/skills) | **Monolithic System Prompts**<br>Static system prompts bloat context windows and cannot be packaged cleanly | Reference open-source skill repository introducing portable SKILL.md packaging, Skill Creator benchmarking, and office/document capability modules. | macOS · Windows · Linux<br>Cross-Platform | [Agent Skills Spec](https://github.com/anthropics/skills#readme) | ![Stars](https://img.shields.io/github/stars/anthropics/skills?style=flat-square&color=22d3ee&label=) |
-| [MCP Reference Servers](https://github.com/modelcontextprotocol/servers) | **Proprietary Tool Integrations**<br>Every AI app rebuilt incompatible custom tool plugins for files, git, and memory | Canonical open-source Model Context Protocol (MCP) plugin servers enabling any MCP-compatible agent to safely access filesystems, Git, web fetch, and memory. | Windows · macOS · Linux<br>Cross-Platform | [Node.js / npx / Python](https://github.com/modelcontextprotocol/servers#readme) | ![Stars](https://img.shields.io/github/stars/modelcontextprotocol/servers?style=flat-square&color=22d3ee&label=) |
-| [Context7 MCP](https://github.com/upstash/context7) | **Stale LLM Training Cutoffs**<br>Coding agents hallucinate deprecated SDK APIs when documentation changes | Drop-in MCP plugin that injects live, version-accurate library documentation and code examples directly into any coding agent's prompt. | Windows · macOS · Linux<br>Cross-Platform | [MCP Server / npx](https://github.com/upstash/context7#readme) | ![Stars](https://img.shields.io/github/stars/upstash/context7?style=flat-square&color=22d3ee&label=) |
-| [Browser Use](https://github.com/browser-use/browser-use) | **OpenAI Operator / Cloud Browsers**<br>Closed cloud-only web-browsing agents locked behind high subscription fees | Cross-platform open-source browser automation layer giving any vision/tool LLM reliable click, type, tab, and extraction control over local or headless browsers. | Windows · macOS · Linux<br>x86_64 · Apple Silicon | [Python / pip + Playwright](https://github.com/browser-use/browser-use#readme) | ![Stars](https://img.shields.io/github/stars/browser-use/browser-use?style=flat-square&color=22d3ee&label=) |
-| [Stagehand](https://github.com/browserbase/stagehand) | **Brittle Automation Scripts &amp; Closed Web Agents**<br>Pure CSS selectors break on UI updates while pure cloud agents lack code control | Open-source AI browser SDK built on Playwright combining natural-language `act`/`extract`/`observe` primitives with deterministic code. | Windows · macOS · Linux<br>Cross-Platform | [Node.js / npm + Playwright](https://github.com/browserbase/stagehand#readme) | ![Stars](https://img.shields.io/github/stars/browserbase/stagehand?style=flat-square&color=22d3ee&label=) |
-| [Firecrawl](https://github.com/firecrawl/firecrawl) | **Proprietary Web Search &amp; Extraction Pipelines**<br>Agents choke on JS-heavy HTML pages and anti-scrape bloat | Self-hostable web-to-Markdown crawler, search API, and MCP plugin delivering clean LLM-ready context from any website. | Linux · macOS · Windows<br>x86_64 · ARM | [Docker Compose / MCP](https://github.com/firecrawl/firecrawl#readme) | ![Stars](https://img.shields.io/github/stars/firecrawl/firecrawl?style=flat-square&color=22d3ee&label=) |
-| [Plannotator](https://github.com/backnotprop/plannotator) | **Opaque Terminal Plan Approvals**<br>Reviewing long agent plans and diffs inside raw terminal scrollback is error-prone | Open-source interceptor plugin popping up a visual web UI to annotate, critique, and approve coding-agent plans and diffs before execution. | macOS · Windows · Linux<br>Cross-Platform | [CLI / Agent Hook Plugin](https://github.com/backnotprop/plannotator#readme) | ![Stars](https://img.shields.io/github/stars/backnotprop/plannotator?style=flat-square&color=22d3ee&label=) |
+| [Superpowers](https://github.com/obra/superpowers) | **Ad-hoc Coding Agent Prompts**<br>Coding agents skip specs, TDD, and structured review without repeatable workflow plugins | Modular open-source agent skills framework adding rigorous brainstorming, TDD execution, subagent dispatch, and systematic code review to major coding agents. | macOS · Windows · Linux<br>Cross-Platform | [Agent Skills Plugin](https://github.com/obra/superpowers#readme)<br>[🤖 Prompt](#install-superpowers) | ![Stars](https://img.shields.io/github/stars/obra/superpowers?style=flat-square&color=22d3ee&label=) |
+| [Skills for Real Engineers](https://github.com/mattpocock/skills) | **Proprietary IDE Workflow Templates**<br>Engineering alignment workflows locked inside individual editors or undocumented prompts | Portable `.agents` skill pack (including viral `grill-me` spec interrogation and `handoff` session transfer) pluggable across coding agents. | macOS · Windows · Linux<br>Cross-Platform | [Agent Skills Pack](https://github.com/mattpocock/skills#readme)<br>[🤖 Prompt](#install-mattpocock-skills) | ![Stars](https://img.shields.io/github/stars/mattpocock/skills?style=flat-square&color=22d3ee&label=) |
+| [Agent Skills](https://github.com/anthropics/skills) | **Monolithic System Prompts**<br>Static system prompts bloat context windows and cannot be packaged cleanly | Reference open-source skill repository introducing portable SKILL.md packaging, Skill Creator benchmarking, and office/document capability modules. | macOS · Windows · Linux<br>Cross-Platform | [Agent Skills Spec](https://github.com/anthropics/skills#readme)<br>[🤖 Prompt](#install-anthropics-skills) | ![Stars](https://img.shields.io/github/stars/anthropics/skills?style=flat-square&color=22d3ee&label=) |
+| [MCP Reference Servers](https://github.com/modelcontextprotocol/servers) | **Proprietary Tool Integrations**<br>Every AI app rebuilt incompatible custom tool plugins for files, git, and memory | Canonical open-source Model Context Protocol (MCP) plugin servers enabling any MCP-compatible agent to safely access filesystems, Git, web fetch, and memory. | Windows · macOS · Linux<br>Cross-Platform | [Node.js / npx / Python](https://github.com/modelcontextprotocol/servers#readme)<br>[🤖 Prompt](#install-mcp-servers) | ![Stars](https://img.shields.io/github/stars/modelcontextprotocol/servers?style=flat-square&color=22d3ee&label=) |
+| [Context7 MCP](https://github.com/upstash/context7) | **Stale LLM Training Cutoffs**<br>Coding agents hallucinate deprecated SDK APIs when documentation changes | Drop-in MCP plugin that injects live, version-accurate library documentation and code examples directly into any coding agent's prompt. | Windows · macOS · Linux<br>Cross-Platform | [MCP Server / npx](https://github.com/upstash/context7#readme)<br>[🤖 Prompt](#install-context7) | ![Stars](https://img.shields.io/github/stars/upstash/context7?style=flat-square&color=22d3ee&label=) |
+| [Browser Use](https://github.com/browser-use/browser-use) | **OpenAI Operator / Cloud Browsers**<br>Closed cloud-only web-browsing agents locked behind high subscription fees | Cross-platform open-source browser automation layer giving any vision/tool LLM reliable click, type, tab, and extraction control over local or headless browsers. | Windows · macOS · Linux<br>x86_64 · Apple Silicon | [Python / pip + Playwright](https://github.com/browser-use/browser-use#readme)<br>[🤖 Prompt](#install-browser-use) | ![Stars](https://img.shields.io/github/stars/browser-use/browser-use?style=flat-square&color=22d3ee&label=) |
+| [Stagehand](https://github.com/browserbase/stagehand) | **Brittle Automation Scripts &amp; Closed Web Agents**<br>Pure CSS selectors break on UI updates while pure cloud agents lack code control | Open-source AI browser SDK built on Playwright combining natural-language `act`/`extract`/`observe` primitives with deterministic code. | Windows · macOS · Linux<br>Cross-Platform | [Node.js / npm + Playwright](https://github.com/browserbase/stagehand#readme)<br>[🤖 Prompt](#install-stagehand) | ![Stars](https://img.shields.io/github/stars/browserbase/stagehand?style=flat-square&color=22d3ee&label=) |
+| [Firecrawl](https://github.com/firecrawl/firecrawl) | **Proprietary Web Search &amp; Extraction Pipelines**<br>Agents choke on JS-heavy HTML pages and anti-scrape bloat | Self-hostable web-to-Markdown crawler, search API, and MCP plugin delivering clean LLM-ready context from any website. | Linux · macOS · Windows<br>x86_64 · ARM | [Docker Compose / MCP](https://github.com/firecrawl/firecrawl#readme)<br>[🤖 Prompt](#install-firecrawl) | ![Stars](https://img.shields.io/github/stars/firecrawl/firecrawl?style=flat-square&color=22d3ee&label=) |
+| [Plannotator](https://github.com/backnotprop/plannotator) | **Opaque Terminal Plan Approvals**<br>Reviewing long agent plans and diffs inside raw terminal scrollback is error-prone | Open-source interceptor plugin popping up a visual web UI to annotate, critique, and approve coding-agent plans and diffs before execution. | macOS · Windows · Linux<br>Cross-Platform | [CLI / Agent Hook Plugin](https://github.com/backnotprop/plannotator#readme)<br>[🤖 Prompt](#install-plannotator) | ![Stars](https://img.shields.io/github/stars/backnotprop/plannotator?style=flat-square&color=22d3ee&label=) |
+
+<details>
+<summary><strong>🤖 Copy 1-sentence Agent Install Prompts — Agent Plugins, Skills & Middleware (9 projects)</strong></summary>
+
+<a id="install-superpowers"></a>
+**Superpowers** (`Agent Skills Plugin`)
+```text
+Safely install Superpowers (https://github.com/obra/superpowers) on my machine: read its latest README and MIT license first, check my OS/hardware (supports macOS/Windows/Linux), follow its setup notes (Agent Skills Plugin: Install via your coding agent's plugin/skills command or clone into your agent's skills directory.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-mattpocock-skills"></a>
+**Skills for Real Engineers** (`Agent Skills Pack`)
+```text
+Safely install Skills for Real Engineers (https://github.com/mattpocock/skills) on my machine: read its latest README and MIT license first, check my OS/hardware (supports macOS/Windows/Linux), follow its setup notes (Agent Skills Pack: Copy or install selected `.agents` skills (such as `grill-me`) into your agent's skills folder.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-anthropics-skills"></a>
+**Agent Skills** (`Agent Skills Spec`)
+```text
+Safely install Agent Skills (https://github.com/anthropics/skills) on my machine: read its latest README and Apache-2.0 license first, check my OS/hardware (supports macOS/Windows/Linux), follow its setup notes (Agent Skills Spec: Follow upstream instructions to load individual `SKILL.md` folders into any Agent Skills-compatible client.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-mcp-servers"></a>
+**MCP Reference Servers** (`Node.js / npx / Python`)
+```text
+Safely install MCP Reference Servers (https://github.com/modelcontextprotocol/servers) on my machine: read its latest README and Apache-2.0 / MIT license first, check my OS/hardware (supports Windows/macOS/Linux), follow its setup notes (Node.js / npx / Python: Add desired servers (`filesystem`, `git`, `memory`, etc.) to your agent's MCP config via `npx` or `uvx`.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-context7"></a>
+**Context7 MCP** (`MCP Server / npx`)
+```text
+Safely install Context7 MCP (https://github.com/upstash/context7) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Windows/macOS/Linux), follow its setup notes (MCP Server / npx: Register `@upstash/context7-mcp` in your coding agent's MCP settings for live version-accurate library docs.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-browser-use"></a>
+**Browser Use** (`Python / pip + Playwright`)
+```text
+Safely install Browser Use (https://github.com/browser-use/browser-use) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Windows/macOS/Linux), follow its setup notes (Python / pip + Playwright: Install `browser-use` in a Python venv and run `playwright install chromium` for browser automation.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-stagehand"></a>
+**Stagehand** (`Node.js / npm + Playwright`)
+```text
+Safely install Stagehand (https://github.com/browserbase/stagehand) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Windows/macOS/Linux), follow its setup notes (Node.js / npm + Playwright: Install `@browserbasehq/stagehand` via npm/pnpm with Playwright and configure your LLM provider.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-firecrawl"></a>
+**Firecrawl** (`Docker Compose / MCP`)
+```text
+Safely install Firecrawl (https://github.com/firecrawl/firecrawl) on my machine: read its latest README and AGPL-3.0 license first, check my OS/hardware (supports Linux/macOS/Windows), follow its setup notes (Docker Compose / MCP: Self-host with upstream `docker compose` or attach the Firecrawl MCP server to your coding agent.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-plannotator"></a>
+**Plannotator** (`CLI / Agent Hook Plugin`)
+```text
+Safely install Plannotator (https://github.com/backnotprop/plannotator) on my machine: read its latest README and MIT license first, check my OS/hardware (supports macOS/Windows/Linux), follow its setup notes (CLI / Agent Hook Plugin: Install via upstream CLI/hook setup to intercept plan approvals in your supported coding agent.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+</details>
 
 <a id="ai-apps"></a>
 ## 🚀 AI Product Open-Source Clones
 
 | Project | Breaks Lock-In From | What It Unlocks | OS & Hardware | Install | Stars |
 |---|---|---|---|---|---:|
-| [Vane (formerly Perplexica)](https://github.com/ItzCrazyKns/Vane) | **Perplexity**<br>Closed cloud AI search engine with usage caps and query tracking | Self-hostable open-source AI answer engine pairing SearxNG metasearch with local Ollama or cloud LLMs for private cited research. | Linux · macOS · Windows · Web<br>CPU · GPU · Local LLM | [Docker Compose](https://github.com/ItzCrazyKns/Vane#readme) | ![Stars](https://img.shields.io/github/stars/ItzCrazyKns/Vane?style=flat-square&color=22d3ee&label=) |
-| [Open Notebook](https://github.com/lfnovo/open-notebook) | **Google NotebookLM**<br>Cloud-only workspace tied to Google accounts and closed model stack | Privacy-first open-source NotebookLM replica supporting multi-provider LLMs, local models, grounded research notes, and AI podcast generation. | Linux · macOS · Windows · Web<br>CPU · GPU · Local LLM | [Docker Compose / Python](https://github.com/lfnovo/open-notebook#readme) | ![Stars](https://img.shields.io/github/stars/lfnovo/open-notebook?style=flat-square&color=22d3ee&label=) |
-| [SurfSense](https://github.com/MODSetter/SurfSense) | **NotebookLM / Perplexity**<br>No self-hosted personal knowledge agent syncing Slack, Notion, Linear, and local docs | Open-source personal AI research agent uniting NotebookLM-style document synthesis with external workspace connectors and local LLM support. | Linux · macOS · Windows · Web<br>CPU · GPU · Local LLM | [Docker Compose / Python](https://github.com/MODSetter/SurfSense#readme) | ![Stars](https://img.shields.io/github/stars/MODSetter/SurfSense?style=flat-square&color=22d3ee&label=) |
-| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | **Closed Enterprise RAG &amp; Custom GPTs**<br>Document chat and agent workflows trapped in paid cloud workspaces | All-in-one desktop &amp; Docker local RAG workspace with built-in document ingestion, MCP/no-code agent builder, and full cross-OS installers. | Windows · macOS · Linux · Web<br>CPU · GPU · Apple Silicon · Local LLM | [Desktop App / Docker](https://github.com/Mintplex-Labs/anything-llm#readme) | ![Stars](https://img.shields.io/github/stars/Mintplex-Labs/anything-llm?style=flat-square&color=22d3ee&label=) |
-| [bolt.diy](https://github.com/stackblitz-labs/bolt.diy) | **Bolt.new / v0 / Lovable**<br>Cloud token paywalls and single-provider lock-in for AI full-stack generation | Official community open-source fork of Bolt letting you prompt, preview, and export full-stack apps using Ollama, OpenRouter, Claude, Gemini, or OpenAI. | Windows · macOS · Linux · Web<br>x86_64 · Apple Silicon · Local LLM | [Node.js / pnpm or Docker](https://github.com/stackblitz-labs/bolt.diy#readme) | ![Stars](https://img.shields.io/github/stars/stackblitz-labs/bolt.diy?style=flat-square&color=22d3ee&label=) |
-| [Dyad](https://github.com/dyad-sh/dyad) | **Lovable / v0**<br>Cloud-hosted app builders lock source code and runtime inside remote sandboxes | Free, local-first open-source AI app builder running natively on your machine with full ownership of code, git history, and BYOK/local models. | macOS · Windows · Linux<br>x86_64 · Apple Silicon · Local LLM | [Desktop App (macOS/Win/Linux)](https://github.com/dyad-sh/dyad#readme) | ![Stars](https://img.shields.io/github/stars/dyad-sh/dyad?style=flat-square&color=22d3ee&label=) |
+| [Vane (formerly Perplexica)](https://github.com/ItzCrazyKns/Vane) | **Perplexity**<br>Closed cloud AI search engine with usage caps and query tracking | Self-hostable open-source AI answer engine pairing SearxNG metasearch with local Ollama or cloud LLMs for private cited research. | Linux · macOS · Windows · Web<br>CPU · GPU · Local LLM | [Docker Compose](https://github.com/ItzCrazyKns/Vane#readme)<br>[🤖 Prompt](#install-vane-perplexica) | ![Stars](https://img.shields.io/github/stars/ItzCrazyKns/Vane?style=flat-square&color=22d3ee&label=) |
+| [Open Notebook](https://github.com/lfnovo/open-notebook) | **Google NotebookLM**<br>Cloud-only workspace tied to Google accounts and closed model stack | Privacy-first open-source NotebookLM replica supporting multi-provider LLMs, local models, grounded research notes, and AI podcast generation. | Linux · macOS · Windows · Web<br>CPU · GPU · Local LLM | [Docker Compose / Python](https://github.com/lfnovo/open-notebook#readme)<br>[🤖 Prompt](#install-open-notebook) | ![Stars](https://img.shields.io/github/stars/lfnovo/open-notebook?style=flat-square&color=22d3ee&label=) |
+| [SurfSense](https://github.com/MODSetter/SurfSense) | **NotebookLM / Perplexity**<br>No self-hosted personal knowledge agent syncing Slack, Notion, Linear, and local docs | Open-source personal AI research agent uniting NotebookLM-style document synthesis with external workspace connectors and local LLM support. | Linux · macOS · Windows · Web<br>CPU · GPU · Local LLM | [Docker Compose / Python](https://github.com/MODSetter/SurfSense#readme)<br>[🤖 Prompt](#install-surfsense) | ![Stars](https://img.shields.io/github/stars/MODSetter/SurfSense?style=flat-square&color=22d3ee&label=) |
+| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | **Closed Enterprise RAG &amp; Custom GPTs**<br>Document chat and agent workflows trapped in paid cloud workspaces | All-in-one desktop &amp; Docker local RAG workspace with built-in document ingestion, MCP/no-code agent builder, and full cross-OS installers. | Windows · macOS · Linux · Web<br>CPU · GPU · Apple Silicon · Local LLM | [Desktop App / Docker](https://github.com/Mintplex-Labs/anything-llm#readme)<br>[🤖 Prompt](#install-anything-llm) | ![Stars](https://img.shields.io/github/stars/Mintplex-Labs/anything-llm?style=flat-square&color=22d3ee&label=) |
+| [bolt.diy](https://github.com/stackblitz-labs/bolt.diy) | **Bolt.new / v0 / Lovable**<br>Cloud token paywalls and single-provider lock-in for AI full-stack generation | Official community open-source fork of Bolt letting you prompt, preview, and export full-stack apps using Ollama, OpenRouter, Claude, Gemini, or OpenAI. | Windows · macOS · Linux · Web<br>x86_64 · Apple Silicon · Local LLM | [Node.js / pnpm or Docker](https://github.com/stackblitz-labs/bolt.diy#readme)<br>[🤖 Prompt](#install-bolt-diy) | ![Stars](https://img.shields.io/github/stars/stackblitz-labs/bolt.diy?style=flat-square&color=22d3ee&label=) |
+| [Dyad](https://github.com/dyad-sh/dyad) | **Lovable / v0**<br>Cloud-hosted app builders lock source code and runtime inside remote sandboxes | Free, local-first open-source AI app builder running natively on your machine with full ownership of code, git history, and BYOK/local models. | macOS · Windows · Linux<br>x86_64 · Apple Silicon · Local LLM | [Desktop App (macOS/Win/Linux)](https://github.com/dyad-sh/dyad#readme)<br>[🤖 Prompt](#install-dyad) | ![Stars](https://img.shields.io/github/stars/dyad-sh/dyad?style=flat-square&color=22d3ee&label=) |
+
+<details>
+<summary><strong>🤖 Copy 1-sentence Agent Install Prompts — AI Product Open-Source Clones (6 projects)</strong></summary>
+
+<a id="install-vane-perplexica"></a>
+**Vane (formerly Perplexica)** (`Docker Compose`)
+```text
+Safely install Vane (formerly Perplexica) (https://github.com/ItzCrazyKns/Vane) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Linux/macOS/Windows/Web), follow its setup notes (Docker Compose: Clone and run via `docker compose up -d` (includes SearxNG), then configure Ollama or cloud LLMs in Settings.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-open-notebook"></a>
+**Open Notebook** (`Docker Compose / Python`)
+```text
+Safely install Open Notebook (https://github.com/lfnovo/open-notebook) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Linux/macOS/Windows/Web), follow its setup notes (Docker Compose / Python: Deploy via upstream `docker compose` or Python setup, then add your preferred LLM and TTS providers.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-surfsense"></a>
+**SurfSense** (`Docker Compose / Python`)
+```text
+Safely install SurfSense (https://github.com/MODSetter/SurfSense) on my machine: read its latest README and Apache-2.0 license first, check my OS/hardware (supports Linux/macOS/Windows/Web), follow its setup notes (Docker Compose / Python: Follow upstream Docker setup to initialize backend services, Postgres/pgvector, and workspace connectors.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-anything-llm"></a>
+**AnythingLLM** (`Desktop App / Docker`)
+```text
+Safely install AnythingLLM (https://github.com/Mintplex-Labs/anything-llm) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Windows/macOS/Linux/Web), follow its setup notes (Desktop App / Docker: Download the native Windows/macOS/Linux desktop installer or run the official Docker image.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-bolt-diy"></a>
+**bolt.diy** (`Node.js / pnpm or Docker`)
+```text
+Safely install bolt.diy (https://github.com/stackblitz-labs/bolt.diy) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Windows/macOS/Linux/Web), follow its setup notes (Node.js / pnpm or Docker: Clone, install with `pnpm` (or run Docker), and configure Ollama/OpenRouter/API keys in the UI.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-dyad"></a>
+**Dyad** (`Desktop App (macOS/Win/Linux)`)
+```text
+Safely install Dyad (https://github.com/dyad-sh/dyad) on my machine: read its latest README and Apache-2.0 (Core) / FSL-1.1 license first, check my OS/hardware (supports macOS/Windows/Linux), follow its setup notes (Desktop App (macOS/Win/Linux): Download the official local desktop installer from GitHub Releases and connect your BYOK or local model.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+</details>
 
 <a id="hardware-ports"></a>
 ## 🔧 Cross-Hardware &amp; Edge AI Ports
 
 | Project | Breaks Lock-In From | What It Unlocks | OS & Hardware | Install | Stars |
 |---|---|---|---|---|---:|
-| [llama.cpp](https://github.com/ggml-org/llama.cpp) | **CUDA-Only PyTorch LLM Stacks**<br>Frontier inference stacks required datacenter NVIDIA GPUs and heavy Python/CUDA setups | Pure C/C++ cross-hardware inference engine porting modern LLMs &amp; VLMs to AVX/NEON CPUs, Apple Metal, AMD ROCm, Vulkan GPUs, and edge devices via GGUF. | Windows · macOS · Linux · Android · iOS<br>CPU · Apple Silicon · NVIDIA CUDA · AMD ROCm · Vulkan · ARM | [CMake / Homebrew / Release](https://github.com/ggml-org/llama.cpp#readme) | ![Stars](https://img.shields.io/github/stars/ggml-org/llama.cpp?style=flat-square&color=22d3ee&label=) |
-| [MLX LM](https://github.com/ml-explore/mlx-lm) | **CUDA-First LLM Inference &amp; Fine-Tuning**<br>PyTorch/CUDA model repos underutilized Apple Silicon unified memory bandwidth | Apple Silicon native LLM inference, quantization, and LoRA fine-tuning toolkit built directly on MLX unified memory. | macOS<br>Apple Silicon | [Python / pip (Apple Silicon)](https://github.com/ml-explore/mlx-lm#readme) | ![Stars](https://img.shields.io/github/stars/ml-explore/mlx-lm?style=flat-square&color=22d3ee&label=) |
-| [exo](https://github.com/exo-explore/exo) | **Datacenter Multi-GPU Clusters**<br>Running huge models required expensive homogeneous server racks | Peer-to-peer distributed AI runtime pooling multiple Apple Silicon Macs (via MLX) or Linux nodes (separate clusters; Linux GPU support in development) into a home AI cluster. | macOS · Linux<br>Apple Silicon · MLX · Distributed Cluster | [Python / Git Clone](https://github.com/exo-explore/exo#readme) | ![Stars](https://img.shields.io/github/stars/exo-explore/exo?style=flat-square&color=22d3ee&label=) |
-| [PocketPal AI](https://github.com/a-ghorbani/pocketpal-ai) | **Desktop-Only Local LLM Runners**<br>Offline GGUF models were largely confined to laptops and desktops | Open-source iOS &amp; Android pocket assistant running quantized LLMs &amp; VLMs completely offline on mobile SoCs via llama.cpp (Metal/Vulkan). | iOS · Android<br>Mobile SoC · ARM · Vulkan · Metal | [iOS App Store / Android APK](https://github.com/a-ghorbani/pocketpal-ai#readme) | ![Stars](https://img.shields.io/github/stars/a-ghorbani/pocketpal-ai?style=flat-square&color=22d3ee&label=) |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | **CUDA-Only PyTorch LLM Stacks**<br>Frontier inference stacks required datacenter NVIDIA GPUs and heavy Python/CUDA setups | Pure C/C++ cross-hardware inference engine porting modern LLMs &amp; VLMs to AVX/NEON CPUs, Apple Metal, AMD ROCm, Vulkan GPUs, and edge devices via GGUF. | Windows · macOS · Linux · Android · iOS<br>CPU · Apple Silicon · NVIDIA CUDA · AMD ROCm · Vulkan · ARM | [CMake / Homebrew / Release](https://github.com/ggml-org/llama.cpp#readme)<br>[🤖 Prompt](#install-llama-cpp) | ![Stars](https://img.shields.io/github/stars/ggml-org/llama.cpp?style=flat-square&color=22d3ee&label=) |
+| [MLX LM](https://github.com/ml-explore/mlx-lm) | **CUDA-First LLM Inference &amp; Fine-Tuning**<br>PyTorch/CUDA model repos underutilized Apple Silicon unified memory bandwidth | Apple Silicon native LLM inference, quantization, and LoRA fine-tuning toolkit built directly on MLX unified memory. | macOS<br>Apple Silicon | [Python / pip (Apple Silicon)](https://github.com/ml-explore/mlx-lm#readme)<br>[🤖 Prompt](#install-mlx-lm) | ![Stars](https://img.shields.io/github/stars/ml-explore/mlx-lm?style=flat-square&color=22d3ee&label=) |
+| [exo](https://github.com/exo-explore/exo) | **Datacenter Multi-GPU Clusters**<br>Running huge models required expensive homogeneous server racks | Peer-to-peer distributed AI runtime pooling multiple Apple Silicon Macs (via MLX) or Linux nodes (separate clusters; Linux GPU support in development) into a home AI cluster. | macOS · Linux<br>Apple Silicon · MLX · Distributed Cluster | [Python / Git Clone](https://github.com/exo-explore/exo#readme)<br>[🤖 Prompt](#install-exo) | ![Stars](https://img.shields.io/github/stars/exo-explore/exo?style=flat-square&color=22d3ee&label=) |
+| [PocketPal AI](https://github.com/a-ghorbani/pocketpal-ai) | **Desktop-Only Local LLM Runners**<br>Offline GGUF models were largely confined to laptops and desktops | Open-source iOS &amp; Android pocket assistant running quantized LLMs &amp; VLMs completely offline on mobile SoCs via llama.cpp (Metal/Vulkan). | iOS · Android<br>Mobile SoC · ARM · Vulkan · Metal | [iOS App Store / Android APK](https://github.com/a-ghorbani/pocketpal-ai#readme)<br>[🤖 Prompt](#install-pocketpal-ai) | ![Stars](https://img.shields.io/github/stars/a-ghorbani/pocketpal-ai?style=flat-square&color=22d3ee&label=) |
+
+<details>
+<summary><strong>🤖 Copy 1-sentence Agent Install Prompts — Cross-Hardware & Edge AI Ports (4 projects)</strong></summary>
+
+<a id="install-llama-cpp"></a>
+**llama.cpp** (`CMake / Homebrew / Release`)
+```text
+Safely install llama.cpp (https://github.com/ggml-org/llama.cpp) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Windows/macOS/Linux/Android/iOS), follow its setup notes (CMake / Homebrew / Release: Install via `brew`/`winget`/prebuilt release binaries or compile with CMake for CUDA/ROCm/Vulkan/Metal.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-mlx-lm"></a>
+**MLX LM** (`Python / pip (Apple Silicon)`)
+```text
+Safely install MLX LM (https://github.com/ml-explore/mlx-lm) on my machine: read its latest README and MIT license first, check my OS/hardware (supports macOS), follow its setup notes (Python / pip (Apple Silicon): Requires Apple Silicon macOS; install `mlx-lm` in a Python venv to run and fine-tune MLX models natively.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-exo"></a>
+**exo** (`Python / Git Clone`)
+```text
+Safely install exo (https://github.com/exo-explore/exo) on my machine: read its latest README and Apache-2.0 license first, check my OS/hardware (supports macOS/Linux), follow its setup notes (Python / Git Clone: Requires Python on Apple Silicon Macs (or separate Linux nodes); follow upstream source setup per OS.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-pocketpal-ai"></a>
+**PocketPal AI** (`iOS App Store / Android APK`)
+```text
+Safely install PocketPal AI (https://github.com/a-ghorbani/pocketpal-ai) on my machine: read its latest README and MIT license first, check my OS/hardware (supports iOS/Android), follow its setup notes (iOS App Store / Android APK: Install directly from App Store / Google Play / GitHub Releases, or build with React Native per upstream README.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+</details>
 
 <a id="voice-audio"></a>
 ## 🎙️ Voice, Speech &amp; Dictation Ports
 
 | Project | Breaks Lock-In From | What It Unlocks | OS & Hardware | Install | Stars |
 |---|---|---|---|---|---:|
-| [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | **Cloud Speech-to-Text APIs**<br>PyTorch Whisper required heavy Python/CUDA stacks or paid cloud transcription APIs | Pure C/C++ zero-dependency Whisper port running offline across CPU, Apple Metal, Core ML, NVIDIA CUDA, Vulkan, Android, and iOS. | Windows · macOS · Linux · Android · iOS<br>CPU · Apple Silicon · NVIDIA CUDA · Vulkan · ARM | [CMake / Homebrew](https://github.com/ggml-org/whisper.cpp#readme) | ![Stars](https://img.shields.io/github/stars/ggml-org/whisper.cpp?style=flat-square&color=22d3ee&label=) |
-| [Handy](https://github.com/cjpais/Handy) | **Wispr Flow / Superwhisper**<br>Popular AI voice dictation tools are subscription-gated or locked to macOS | Free, offline-first MIT Rust desktop speech-to-text app bringing hotkey dictation to macOS, Windows, and Linux with zero cloud audio uploads. | macOS · Windows · Linux<br>Apple Silicon · x86_64 · CPU | [Desktop Release / Cargo](https://github.com/cjpais/Handy#readme) | ![Stars](https://img.shields.io/github/stars/cjpais/Handy?style=flat-square&color=22d3ee&label=) |
-| [Chatterbox TTS](https://github.com/resemble-ai/chatterbox) | **ElevenLabs**<br>Expressive neural TTS and voice cloning are locked behind pricey per-character cloud APIs | MIT-licensed open-source neural TTS with emotion exaggeration control and zero-shot voice cloning runnable locally. | Linux · Windows · macOS<br>NVIDIA CUDA · Apple Silicon · CPU | [Python / pip](https://github.com/resemble-ai/chatterbox#readme) | ![Stars](https://img.shields.io/github/stars/resemble-ai/chatterbox?style=flat-square&color=22d3ee&label=) |
-| [Kokoro-82M](https://github.com/hexgrad/kokoro) | **Heavy Cloud TTS Models**<br>Natural-sounding speech synthesis typically required multi-gigabyte GPUs or cloud latency | Apache-2.0 ultra-lightweight 82M-parameter TTS engine delivering crisp real-time speech on modest CPUs, Apple Silicon, and edge devices. | Linux · macOS · Windows<br>CPU · Apple Silicon · NVIDIA CUDA | [Python / pip](https://github.com/hexgrad/kokoro#readme) | ![Stars](https://img.shields.io/github/stars/hexgrad/kokoro?style=flat-square&color=22d3ee&label=) |
-| [RealtimeSTT](https://github.com/KoljaB/RealtimeSTT) | **Proprietary Real-Time Voice Pipelines**<br>Building low-latency wake-word and streaming dictation loops usually meant cloud SDK lock-in | Apache-2.0 local Python speech-to-text library combining VAD, wake-word detection, and fast streaming transcription for voice agents. | Windows · Linux · macOS<br>NVIDIA CUDA · CPU | [Python / pip](https://github.com/KoljaB/RealtimeSTT#readme) | ![Stars](https://img.shields.io/github/stars/KoljaB/RealtimeSTT?style=flat-square&color=22d3ee&label=) |
+| [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | **Cloud Speech-to-Text APIs**<br>PyTorch Whisper required heavy Python/CUDA stacks or paid cloud transcription APIs | Pure C/C++ zero-dependency Whisper port running offline across CPU, Apple Metal, Core ML, NVIDIA CUDA, Vulkan, Android, and iOS. | Windows · macOS · Linux · Android · iOS<br>CPU · Apple Silicon · NVIDIA CUDA · Vulkan · ARM | [CMake / Homebrew](https://github.com/ggml-org/whisper.cpp#readme)<br>[🤖 Prompt](#install-whisper-cpp) | ![Stars](https://img.shields.io/github/stars/ggml-org/whisper.cpp?style=flat-square&color=22d3ee&label=) |
+| [Handy](https://github.com/cjpais/Handy) | **Wispr Flow / Superwhisper**<br>Popular AI voice dictation tools are subscription-gated or locked to macOS | Free, offline-first MIT Rust desktop speech-to-text app bringing hotkey dictation to macOS, Windows, and Linux with zero cloud audio uploads. | macOS · Windows · Linux<br>Apple Silicon · x86_64 · CPU | [Desktop Release / Cargo](https://github.com/cjpais/Handy#readme)<br>[🤖 Prompt](#install-handy) | ![Stars](https://img.shields.io/github/stars/cjpais/Handy?style=flat-square&color=22d3ee&label=) |
+| [Chatterbox TTS](https://github.com/resemble-ai/chatterbox) | **ElevenLabs**<br>Expressive neural TTS and voice cloning are locked behind pricey per-character cloud APIs | MIT-licensed open-source neural TTS with emotion exaggeration control and zero-shot voice cloning runnable locally. | Linux · Windows · macOS<br>NVIDIA CUDA · Apple Silicon · CPU | [Python / pip](https://github.com/resemble-ai/chatterbox#readme)<br>[🤖 Prompt](#install-chatterbox) | ![Stars](https://img.shields.io/github/stars/resemble-ai/chatterbox?style=flat-square&color=22d3ee&label=) |
+| [Kokoro-82M](https://github.com/hexgrad/kokoro) | **Heavy Cloud TTS Models**<br>Natural-sounding speech synthesis typically required multi-gigabyte GPUs or cloud latency | Apache-2.0 ultra-lightweight 82M-parameter TTS engine delivering crisp real-time speech on modest CPUs, Apple Silicon, and edge devices. | Linux · macOS · Windows<br>CPU · Apple Silicon · NVIDIA CUDA | [Python / pip](https://github.com/hexgrad/kokoro#readme)<br>[🤖 Prompt](#install-kokoro) | ![Stars](https://img.shields.io/github/stars/hexgrad/kokoro?style=flat-square&color=22d3ee&label=) |
+| [RealtimeSTT](https://github.com/KoljaB/RealtimeSTT) | **Proprietary Real-Time Voice Pipelines**<br>Building low-latency wake-word and streaming dictation loops usually meant cloud SDK lock-in | Apache-2.0 local Python speech-to-text library combining VAD, wake-word detection, and fast streaming transcription for voice agents. | Windows · Linux · macOS<br>NVIDIA CUDA · CPU | [Python / pip](https://github.com/KoljaB/RealtimeSTT#readme)<br>[🤖 Prompt](#install-realtimestt) | ![Stars](https://img.shields.io/github/stars/KoljaB/RealtimeSTT?style=flat-square&color=22d3ee&label=) |
+
+<details>
+<summary><strong>🤖 Copy 1-sentence Agent Install Prompts — Voice, Speech & Dictation Ports (5 projects)</strong></summary>
+
+<a id="install-whisper-cpp"></a>
+**whisper.cpp** (`CMake / Homebrew`)
+```text
+Safely install whisper.cpp (https://github.com/ggml-org/whisper.cpp) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Windows/macOS/Linux/Android/iOS), follow its setup notes (CMake / Homebrew: Build with CMake using the matching hardware flag (Metal, CUDA, Vulkan, or CPU) and download a GGML Whisper model file.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-handy"></a>
+**Handy** (`Desktop Release / Cargo`)
+```text
+Safely install Handy (https://github.com/cjpais/Handy) on my machine: read its latest README and MIT license first, check my OS/hardware (supports macOS/Windows/Linux), follow its setup notes (Desktop Release / Cargo: Prefer the official GitHub Release installer for your OS; check microphone and accessibility permissions after install.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-chatterbox"></a>
+**Chatterbox TTS** (`Python / pip`)
+```text
+Safely install Chatterbox TTS (https://github.com/resemble-ai/chatterbox) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Linux/Windows/macOS), follow its setup notes (Python / pip: Upstream tests on Debian 11 Linux (Windows/macOS via community Python setups); create an isolated venv matching PyTorch before installing `chatterbox-tts`.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-kokoro"></a>
+**Kokoro-82M** (`Python / pip`)
+```text
+Safely install Kokoro-82M (https://github.com/hexgrad/kokoro) on my machine: read its latest README and Apache-2.0 license first, check my OS/hardware (supports Linux/macOS/Windows), follow its setup notes (Python / pip: Install in a clean Python venv and check whether `espeak-ng` is needed on your OS for phonemization.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-realtimestt"></a>
+**RealtimeSTT** (`Python / pip`)
+```text
+Safely install RealtimeSTT (https://github.com/KoljaB/RealtimeSTT) on my machine: read its latest README and Apache-2.0 license first, check my OS/hardware (supports Windows/Linux/macOS), follow its setup notes (Python / pip: Check PortAudio / PyAudio system prerequisites for your OS and verify GPU vs CPU backend for `faster-whisper`.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+</details>
 
 <a id="creative-media"></a>
 ## 🎨 Image, Video &amp; Low-VRAM Mods
 
 | Project | Breaks Lock-In From | What It Unlocks | OS & Hardware | Install | Stars |
 |---|---|---|---|---|---:|
-| [ComfyUI](https://github.com/Comfy-Org/ComfyUI) | **Midjourney / Runway / Cloud Studios**<br>Closed cloud generators hide pipelines, censor workflows, and charge per generation | GPL-3.0 modular node-based image, video, and audio engine with smart low-VRAM offloading across CUDA, AMD ROCm, Apple Silicon, and Intel GPUs. | Windows · Linux · macOS<br>NVIDIA CUDA · AMD ROCm · Apple Silicon · CPU | [Desktop App / Python](https://github.com/Comfy-Org/ComfyUI#readme) | ![Stars](https://img.shields.io/github/stars/Comfy-Org/ComfyUI?style=flat-square&color=22d3ee&label=) |
-| [FramePack](https://github.com/lllyasviel/FramePack) | **Datacenter Video Generation Models**<br>Long-form AI video diffusion required 24GB–80GB server GPUs or expensive cloud subscriptions | Apache-2.0 progressive next-frame compression architecture enabling 13B-scale video generation on consumer 6GB laptop GPUs. | Windows · Linux<br>NVIDIA CUDA · Low-VRAM GPU | [Git Clone / Python](https://github.com/lllyasviel/FramePack#readme) | ![Stars](https://img.shields.io/github/stars/lllyasviel/FramePack?style=flat-square&color=22d3ee&label=) |
-| [InvokeAI](https://github.com/invoke-ai/InvokeAI) | **Adobe Firefly / Midjourney Web**<br>Pro-grade inpainting, outpainting, and unified canvas tools were locked in SaaS suites | Apache-2.0 local creative studio pairing a polished Photoshop-like Unified Canvas with visual workflows across CUDA, ROCm, and Apple Silicon. | Windows · macOS · Linux<br>NVIDIA CUDA · AMD ROCm · Apple Silicon | [Launcher / Python](https://github.com/invoke-ai/InvokeAI#readme) | ![Stars](https://img.shields.io/github/stars/invoke-ai/InvokeAI?style=flat-square&color=22d3ee&label=) |
-| [SD WebUI Forge](https://github.com/lllyasviel/stable-diffusion-webui-forge) | **Stock Stable Diffusion WebUI**<br>Baseline Python WebUI struggled with slow inference and OOM crashes on 6GB–8GB cards | AGPL-3.0 community-engineered fork overhauling VRAM management and attention backends for dramatic speedups on consumer GPUs. | Windows · Linux<br>NVIDIA CUDA · Low-VRAM GPU | [Git Clone / Package](https://github.com/lllyasviel/stable-diffusion-webui-forge#readme) | ![Stars](https://img.shields.io/github/stars/lllyasviel/stable-diffusion-webui-forge?style=flat-square&color=22d3ee&label=) |
-| [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) | **PyTorch-Only Diffusion Pipelines**<br>Image generation repos demanded multi-GB PyTorch/CUDA environments | MIT pure C/C++ GGML diffusion port running FLUX and SD models quantized across CPU, Metal, Vulkan, ROCm, and CUDA with minimal RAM. | Windows · macOS · Linux<br>CPU · Apple Silicon · Vulkan · AMD ROCm · NVIDIA CUDA | [CMake / Release Binary](https://github.com/leejet/stable-diffusion.cpp#readme) | ![Stars](https://img.shields.io/github/stars/leejet/stable-diffusion.cpp?style=flat-square&color=22d3ee&label=) |
+| [ComfyUI](https://github.com/Comfy-Org/ComfyUI) | **Midjourney / Runway / Cloud Studios**<br>Closed cloud generators hide pipelines, censor workflows, and charge per generation | GPL-3.0 modular node-based image, video, and audio engine with smart low-VRAM offloading across CUDA, AMD ROCm, Apple Silicon, and Intel GPUs. | Windows · Linux · macOS<br>NVIDIA CUDA · AMD ROCm · Apple Silicon · CPU | [Desktop App / Python](https://github.com/Comfy-Org/ComfyUI#readme)<br>[🤖 Prompt](#install-comfyui) | ![Stars](https://img.shields.io/github/stars/Comfy-Org/ComfyUI?style=flat-square&color=22d3ee&label=) |
+| [FramePack](https://github.com/lllyasviel/FramePack) | **Datacenter Video Generation Models**<br>Long-form AI video diffusion required 24GB–80GB server GPUs or expensive cloud subscriptions | Apache-2.0 progressive next-frame compression architecture enabling 13B-scale video generation on consumer 6GB laptop GPUs. | Windows · Linux<br>NVIDIA CUDA · Low-VRAM GPU | [Git Clone / Python](https://github.com/lllyasviel/FramePack#readme)<br>[🤖 Prompt](#install-framepack) | ![Stars](https://img.shields.io/github/stars/lllyasviel/FramePack?style=flat-square&color=22d3ee&label=) |
+| [InvokeAI](https://github.com/invoke-ai/InvokeAI) | **Adobe Firefly / Midjourney Web**<br>Pro-grade inpainting, outpainting, and unified canvas tools were locked in SaaS suites | Apache-2.0 local creative studio pairing a polished Photoshop-like Unified Canvas with visual workflows across CUDA, ROCm, and Apple Silicon. | Windows · macOS · Linux<br>NVIDIA CUDA · AMD ROCm · Apple Silicon | [Launcher / Python](https://github.com/invoke-ai/InvokeAI#readme)<br>[🤖 Prompt](#install-invokeai) | ![Stars](https://img.shields.io/github/stars/invoke-ai/InvokeAI?style=flat-square&color=22d3ee&label=) |
+| [SD WebUI Forge](https://github.com/lllyasviel/stable-diffusion-webui-forge) | **Stock Stable Diffusion WebUI**<br>Baseline Python WebUI struggled with slow inference and OOM crashes on 6GB–8GB cards | AGPL-3.0 community-engineered fork overhauling VRAM management and attention backends for dramatic speedups on consumer GPUs. | Windows · Linux<br>NVIDIA CUDA · Low-VRAM GPU | [Git Clone / Package](https://github.com/lllyasviel/stable-diffusion-webui-forge#readme)<br>[🤖 Prompt](#install-sd-webui-forge) | ![Stars](https://img.shields.io/github/stars/lllyasviel/stable-diffusion-webui-forge?style=flat-square&color=22d3ee&label=) |
+| [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) | **PyTorch-Only Diffusion Pipelines**<br>Image generation repos demanded multi-GB PyTorch/CUDA environments | MIT pure C/C++ GGML diffusion port running FLUX and SD models quantized across CPU, Metal, Vulkan, ROCm, and CUDA with minimal RAM. | Windows · macOS · Linux<br>CPU · Apple Silicon · Vulkan · AMD ROCm · NVIDIA CUDA | [CMake / Release Binary](https://github.com/leejet/stable-diffusion.cpp#readme)<br>[🤖 Prompt](#install-stable-diffusion-cpp) | ![Stars](https://img.shields.io/github/stars/leejet/stable-diffusion.cpp?style=flat-square&color=22d3ee&label=) |
+
+<details>
+<summary><strong>🤖 Copy 1-sentence Agent Install Prompts — Image, Video & Low-VRAM Mods (5 projects)</strong></summary>
+
+<a id="install-comfyui"></a>
+**ComfyUI** (`Desktop App / Python`)
+```text
+Safely install ComfyUI (https://github.com/Comfy-Org/ComfyUI) on my machine: read its latest README and GPL-3.0 license first, check my OS/hardware (supports Windows/Linux/macOS), follow its setup notes (Desktop App / Python: Check official Desktop installer vs git clone + venv; match PyTorch wheel to your exact GPU backend (CUDA/ROCm/MPS).), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-framepack"></a>
+**FramePack** (`Git Clone / Python`)
+```text
+Safely install FramePack (https://github.com/lllyasviel/FramePack) on my machine: read its latest README and Apache-2.0 license first, check my OS/hardware (supports Windows/Linux), follow its setup notes (Git Clone / Python: Verify NVIDIA GPU architecture (RTX 30/40/50 series) and install upstream PyTorch + CUDA dependencies in a fresh venv.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-invokeai"></a>
+**InvokeAI** (`Launcher / Python`)
+```text
+Safely install InvokeAI (https://github.com/invoke-ai/InvokeAI) on my machine: read its latest README and Apache-2.0 license first, check my OS/hardware (supports Windows/macOS/Linux), follow its setup notes (Launcher / Python: Use the official Invoke Community Launcher or isolated Python install; verify available disk space for base image models.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-sd-webui-forge"></a>
+**SD WebUI Forge** (`Git Clone / Package`)
+```text
+Safely install SD WebUI Forge (https://github.com/lllyasviel/stable-diffusion-webui-forge) on my machine: read its latest README and AGPL-3.0 license first, check my OS/hardware (supports Windows/Linux), follow its setup notes (Git Clone / Package: Inspect upstream release package vs git clone instructions and confirm matching Python/CUDA versions before first launch.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-stable-diffusion-cpp"></a>
+**stable-diffusion.cpp** (`CMake / Release Binary`)
+```text
+Safely install stable-diffusion.cpp (https://github.com/leejet/stable-diffusion.cpp) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Windows/macOS/Linux), follow its setup notes (CMake / Release Binary: Download a prebuilt release binary for your backend (Vulkan/Metal/CUDA/CPU) or compile via CMake per upstream README.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+</details>
 
 <a id="agent-infra"></a>
 ## 🧠 Agent Memory, Gateways &amp; Routers
 
 | Project | Breaks Lock-In From | What It Unlocks | OS & Hardware | Install | Stars |
 |---|---|---|---|---|---:|
-| [Ollama](https://github.com/ollama/ollama) | **Cloud-Only Model APIs**<br>Running open-weight LLMs locally required manual quantization, flags, and custom servers | MIT single-command local LLM runtime and OpenAI-compatible server for macOS, Linux, and Windows powering almost every local Forkenger. | macOS · Linux · Windows<br>Apple Silicon · NVIDIA CUDA · AMD ROCm · CPU | [Official Installer / CLI](https://github.com/ollama/ollama#readme) | ![Stars](https://img.shields.io/github/stars/ollama/ollama?style=flat-square&color=22d3ee&label=) |
-| [vLLM](https://github.com/vllm-project/vllm) | **Proprietary High-Throughput LLM APIs**<br>Fast batched OpenAI-compatible serving was largely restricted to commercial API clouds | Apache-2.0 PagedAttention inference engine ported across NVIDIA CUDA, AMD ROCm, Intel XPU, TPU, and CPU for self-hosted production serving. | Linux<br>NVIDIA CUDA · AMD ROCm · CPU | [Python / Docker](https://github.com/vllm-project/vllm#readme) | ![Stars](https://img.shields.io/github/stars/vllm-project/vllm?style=flat-square&color=22d3ee&label=) |
-| [Mem0](https://github.com/mem0ai/mem0) | **Vendor-Locked ChatGPT / Claude Memory**<br>Persistent user memory was trapped inside single proprietary chat apps | Apache-2.0 self-hostable universal memory layer and MCP connector giving any open-source AI agent persistent, portable user memory. | Linux · macOS · Windows<br>Cross-Platform · Local LLM | [Python / pip / Docker](https://github.com/mem0ai/mem0#readme) | ![Stars](https://img.shields.io/github/stars/mem0ai/mem0?style=flat-square&color=22d3ee&label=) |
-| [LibreChat](https://github.com/LibreChat-AI/LibreChat) | **ChatGPT Plus / Claude / Gemini Web UIs**<br>Users paid multiple monthly subscriptions across separate closed web chat interfaces | MIT self-hosted all-in-one AI chat workspace unifying OpenAI, Anthropic, Google, Ollama, MCP tools, artifacts, and code interpreter. | Linux · macOS · Windows · Web<br>x86_64 · ARM · Local LLM | [Docker Compose](https://github.com/LibreChat-AI/LibreChat#readme) | ![Stars](https://img.shields.io/github/stars/LibreChat-AI/LibreChat?style=flat-square&color=22d3ee&label=) |
-| [Graphiti](https://github.com/getzep/graphiti) | **Static Vector-Only Agent Memory**<br>Flat vector RAG loses temporal history and entity relationships across long agent runs | Apache-2.0 temporally-aware knowledge graph memory framework with an MCP server so agents track evolving facts over time. | Linux · macOS · Windows<br>Cross-Platform · Local LLM | [Python / Docker / MCP](https://github.com/getzep/graphiti#readme) | ![Stars](https://img.shields.io/github/stars/getzep/graphiti?style=flat-square&color=22d3ee&label=) |
+| [Ollama](https://github.com/ollama/ollama) | **Cloud-Only Model APIs**<br>Running open-weight LLMs locally required manual quantization, flags, and custom servers | MIT single-command local LLM runtime and OpenAI-compatible server for macOS, Linux, and Windows powering almost every local Forkenger. | macOS · Linux · Windows<br>Apple Silicon · NVIDIA CUDA · AMD ROCm · CPU | [Official Installer / CLI](https://github.com/ollama/ollama#readme)<br>[🤖 Prompt](#install-ollama) | ![Stars](https://img.shields.io/github/stars/ollama/ollama?style=flat-square&color=22d3ee&label=) |
+| [vLLM](https://github.com/vllm-project/vllm) | **Proprietary High-Throughput LLM APIs**<br>Fast batched OpenAI-compatible serving was largely restricted to commercial API clouds | Apache-2.0 PagedAttention inference engine ported across NVIDIA CUDA, AMD ROCm, Intel XPU, TPU, and CPU for self-hosted production serving. | Linux<br>NVIDIA CUDA · AMD ROCm · CPU | [Python / Docker](https://github.com/vllm-project/vllm#readme)<br>[🤖 Prompt](#install-vllm) | ![Stars](https://img.shields.io/github/stars/vllm-project/vllm?style=flat-square&color=22d3ee&label=) |
+| [Mem0](https://github.com/mem0ai/mem0) | **Vendor-Locked ChatGPT / Claude Memory**<br>Persistent user memory was trapped inside single proprietary chat apps | Apache-2.0 self-hostable universal memory layer and MCP connector giving any open-source AI agent persistent, portable user memory. | Linux · macOS · Windows<br>Cross-Platform · Local LLM | [Python / pip / Docker](https://github.com/mem0ai/mem0#readme)<br>[🤖 Prompt](#install-mem0) | ![Stars](https://img.shields.io/github/stars/mem0ai/mem0?style=flat-square&color=22d3ee&label=) |
+| [LibreChat](https://github.com/LibreChat-AI/LibreChat) | **ChatGPT Plus / Claude / Gemini Web UIs**<br>Users paid multiple monthly subscriptions across separate closed web chat interfaces | MIT self-hosted all-in-one AI chat workspace unifying OpenAI, Anthropic, Google, Ollama, MCP tools, artifacts, and code interpreter. | Linux · macOS · Windows · Web<br>x86_64 · ARM · Local LLM | [Docker Compose](https://github.com/LibreChat-AI/LibreChat#readme)<br>[🤖 Prompt](#install-librechat) | ![Stars](https://img.shields.io/github/stars/LibreChat-AI/LibreChat?style=flat-square&color=22d3ee&label=) |
+| [Graphiti](https://github.com/getzep/graphiti) | **Static Vector-Only Agent Memory**<br>Flat vector RAG loses temporal history and entity relationships across long agent runs | Apache-2.0 temporally-aware knowledge graph memory framework with an MCP server so agents track evolving facts over time. | Linux · macOS · Windows<br>Cross-Platform · Local LLM | [Python / Docker / MCP](https://github.com/getzep/graphiti#readme)<br>[🤖 Prompt](#install-graphiti) | ![Stars](https://img.shields.io/github/stars/getzep/graphiti?style=flat-square&color=22d3ee&label=) |
+
+<details>
+<summary><strong>🤖 Copy 1-sentence Agent Install Prompts — Agent Memory, Gateways & Routers (5 projects)</strong></summary>
+
+<a id="install-ollama"></a>
+**Ollama** (`Official Installer / CLI`)
+```text
+Safely install Ollama (https://github.com/ollama/ollama) on my machine: read its latest README and MIT license first, check my OS/hardware (supports macOS/Linux/Windows), follow its setup notes (Official Installer / CLI: Install via the official OS installer or `brew`/`winget`, start the daemon, and pull a model sized for your RAM/VRAM.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-vllm"></a>
+**vLLM** (`Python / Docker`)
+```text
+Safely install vLLM (https://github.com/vllm-project/vllm) on my machine: read its latest README and Apache-2.0 license first, check my OS/hardware (supports Linux), follow its setup notes (Python / Docker: Best deployed on Linux (or Docker/WSL2 on Windows); verify GPU driver and CUDA/ROCm version before installing.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-mem0"></a>
+**Mem0** (`Python / pip / Docker`)
+```text
+Safely install Mem0 (https://github.com/mem0ai/mem0) on my machine: read its latest README and Apache-2.0 license first, check my OS/hardware (supports Linux/macOS/Windows), follow its setup notes (Python / pip / Docker: Install `mem0ai` in an isolated Python venv and configure your preferred local (Ollama/Qdrant) or cloud LLM/vector backend.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-librechat"></a>
+**LibreChat** (`Docker Compose`)
+```text
+Safely install LibreChat (https://github.com/LibreChat-AI/LibreChat) on my machine: read its latest README and MIT license first, check my OS/hardware (supports Linux/macOS/Windows/Web), follow its setup notes (Docker Compose: Use upstream `docker compose` setup, copy `.env.example` to `.env`, and configure your chosen API keys or Ollama endpoint.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+<a id="install-graphiti"></a>
+**Graphiti** (`Python / Docker / MCP`)
+```text
+Safely install Graphiti (https://github.com/getzep/graphiti) on my machine: read its latest README and Apache-2.0 license first, check my OS/hardware (supports Linux/macOS/Windows), follow its setup notes (Python / Docker / MCP: Requires a graph database backend (such as Neo4j or FalkorDB via Docker) alongside the `graphiti-core` Python package or MCP server.), propose an isolated install plan, and confirm before installing dependencies or running scripts.
+```
+
+</details>
 
 ## Assemble With Us (Submit a Forkenger)
 

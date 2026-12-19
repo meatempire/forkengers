@@ -87,6 +87,8 @@ class BuildGeneratorTests(unittest.TestCase):
                 self.assertIn(f'<a id="{category["id"]}"></a>', text)
             for project in data["projects"]:
                 self.assertIn(f"https://github.com/{project['repo']}", text)
+                self.assertIn(f'<a id="install-{project["id"]}"></a>', text)
+            self.assertNotIn("https://github.com/<owner>/<repo>", text)
             self.assertIn("https://api.star-history.com/svg?repos=octocat/forkengers", text)
 
     def test_llms_txt_includes_all_projects_and_skills(self):

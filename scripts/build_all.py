@@ -116,13 +116,9 @@ def readme(data, config, zh):
            f"**OpenClaw →** {link('picoclaw')} 用 Go 适配低资源开发板，{link('zeroclaw')} 用 Rust 实现可替换的工具和记忆模块，{link('ironclaw')} 用 WebAssembly 隔离工具。"), "",
         tr(f"**Claude Cowork →** {link('openwork')} puts a desktop interface on OpenCode. Also explore [agent skills & MCP plugins](#agent-plugins), [voice & dictation ports](#voice-audio), [low-VRAM image/video mods](#creative-media), [AI app clones](#ai-apps), [agent memory & routers](#agent-infra) and [cross-hardware ports](#hardware-ports).",
            f"**Claude Cowork →** {link('openwork')} 为 OpenCode 提供桌面界面。还可以浏览[智能体技能与 MCP 插件](#agent-plugins)、[语音与听写移植](#voice-audio)、[低显存图像/视频魔改](#creative-media)、[AI 应用复刻](#ai-apps)、[智能体记忆与本地网关](#agent-infra)以及[跨硬件移植](#hardware-ports)。"), "",
-        tr("## 🤖 Install Any Project With Your AI Agent", "## 🤖 用你的 AI 编程智能体一键安装任意项目"), "",
-        tr("New to AI agents? Start with our **[Beginner & Multi-Agent Installation Guide](./INSTALLATION.md)** (supports Claude Code, Codex, Antigravity, Cursor, OpenCode, and `npx skills add {slug}`). Every card in the [interactive directory]({site}) also includes a one-click **Agent install** button:".format(site=site or "./docs/index.html", slug=slug),
-           "刚接触 AI Agent 的新手请直接看 **[小白 3 分钟傻瓜式安装指南](./INSTALLATION_ZH.md)**（已原生适配 Claude Code、Codex、Antigravity、Cursor、OpenCode 与 `npx skills add {slug}`）。在[在线交互式目录]({site})中，每个项目卡片也提供一键 **AI 安装** 按钮，或直接复制下方通用提示词：".format(site=site or "./docs/index.html", slug=slug)), "",
-        "```text",
-        tr("Inspect https://github.com/<owner>/<repo> (latest README, license, and prerequisites). Check my OS, hardware, and installed runtimes, propose the safest installation plan for this project on my machine, and ask before installing dependencies or running scripts.",
-           "请先阅读 https://github.com/<owner>/<repo> 的最新 README、许可证和环境依赖，再检查我本机的操作系统、硬件与已安装运行时，给出最安全的安装方案，并在安装依赖或执行脚本前先向我确认。"),
-        "```", "",
+        tr("## 🤖 Per-Project 1-Click Agent Install (Zero Editing Needed)", "## 🤖 每个项目自带专属 AI 安装指令（无需手改任何参数）"), "",
+        tr("Every single project below has its own **ready-to-copy 1-sentence Agent Install prompt** (no `<owner>/<repo>` editing needed) — click **🤖 Prompt** in any table row below, or click **Agent install** on any card in the [interactive directory]({site}). New to agents? See the **[Beginner & Multi-Agent Guide](./INSTALLATION.md)**.".format(site=site or "./docs/index.html"),
+           "下方**全部 {n} 个项目均已生成各自专属的一句话 AI 安装指令**（绝无需手动替换链接或参数）——直接点击任意表格行中的 **🤖 安装指令** 展开复制，或在[在线交互目录]({site})点击卡片右下角 **AI 安装** 一键复制。零基础新手可先看 **[小白 3 分钟傻瓜式教程](./INSTALLATION_ZH.md)**。".format(n=len(projects), site=site or "./docs/index.html")), "",
         '<a id="directory"></a>', tr("## Quick Navigation", "## 快速导航"), "",
         tr("| Category | Focus | Count |", "| 分类 | 方向 | 数量 |"), "|---|---|---:|",
     ]
@@ -138,9 +134,36 @@ def readme(data, config, zh):
         for p in rows:
             original = f"**{cell(p['originalProject'])}**<br>{local(p, 'originalLimitation')}"
             env = "<br>".join(cell(" · ".join(p[k])) for k in ("platforms", "hardware"))
-            install = f"[{cell(p['installMethod'])}](https://github.com/{p['repo']}#readme)"
+            install = f"[{cell(p['installMethod'])}](https://github.com/{p['repo']}#readme)<br>[{tr('🤖 Prompt', '🤖 安装指令')}](#install-{p['id']})"
             stars = f"![Stars](https://img.shields.io/github/stars/{p['repo']}?style=flat-square&color=22d3ee&label=)"
             lines.append(f"| {link(p['id'])} | {original} | {local(p, 'breakthrough')} | {env} | {install} | {stars} |")
+        cname = c["name"]
+        summary_text = tr(
+            f"🤖 Copy 1-sentence Agent Install Prompts — {cname} ({len(rows)} projects)",
+            f"🤖 展开复制本分类全部 {len(rows)} 个项目的专属一句话 AI 安装指令（无需手改）",
+        )
+        lines += [
+            "",
+            "<details>",
+            f"<summary><strong>{summary_text}</strong></summary>",
+            "",
+        ]
+        for p in rows:
+            url = f"https://github.com/{p['repo']}"
+            prompt = (
+                f"请帮我在本机安全安装 {p['name']}（{url}）：先阅读最新 README 与 {p['license']} 许可证，检查我的系统与硬件（支持 {'/'.join(p['platforms'])}），注意安装方式（{p['installMethod']}：{p['agentInstallNotesZh']}），先给出隔离安装方案并在安装依赖或运行脚本前向我确认。"
+                if zh else
+                f"Safely install {p['name']} ({url}) on my machine: read its latest README and {p['license']} license first, check my OS/hardware (supports {'/'.join(p['platforms'])}), follow its setup notes ({p['installMethod']}: {p['agentInstallNotes']}), propose an isolated install plan, and confirm before installing dependencies or running scripts."
+            )
+            lines += [
+                f'<a id="install-{p["id"]}"></a>',
+                f"**{cell(p['name'])}** (`{p['installMethod']}`)",
+                "```text",
+                prompt,
+                "```",
+                "",
+            ]
+        lines += ["</details>"]
     submit = (f"https://github.com/{slug}/issues/new?template=submit-forkenger.yml"
               if owner != PLACEHOLDER else "./CONTRIBUTING.md")
     lines += ["", tr("## Assemble With Us (Submit a Forkenger)", "## 加入联盟，提交项目"), "",
