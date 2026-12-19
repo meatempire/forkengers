@@ -1,5 +1,5 @@
 # GEMINI.md
 
-See [AGENTS.md](./AGENTS.md) for the canonical repository instructions, skill locations (`skills/forkengers-finder/SKILL.md` and `skills/forkengers-installer/SKILL.md`), and verification commands.
+See [AGENTS.md](./AGENTS.md) for how to use the Forkengers catalog (`data/projects.json`, `llms.txt`) and skills (`.agents/skills/`).
 
-Workspace skills are automatically mirrored under `.agents/skills/` for Antigravity and Gemini CLI discovery. See [INSTALLATION.md](./INSTALLATION.md) (or [INSTALLATION_ZH.md](./INSTALLATION_ZH.md)).
+For Antigravity and Gemini CLI setup, see [INSTALLATION.md](./INSTALLATION.md) or [INSTALLATION_ZH.md](./INSTALLATION_ZH.md).
