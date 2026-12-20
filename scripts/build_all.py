@@ -6,7 +6,7 @@ import re
 import sys
 from urllib.parse import urlsplit
 
-from validate_data import ROOT, SOURCE, load, require
+from validate_data import ROOT, load, public_catalog, published_bytes, require
 
 CONFIG = ROOT / "data/site_config.json"
 PLACEHOLDER = "YOUR_GITHUB_USERNAME"
@@ -43,6 +43,8 @@ def readme(data, config, zh):
     def local(row, key):
         return cell(row[key + tr("", "Zh")])
 
+    data = public_catalog(data)
+    pioneers = {p["id"]: p for p in data["pioneers"]}
     projects = data["projects"]
     categories = data["categories"]
     by_id = {p["id"]: p for p in projects}
@@ -54,6 +56,7 @@ def readme(data, config, zh):
     owner = config["repoOwner"]
     slug = owner + "/" + config["repoName"]
     site = config["pagesUrl"]
+    index_url = site + "llms.txt" if site else f"https://github.com/{slug}/blob/main/llms.txt"
     badges = [
         (tr("Projects", "项目"), f"Projects-{len(projects)}-22d3ee", "#directory"),
         (tr("Categories", "分类"), f"Categories-{len(categories)}-8b5cf6", "#directory"),
@@ -72,30 +75,25 @@ def readme(data, config, zh):
           for label, badge, url in badges),
         "</p>", "",
         '<p align="center">'
-        + (f'<a href="{escape(site)}"><strong>🌐 ' + tr("Interactive Directory (Instant EN / 简体中文 Switch)", "在线交互目录（支持原位平切 EN / 简体中文）") + '</strong></a> · ' if site else "")
-        + '<a href="./README.md">English</a> · <a href="./README_ZH.md">简体中文</a> · '
-        + tr('<a href="./INSTALLATION.md">Full Install Guide</a> · <a href="./CHANGELOG.md">Changelog</a>',
-             '<a href="./INSTALLATION_ZH.md">完整安装指南（含零门槛教程）</a> · <a href="./CHANGELOG.md">更新日志</a>')
+        + (f'<a href="{escape(site)}' + tr("", "?lang=zh") + '">' + tr("Directory", "在线目录") + '</a> · ' if site else "")
+        + tr('<a href="./README_ZH.md">中文</a> · <a href="./INSTALLATION.md">Install guide</a> · <a href="./CHANGELOG.md">Changelog</a>',
+             '<a href="./README.md">English</a> · <a href="./INSTALLATION_ZH.md">安装指南</a> · <a href="./CHANGELOG.md">更新日志</a>')
         + "</p>", "",
-        tr("## 🥇 Fastest Way (Zero Commands): Paste 1 Sentence Into Any AI Agent", "## 🥇 最推荐（零命令行）：复制这 1 句话发给任意 AI Agent"), "",
-        tr("Don't want to fight terminal commands? Paste this single sentence into **Claude Code, Codex, Antigravity, Cursor, OpenCode, Windsurf, Cline, WorkBuddy, DeepSeek, Doubao, or Perplexity** — or open the **[Full Multi-Agent & OS Install Guide](./INSTALLATION.md)** for global shared-folder (`-g`), plugin, and manual OS setup:".format(slug=slug),
-           "不想折腾黑框命令行？直接把下面这 **1 句话** 复制发给 **Claude Code、Codex、Antigravity、Cursor、OpenCode、Windsurf、Cline、WorkBuddy、DeepSeek、豆包或 Perplexity** —— 也欢迎查看 **[全生态与多系统完整安装指南](./INSTALLATION_ZH.md)**（含全局公共目录 `-g`、各家插件与 Windows/macOS/Linux 分系统教程）：".format(slug=slug)), "",
+        tr("## Find a project for your computer", "## 找到适合你设备的项目"), "",
+        tr("Paste this sentence into your AI agent to get started.", "将这句话发给你的 AI 助手即可开始。"), "",
         "```text",
-        tr(f"Read {site or 'https://github.com/' + slug}llms.txt, ask me in plain language what AI tool I want to try or replace, recommend the top 2 easiest open-source picks for my computer, and walk me through installing safely step by step (ask before installing anything)." if site else f"Read https://github.com/{slug}/blob/main/llms.txt, ask me in plain language what AI tool I want to try or replace, recommend the top 2 easiest open-source picks for my computer, and walk me through installing safely step by step (ask before installing anything).",
-           f"请阅读 {site or 'https://github.com/' + slug}llms.txt，用最简单的大白话先问我想体验或替代哪款 AI 工具，结合我的电脑推荐 2 个最容易装的开源项目，并一步步带我安全安装（每次装软件或下载大文件前先问我同意）。" if site else f"请阅读 https://github.com/{slug}/blob/main/llms.txt，用最简单的大白话先问我想体验或替代哪款 AI 工具，结合我的电脑推荐 2 个最容易装的开源项目，并一步步带我安全安装（每次装软件或下载大文件前先问我同意）。"),
+        tr(f"Read {index_url}, ask what I want to do and what hardware I have, recommend two compatible projects, then guide me through setup and ask before making any changes.",
+           f"请阅读 {index_url}，先询问我的需求和设备配置，推荐两个兼容的开源项目，再逐步指导我安装，并在做任何更改前征得我的同意。"),
         "```", "",
         tr("## Why Forkengers?", "## 为什么要做复制者联盟？"), "",
-        tr("A new AI tool ships for one OS, one GPU or one subscription. Then someone ports it to Linux, swaps in a local model or rewrites it for a tiny board. **Forkengers** tracks those choices so you can find a project that fits your machine.",
-           "一款 AI 工具首发只支持一种系统、一类显卡，或要求付费订阅。很快就有人把它移植到 Linux、接上本地模型，甚至重写成能在开发板上跑的版本。**复制者联盟**按原工具和使用限制整理这些选择，方便你找到适合自己设备的项目。"), "",
+        tr("Forkengers celebrates the original creators of AI tools and classic games, and the communities bringing their ideas to new platforms and hardware.",
+           "复制者联盟向 AI 工具与经典游戏的原创者致敬，也感谢将这些创意带到更多系统与设备上的开源社区。"), "",
         '<p align="center">',
-        '  <img src="./assets/how-it-works.svg" width="880" alt="How Forkengers works: From Platform Lock-In to Community Replicas and AI-Agent Installation">',
-        "</p>", "",
-        '<p align="center">',
-        '  <img src="./assets/directory-demo.gif" width="840" alt="Forkengers Interactive Directory Preview">',
+        '  <img src="./docs/assets/how-it-works.svg" width="880" alt="Forkengers workflow">',
         "</p>", "",
         tr("## 🎬 Visual Showcase: See Flagship Forkengers in Action", "## 🎬 实战效果一览：核心项目真实动图与界面"), "",
         tr("_All previews link directly to each open-source project's official GitHub repository (no third-party media is redistributed here). Every card in the [interactive directory]({site}) includes a zoomable preview._".format(site=site or "./docs/index.html"),
-           "_以下画面均直接外链各开源项目官方仓库自带的演示动图/界面截图（本仓库不二次打包分发第三方素材）。在[在线交互目录]({site})中，全部 59 张卡片均支持预览与点击放大查看。_".format(site=site or "./docs/index.html")), "",
+           "_以下画面均直接外链各开源项目官方仓库自带的演示动图/界面截图（本仓库不二次打包分发第三方素材）。在[在线交互目录]({site})中，所有卡片均支持预览与点击放大查看。_".format(site=site or "./docs/index.html")), "",
         "<table>",
         "  <tr>",
         f'    <td align="center" width="50%"><a href="https://github.com/{by_id["freefall"]["repo"]}"><img src="{by_id["freefall"]["previewImage"]}" width="420" alt="Freefall official demo"></a><br><strong>Freefall</strong> — {tr("OpenAI Skydive replica (Voice + Screen + MCP)", "OpenAI Skydive 复刻（语音 + 屏幕操控 + MCP）")}</td>',
@@ -118,9 +116,9 @@ def readme(data, config, zh):
            f"**OpenClaw →** {link('picoclaw')} 用 Go 适配低资源开发板，{link('zeroclaw')} 用 Rust 实现可替换的工具和记忆模块，{link('ironclaw')} 用 WebAssembly 隔离工具。"), "",
         tr(f"**Claude Cowork →** {link('openwork')} puts a desktop interface on OpenCode. Also explore [agent skills & MCP plugins](#agent-plugins), [voice & dictation ports](#voice-audio), [low-VRAM image/video mods](#creative-media), [AI app clones](#ai-apps), [agent memory & routers](#agent-infra) and [cross-hardware ports](#hardware-ports).",
            f"**Claude Cowork →** {link('openwork')} 为 OpenCode 提供桌面界面。还可以浏览[智能体技能与 MCP 插件](#agent-plugins)、[语音与听写移植](#voice-audio)、[低显存图像/视频魔改](#creative-media)、[AI 应用复刻](#ai-apps)、[智能体记忆与本地网关](#agent-infra)以及[跨硬件移植](#hardware-ports)。"), "",
-        tr("## 🤖 Per-Project 1-Click Agent Install (Zero Editing Needed)", "## 🤖 每个项目自带专属 AI 安装指令（无需手改任何参数）"), "",
-        tr("Every single project below has its own **ready-to-copy 1-sentence Agent Install prompt** (no `<owner>/<repo>` editing needed) — click **🤖 Prompt** in any table row below, or click **Agent install** on any card in the [interactive directory]({site}). New to agents? See the **[Beginner & Multi-Agent Guide](./INSTALLATION.md)**.".format(site=site or "./docs/index.html"),
-           "下方**全部 {n} 个项目均已生成各自专属的一句话 AI 安装指令**（绝无需手动替换链接或参数）——直接点击任意表格行中的 **🤖 安装指令** 展开复制，或在[在线交互目录]({site})点击卡片右下角 **🤖 AI 一键安装** 按钮一键复制。初次接触 Agent 可先看 **[零门槛完整安装指南](./INSTALLATION_ZH.md)**。".format(n=len(projects), site=site or "./docs/index.html")), "",
+        tr("## Install with AI", "## 用 AI 安装"), "",
+        tr(f"Choose a prompt in the table or select **⚡ Install with AI** in the [directory]({site or './docs/index.html'}) to tailor it to your OS and agent.",
+           f"在表格中选择一句话安装指令，或前往[在线目录]({site or './docs/index.html'}?lang=zh)，点击 **⚡ 用 AI 安装**，根据你的系统和 AI 助手生成指令。"), "",
         '<a id="directory"></a>', tr("## Quick Navigation", "## 快速导航"), "",
         tr("| Category | Focus | Count |", "| 分类 | 方向 | 数量 |"), "|---|---|---:|",
     ]
@@ -131,10 +129,11 @@ def readme(data, config, zh):
                      "按使用场景对照，部分项目为独立实现。最新兼容性、费用和许可请以各仓库为准。")]
     for c, rows in groups:
         lines += ["", f'<a id="{c["id"]}"></a>', f"## {c['icon']} {local(c, 'name')}", "",
-                  tr("| Project | Breaks Lock-In From | What It Unlocks | OS & Hardware | Install | Stars |",
-                     "| 项目 | 原工具与限制 | 突破点 | 系统与硬件 | 安装方式 | 星标 |"), "|---|---|---|---|---|---:|"]
+                  tr("| Project | Inspired By (Pioneer) | What It Adds | OS & Hardware | Install | Stars |",
+                     "| 项目 | 致敬原作 | 项目特色 | 系统与硬件 | 安装方式 | 星标 |"), "|---|---|---|---|---|---:|"]
         for p in rows:
-            original = f"**{cell(p['originalProject'])}**<br>{local(p, 'originalLimitation')}"
+            pioneer = pioneers[p["pioneerId"]]
+            original = f"[{cell(pioneer['name'])}]({pioneer['officialUrl']})<br>{cell(pioneer['creator'])}"
             env = "<br>".join(cell(" · ".join(p[k])) for k in ("platforms", "hardware"))
             install = f"**[{tr('🤖 1-Click AI Prompt', '🤖 一句话 AI 安装')}](#install-{p['id']})**<br><sub>[{cell(p['installMethod'])}](https://github.com/{p['repo']}#readme)</sub>"
             stars = f"![Stars](https://img.shields.io/github/stars/{p['repo']}?style=flat-square&color=22d3ee&label=)"
@@ -152,10 +151,11 @@ def readme(data, config, zh):
         ]
         for p in rows:
             url = f"https://github.com/{p['repo']}"
+            notes = p["agentInstallNotesZh" if zh else "agentInstallNotes"].rstrip("。.")
             prompt = (
-                f"请帮我在本机安全安装 {p['name']}（{url}）：先阅读最新 README 与 {p['license']} 许可证，检查我的系统与硬件（支持 {'/'.join(p['platforms'])}），注意安装方式（{p['installMethod']}：{p['agentInstallNotesZh']}），先给出隔离安装方案并在安装依赖或运行脚本前向我确认。"
+                f"请帮我在本机安全安装 {p['name']}（{url}）：先阅读最新 README 与 {p['license']} 许可证，检查我的系统与硬件（支持 {'/'.join(p['platforms'])}），注意安装方式（{p['installMethod']}：{notes}），先给出隔离安装方案并在安装依赖或运行脚本前向我确认。"
                 if zh else
-                f"Safely install {p['name']} ({url}) on my machine: read its latest README and {p['license']} license first, check my OS/hardware (supports {'/'.join(p['platforms'])}), follow its setup notes ({p['installMethod']}: {p['agentInstallNotes']}), propose an isolated install plan, and confirm before installing dependencies or running scripts."
+                f"Safely install {p['name']} ({url}) on my machine: read its latest README and {p['license']} license first, check my OS/hardware (supports {'/'.join(p['platforms'])}), follow its setup notes ({p['installMethod']}: {notes}), propose an isolated install plan, and confirm before installing dependencies or running scripts."
             )
             lines += [
                 f'<a id="install-{p["id"]}"></a>',
@@ -169,8 +169,8 @@ def readme(data, config, zh):
     submit = (f"https://github.com/{slug}/issues/new?template=submit-forkenger.yml"
               if owner != PLACEHOLDER else "./CONTRIBUTING.md")
     lines += ["", tr("## Assemble With Us (Submit a Forkenger)", "## 加入联盟，提交项目"), "",
-              tr(f"[Suggest a project]({submit}) with its upstream comparison, a specific constraint it removes and evidence for the supported hardware. [Contribution guide](./CONTRIBUTING.md).",
-                 f"[推荐项目]({submit})时，请注明对照工具、解决的具体限制及硬件支持依据。参阅[贡献指南](./CONTRIBUTING.md)。"), ""]
+              tr(f"[Suggest a project]({submit}) with a credit to its pioneer, a description of what it adds and evidence for the supported hardware. [Contribution guide](./CONTRIBUTING.md).",
+                 f"[推荐项目]({submit})时，请注明原作与创作者、项目特色及硬件支持依据。参阅[贡献指南](./CONTRIBUTING.md)。"), ""]
     if owner != PLACEHOLDER:
         lines += [tr("## Star History", "## 星标历史"), "",
                   f"[![Star History](https://api.star-history.com/svg?repos={slug}&type=Date)](https://star-history.com/#{slug}&Date)", ""]
@@ -204,21 +204,23 @@ def llms_txt(data, config):
         "",
         f"## Verified Catalog ({len(data['projects'])} Projects across {len(data['categories'])} Categories)",
     ]
+    pioneers = {p["id"]: p for p in data["pioneers"]}
     for c in data["categories"]:
         rows = [p for p in data["projects"] if p["category"] == c["id"]]
         lines += ["", f"### {c['name']} ({len(rows)})"]
         for p in rows:
+            pioneer = pioneers[p["pioneerId"]]
             platforms = "/".join(p["platforms"])
             stars = f" · {p['stars']:,}★" if isinstance(p.get("stars"), int) else ""
             lines.append(
                 f"- {p['name']} (https://github.com/{p['repo']}){stars} [{p['license']}] — "
-                f"Replaces/Ports {p['originalProject']}; OS: {platforms}; Install: {p['installMethod']}. {p['breakthrough']}"
+                f"Pioneer: {pioneer['name']} by {pioneer['creator']} ({pioneer['officialUrl']}); OS: {platforms}; Install: {p['installMethod']}. {p['breakthrough']}"
             )
     return "\n".join(lines) + "\n"
 
 
 def outputs(data, config):
-    source = SOURCE.read_bytes().replace(b"\r\n", b"\n")
+    source = published_bytes(data)
     settings = json.dumps(config, ensure_ascii=False, indent=2)
     llms = llms_txt(data, config).encode("utf-8")
     yield "README.md", readme(data, config, False).encode()
@@ -232,7 +234,14 @@ def outputs(data, config):
     for asset in ("hero-banner.png", "social-preview.png", "how-it-works.svg", "directory-demo.gif"):
         asset_path = ROOT / "assets" / asset
         if asset_path.is_file():
-            yield "docs/assets/" + asset, asset_path.read_bytes()
+            content = asset_path.read_bytes()
+            if asset == "how-it-works.svg":
+                svg = content.decode().replace("From Platform Lock-In", "From Pioneering Ideas")
+                svg = svg.replace("THE LOCK-IN", "THE PIONEERS").replace("High monthly paywall &amp; cloud-only", "Hosted services and subscriptions")
+                svg = re.sub(r"\d+ CATEGORIES · \d+ VERIFIED REPOS",
+                             f"{len(data['categories'])} CATEGORIES · {len(data['projects'])} VERIFIED REPOS", svg)
+                content = svg.encode()
+            yield "docs/assets/" + asset, content
     for skill_file in sorted((ROOT / "skills").glob("*/SKILL.md")):
         rel = skill_file.relative_to(ROOT / "skills").as_posix()
         yield f".agents/skills/{rel}", skill_file.read_bytes().replace(b"\r\n", b"\n")

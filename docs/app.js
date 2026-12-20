@@ -1,159 +1,190 @@
 "use strict";
 
-const { projects, categories, starsSyncedAt } = window.FORKENGERS_DATA;
+const { projects, categories, pioneers, starsSyncedAt } = window.FORKENGERS_DATA;
 const config = window.FORKENGERS_CONFIG;
 const $ = selector => document.querySelector(selector);
 const labels = {
-  browse: ["Directory", "浏览目录"], guideNav: ["How to install", "安装指南"], submit: ["+ Submit project", "＋ 提交项目"],
-  title: ["Fork. Port. Assemble.", "复刻。移植。集结。"],
-  intro: ["Find open-source AI alternatives, hardware ports and agent plugins that work on your machine.",
-    "探索适合你设备的开源 AI 复刻项目、跨硬件移植方案与智能体插件。"],
-  cases: ["Flagship case studies", "精选案例"], directory: ["Project directory", "项目目录"],
-  search: ["Search projects, tools, languages or tags…", "搜索项目、原工具、开发语言或标签…"],
+  browse: ["Directory", "浏览目录"], submit: ["+ Submit project", "＋ 提交项目"],
+  title: ["Fork. Port.", "复刻。移植。"], assemble: ["Assemble.", "集结。"],
+  intro: ["Discover open-source AI tools and game ports, and the pioneers behind them.",
+    "探索开源 AI 工具与游戏移植项目，向启发它们的原创者致敬。"],
+  quickLabel: ["Install any open-source project in 1 sentence", "一句话安装任意开源项目"],
+  directory: ["Directory", "项目目录"], pioneer: ["By Pioneer", "按原作"], grid: ["Grid", "网格"],
+  search: ["Search projects, pioneers, languages or tags…", "搜索项目、原作、开发语言或标签…"],
   filters: ["Filters", "筛选"], only: ["Featured only", "仅看精选"], featured: ["Featured first", "精选优先"],
   sort: ["Sort projects", "排序方式"], stars: ["Most stars", "星标最多"], name: ["Name A–Z", "名称 A–Z"],
   platforms: ["Platform", "系统平台"], hardware: ["Hardware", "硬件环境"], all: ["All", "全部"],
   "desktop-agents": ["Desktop agents", "桌面智能体"], "personal-agents": ["Personal agents", "个人智能体"],
   "coding-agents": ["Coding agents", "编程智能体"], "agent-plugins": ["Skills & MCP", "技能与 MCP"],
-  "ai-apps": ["AI apps", "AI 应用"], "hardware-ports": ["Hardware ports", "硬件移植"],
-  "voice-audio": ["Voice & STT", "语音与听写"], "creative-media": ["Image & Video", "图像与视频"],
-  "agent-infra": ["Memory & Routers", "记忆与路由"],
+  "ai-apps": ["AI apps", "AI 应用"], "hardware-ports": ["Hardware", "硬件移植"],
+  "voice-audio": ["Voice", "语音与听写"], "creative-media": ["Image & video", "图像与视频"],
+  "agent-infra": ["Memory & routers", "记忆与路由"], "game-replicas": ["Games", "游戏复刻"],
   clear: ["Clear filters", "清除筛选"], empty: ["No projects match these filters.", "没有符合条件的项目。"],
-  origin: ["Replaces / ports", "对照工具"], lock: ["Lock-in", "原有限制"], unlock: ["Breakthrough", "突破点"],
-  install: ["🤖 Agent install", "🤖 AI 一键安装"], installCopied: ["Agent install prompt copied — paste into your AI Agent!", "已复制 AI 安装指令 — 直接粘贴发给你的 AI Agent！"],
-  setup: ["Install method", "安装方式"],
-  video: ["▶ VIDEO DEMO", "▶ 视频演示"], gif: ["GIF DEMO", "实战动图"], screenshot: ["UI PREVIEW", "界面预览"], og: ["GITHUB CARD", "仓库卡片"],
-  watchDemo: ["▶ Watch official demo video ↗", "▶ 观看官方演示视频 ↗"],
-  videoNote: ["GitHub restricts external playback of repo-uploaded MP4s — click to watch on GitHub.", "GitHub 限制站外直连播放仓库上传的 MP4，点击直达原仓库观看完整演示。"],
-  zoom: ["Expand preview", "放大预览"], credit: ["Official preview from", "官方预览出自"],
-  openRepo: ["Open on GitHub ↗", "前往 GitHub 查看 ↗"],
-  showPrompt: ["View 1-sentence AI install prompt", "查看本项目的专属一句话安装指令"],
-  quickLabel: ["⚡ Zero-barrier start: paste 1 sentence into ANY AI Agent (no commands needed!)", "⚡ 零门槛首选：复制这 1 句话发给任意 AI Agent（零命令行，自动帮你选并一步步安全装好）"],
-  quickCopy: ["Copy 1-sentence prompt", "一键复制提示词"],
-  quickCopied: ["1-sentence starter prompt copied — paste into your AI Agent!", "已复制一句话安装提示词 — 直接粘贴发给你的 AI Agent！"],
-  fullGuide: ["All agents & OS setup guide", "查看各 Agent 与全系统安装方法"],
-  fullDocLink: ["Open full INSTALLATION guide on GitHub ↗", "在 GitHub 打开完整图文安装手册 ↗"],
-  quickPromptText: [
-    "Read https://meatempire.github.io/forkengers/llms.txt, ask me in plain language what AI tool I want to try or replace, recommend the top 2 easiest open-source picks for my computer, and walk me through installing safely step by step (ask before installing anything).",
-    "请阅读 https://meatempire.github.io/forkengers/llms.txt，用最简单的大白话先问我想体验或替代哪款 AI 工具，结合我的电脑推荐 2 个最容易装的开源项目，并一步步带我安全安装（每次装软件或下载大文件前先问我同意）。"
-  ],
-  copy: ["git clone", "克隆"], copied: ["Clone command copied", "已复制克隆命令"],
-  manual: ["Copy this command", "请复制此命令"], archived: ["Archived", "已归档"],
-  starLink: ["View stars on GitHub", "在 GitHub 查看星标"], star: ["stars", "个星标"],
+  inspired: ["Inspired by", "致敬原作"], official: ["Official ↗", "官网 ↗"], by: ["by", "创作者"],
+  install: ["⚡ Install with AI", "⚡ 用 AI 安装"], project: ["Project", "项目"],
+  discover: ["Help me choose a project", "帮我挑选项目"], os: ["Operating system", "操作系统"],
+  agent: ["AI agent", "AI 助手"], paste: ["Paste this into your agent", "复制后发给 AI 助手"],
+  any: ["Any AI Agent", "任意 AI 助手"], chat: ["Doubao / DeepSeek", "豆包 / DeepSeek"],
+  copy: ["Copy 1-Sentence Prompt", "复制一句话安装指令"], copied: ["Copied! Paste into your AI agent.", "已复制，请粘贴给你的 AI 助手。"],
+  manual: ["Commands & setup guide", "命令与安装指南"], guide: ["Full installation guide ↗", "完整安装指南 ↗"],
+  copyManually: ["Select and copy the prompt", "请选择并复制指令"], close: ["Close", "关闭"],
+  unavailable: ["Preview unavailable. Visit the project on GitHub.", "暂时无法加载预览，请前往 GitHub 查看项目。"],
+  watchDemo: ["Watch official demo ↗", "观看官方演示 ↗"], zoom: ["Expand preview", "放大预览"],
+  credit: ["Preview from", "预览来源"], openRepo: ["Open on GitHub ↗", "前往 GitHub ↗"],
+  archived: ["Archived", "已归档"], star: ["stars", "个星标"], language: ["Switch to Chinese", "切换至英文"],
   note: ["Check each repository for compatibility and license terms.", "兼容性与许可条款请以各仓库为准。"],
-  language: ["Switch to Chinese", "切换至英文"], selected: ["Featured", "精选"],
+  more: ["Show all platforms and hardware", "显示所有平台和硬件"], less: ["Show fewer", "收起"],
+  Mobile: ["Mobile", "移动端"], Web: ["Web", "网页"], "Local LLM": ["Local LLM", "本地大模型"],
+  "Low-VRAM GPU": ["Low-VRAM GPU", "低显存 GPU"], "SBC / Edge": ["SBC / Edge", "单板机 / 边缘设备"],
+  "Distributed Cluster": ["Distributed Cluster", "分布式集群"], "Cross-Platform": ["Cross-Platform", "跨平台"],
+  "Mobile SoC": ["Mobile SoC", "移动端 SoC"],
 };
-const cases = [
-  ["freefall", "opensky"], ["picoclaw", "zeroclaw", "ironclaw"], ["openwork"],
-];
-const paths = [
-  "M3 4h18v13H3zM8 21h8m-4-4v4m-4-12 3 3 5-5",
-  "M12 20V9M5 7v4a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4V7M3 3h4v4H3zM17 3h4v4h-4zM10 5h4v4h-4z",
-  "M3 6h18v14H3zM8 6V3h8v3M3 11h18m-11 0v3h4v-3",
-];
 const esc = text => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-const icon = path => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 const find = id => projects.find(p => p.id === id);
-const reducedMotion = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-const videoObserver = (!reducedMotion && "IntersectionObserver" in window)
-  ? new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        const el = entry.target;
-        if (entry.isIntersecting) el.play().catch(() => {});
-        else el.pause();
-      });
-    }, { threshold: 0.25 })
-  : null;
-const facets = { platforms: new Set(), hardware: new Set() };
-const validCategories = new Set(categories.map(c => c.id));
-const validPlatforms = new Set(projects.flatMap(p => p.platforms));
-const validHardware = new Set(projects.flatMap(p => p.hardware));
+const originals = new Map(pioneers.map(p => [p.id, p]));
+const slug = config.repoOwner === "YOUR_GITHUB_USERNAME" ? "meatempire/forkengers" : `${config.repoOwner}/${config.repoName}`;
+const repoUrl = project => "https://github.com/" + (project?.repo || slug);
+const docsUrl = `${repoUrl()}/blob/${config.defaultBranch}/`;
+const indexUrl = (config.pagesUrl || docsUrl) + "llms.txt";
+const external = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+const og = p => "https://opengraph.githubassets.com/1/" + p.repo;
+const drawer = $("#install-drawer");
+const lightbox = $("#lightbox");
+const language = $("#language");
 const params = new URLSearchParams(location.search);
-const rawCat = params.get("cat") || "";
-let category = validCategories.has(rawCat) ? rawCat : "";
+let category = categories.find(c => c.id === params.get("cat"))?.id || "";
+let view = params.get("view") === "grid" ? "grid" : "pioneer";
 let zh = false;
 try { zh = localStorage.getItem("forkengers.lang") === "zh"; } catch { /* Private browsing */ }
-if (params.get("lang") === "zh") zh = true;
-if (params.get("lang") === "en") zh = false;
-if (params.get("q")) $("#search").value = params.get("q");
-if (params.get("os")) params.get("os").split(",").filter(v => validPlatforms.has(v)).forEach(v => facets.platforms.add(v));
-if (params.get("hw")) params.get("hw").split(",").filter(v => validHardware.has(v)).forEach(v => facets.hardware.add(v));
-if (params.get("facets") === "1") {
-  $("#facets").hidden = false;
-  $("#filters").setAttribute("aria-expanded", "true");
-}
-const t = key => labels[key][Number(zh)];
+if (["zh", "en"].includes(params.get("lang"))) zh = params.get("lang") === "zh";
+const t = key => labels[key]?.[Number(zh)] ?? key;
 const local = (row, key) => row[key + (zh ? "Zh" : "")];
-const catalog = projects.map(p => [p, [
-  p.name, p.repo, p.originalProject, p.originalLimitation, p.originalLimitationZh,
-  p.breakthrough, p.breakthroughZh, p.installMethod, p.agentInstallNotes, p.agentInstallNotesZh,
-  p.language, p.license, ...p.tags, ...p.platforms, ...p.hardware,
-].join(" ").toLowerCase()]);
-if (config.repoOwner !== "YOUR_GITHUB_USERNAME") {
-  $("#repo").href = `https://github.com/${config.repoOwner}/${config.repoName}`;
-  $("#submit").href = $("#repo").href + "/issues/new?template=submit-forkenger.yml";
-  $("#repo").hidden = $("#submit").hidden = false;
+const facetValues = {};
+const facets = {};
+for (const [key, param] of [["platforms", "os"], ["hardware", "hw"]]) {
+  facetValues[key] = [...new Set(projects.flatMap(p => p[key]))];
+  facets[key] = new Set((params.get(param) || "").split(",").filter(v => facetValues[key].includes(v)));
+}
+$("#search").maxLength = 160;
+$("#search").value = (params.get("q") || "").slice(0, $("#search").maxLength);
+$("#facets").hidden = params.get("facets") !== "1";
+$("#repo").href = repoUrl();
+$("#submit").href = repoUrl() + "/issues/new?template=submit-forkenger.yml";
+$("#repo").hidden = $("#submit").hidden = false;
+
+function syncUrl() {
+  $("#filters").setAttribute("aria-expanded", String(!$("#facets").hidden));
+  const url = new URL(location.href);
+  const values = {
+    q: $("#search").value.trim(), cat: category, lang: zh ? "zh" : "en", view,
+    os: [...facets.platforms].join(","), hw: [...facets.hardware].join(","), facets: $("#facets").hidden ? "" : "1",
+  };
+  for (const [key, value] of Object.entries(values)) {
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+  }
+  try { history.replaceState(null, "", url); } catch { /* Restricted file origins */ }
 }
 
-function translate() {
-  document.documentElement.lang = zh ? "zh-Hans" : "en";
-  document.title = zh ? "复制者联盟 — Forkengers" : "Forkengers — Fork. Port. Assemble.";
-  document.querySelectorAll("[data-text]").forEach(el => el.textContent = t(el.dataset.text));
-  document.querySelectorAll(".lang-switch button").forEach(btn => {
-    btn.setAttribute("aria-pressed", String((btn.dataset.lang === "zh") === zh));
-  });
-  $("#search").placeholder = t("search");
-  $("#search").setAttribute("aria-label", t("search"));
-  $("#sort").setAttribute("aria-label", t("sort"));
-  $("#summary").textContent = zh ? `复制者联盟 · ${projects.length} 个项目 / ${categories.length} 个分类`
-    : `${projects.length} projects / ${categories.length} categories`;
-  $("#quick-text").textContent = t("quickPromptText");
-  $("#copy-quick").textContent = t("quickCopy");
-  if ($("#guide-modal") && $("#guide-modal").open) fillGuideModal();
-  $("#cases").innerHTML = cases.map((ids, i) => `
-    <button data-case="${ids[0]}">${icon(paths[i])}<span>${esc(find(ids[0]).originalProject)}
-    <strong>${ids.map(id => esc(find(id).name)).join(" · ")}</strong></span><b>↘</b></button>`).join("");
-  render();
+const catalog = projects.map(p => {
+  const original = originals.get(p.pioneerId);
+  return [p, [
+    p.name, p.repo, original.name, original.creator, p.originalProject, p.originalLimitation, p.originalLimitationZh,
+    p.breakthrough, p.breakthroughZh, p.installMethod, p.agentInstallNotes, p.agentInstallNotesZh,
+    p.language, p.license, ...p.tags, ...p.platforms, ...p.hardware,
+  ].join(" ").toLowerCase()];
+});
+
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+  for (const { target, intersectionRatio } of entries) {
+    if (!motion.matches && target.isConnected && intersectionRatio >= 0.25) target.play().catch(() => {});
+    else target.pause();
+  }
+}, { threshold: 0.25 }) : null;
+
+function previewImage(p) {
+  return `<img src="${esc(p.previewImage)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
+}
+function fallback(img, p) {
+  if (img.src !== og(p)) img.src = og(p);
+  else img.hidden = true;
+}
+$("#cards").addEventListener("load", event => {
+  if (event.target.tagName === "IMG") event.target.classList.add("loaded");
+}, true);
+$("#cards").addEventListener("error", event => {
+  const el = event.target;
+  const p = find(el.closest("[data-preview]")?.dataset.preview);
+  if (!p) return;
+  if (el.tagName === "VIDEO") {
+    observer?.unobserve(el);
+    el.outerHTML = previewImage(p);
+  } else if (el.tagName === "IMG") fallback(el, p);
+}, true);
+
+function pills(p) {
+  const platforms = p.platforms.slice(0, 2);
+  const visible = [...platforms, ...p.hardware.slice(0, 3 - platforms.length)];
+  const extras = [...p.platforms.slice(2), ...p.hardware.slice(3 - platforms.length)];
+  const pill = v => `<span>${esc(t(v))}</span>`;
+  if (!extras.length) return visible.map(pill).join("");
+  return `${visible.map(pill).join("")}<div hidden>${extras.map(pill).join("")}</div>
+    <button aria-expanded="false" aria-label="${t("more")}" title="${esc(extras.map(t).join(" · "))}">+${extras.length}</button>`;
 }
 
 function card(p) {
-  const repo = "https://github.com/" + p.repo;
-  const og = "https://opengraph.githubassets.com/1/" + p.repo;
-  const img = p.previewImage || og;
-  const kind = p.previewKind || "og";
-  const count = p.stars === null ? t("starLink") : `${p.stars} ${t("star")} · ${starsSyncedAt || ""}`;
-  const pills = values => values.map(v => `<span>${esc(v)}</span>`).join("");
+  const original = originals.get(p.pioneerId);
+  const count = p.stars === null ? "GitHub" : `${p.stars} ${t("star")} · ${starsSyncedAt || ""}`;
   const media = p.previewVideo
-    ? `<video class="card-video" src="${esc(p.previewVideo)}" poster="${esc(img)}" muted loop playsinline preload="metadata"${reducedMotion ? "" : " autoplay"}></video>`
-    : `<img src="${esc(img)}" data-fallback="${esc(og)}" alt="${esc(p.name)} preview" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
-  const playBadge = (kind === "video" && !p.previewVideo) ? '<span class="card-play-icon" aria-hidden="true">▶</span>' : "";
+    ? `<video class="card-video" src="${esc(p.previewVideo)}" poster="${esc(p.previewImage)}" muted loop playsinline preload="metadata"${motion.matches ? "" : " autoplay"}></video>`
+    : previewImage(p);
+  const play = p.previewKind === "video" && p.demoUrl && !p.previewVideo;
+  const summary = esc(local(p, "breakthrough"));
   return `<article>
-    <button type="button" class="preview-btn kind-wrap-${esc(kind)}" data-preview="${p.id}" aria-label="${t("zoom")} · ${esc(p.name)}">
-      ${media}
-      ${playBadge}
-      <span class="preview-badge kind-${esc(kind)}">${t(kind)}</span>
+    <button class="preview-btn" data-preview="${p.id}" aria-label="${t("zoom")} · ${esc(p.name)}">
+      <span class="placeholder">${esc(p.name)}</span>${media}
+      ${play ? '<span class="play-circle" aria-hidden="true">▶</span>' : ""}
     </button>
-    <div class="project">
-      <h3><a href="${repo}" target="_blank" rel="noopener">${esc(p.name)} <small>↗</small></a></h3>
-      <a href="${repo}/stargazers" class="stars" target="_blank" rel="noopener" title="${esc(count)}" aria-label="${esc(count)}">
-        <span>★</span> ${p.stars === null ? "GitHub" : p.stars.toLocaleString(zh ? "zh" : "en")}</a>
-    </div>
-    <div class="origin">${t("origin")} <strong>${esc(p.originalProject)}</strong></div>
-    <dl>
-      <dt>${t("lock")}</dt><dd>${esc(local(p, "originalLimitation"))}</dd>
-      <dt>${t("unlock")}</dt><dd>${esc(local(p, "breakthrough"))}</dd>
-      <dt>${t("setup")} · ${esc(p.installMethod)}</dt><dd>${esc(local(p, "agentInstallNotes"))}</dd>
-    </dl>
-    <div class="pills">${pills(p.platforms)}</div>
-    <div class="pills hardware">${pills(p.hardware)}</div>
-    <details class="card-prompt"><summary>${t("showPrompt")}</summary><code>${esc(agentPrompt(p))}</code></details>
-    <div class="meta"><span>${esc(p.language)} · ${esc(p.license)}${p.archived ? " · " + t("archived") : ""}</span>
+    <div class="body">
+      <div class="project">
+        <h3>${external(repoUrl(p), p.name)}</h3>
+        <a href="${repoUrl(p)}/stargazers" class="stars" target="_blank" rel="noopener" title="${esc(count)}" aria-label="${esc(count)}">
+          <span>★</span> ${p.stars === null ? "GitHub" : p.stars.toLocaleString(zh ? "zh" : "en")}</a>
+      </div>
+      <div class="meta">${esc(p.language)} · ${esc(p.license)}${p.archived ? " · " + t("archived") : ""}</div>
+      ${view === "grid" ? `<div class="inspired">${t("inspired")} ${external(original.officialUrl, original.name)}</div>` : ""}
+      <p title="${summary}">${summary}</p>
+      <div class="pills">${pills(p)}</div>
       <div class="actions">
-        <button class="agent-btn" data-agent="${p.id}" aria-label="${t("install")} · ${esc(p.name)}">${icon("M12 3v3m0 12v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M3 12h3m12 0h3M4.9 19.1 7 17m10-10 2.1-2.1")}${t("install")}</button>
-        <button data-copy="${p.id}" aria-label="${t("copy")} · ${esc(p.name)}">${icon("M9 9h12v12H9zM15 6V3H3v12h3")}${t("copy")}</button>
+        <button class="primary" data-agent="${p.id}" aria-label="${t("install")} · ${esc(p.name)}">${t("install")}</button>
+        <a class="github" href="${repoUrl(p)}" target="_blank" rel="noopener" aria-label="${t("openRepo")} · ${esc(p.name)}" title="${t("openRepo")}">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3c-4 1-4-2-6-2m12 5v-4c0-1-.3-1.5-1-2 4-.5 7-2 7-7 0-1.5-.5-3-2-4l-.2-3-4 1.5a13 13 0 0 0-6 0L5 2l-.2 3C3.5 6 3 7.5 3 9c0 5 3 6.5 7 7-.7.5-1 1-1 2"/></svg>↗
+        </a>
       </div>
     </div>
   </article>`;
+}
+
+function gallery(rows) {
+  const grid = items => `<div class="grid">${items.map(card).join("")}</div>`;
+  if (view === "grid") return grid(rows);
+  const groups = new Map();
+  for (const p of rows) {
+    if (!groups.has(p.pioneerId)) groups.set(p.pioneerId, []);
+    groups.get(p.pioneerId).push(p);
+  }
+  return [...groups].map(([id, items]) => {
+    const p = originals.get(id);
+    const count = zh ? `${items.length} 个移植项目` : `${items.length} ${items.length === 1 ? "port" : "ports"}`;
+    return `<section class="group">
+      <div class="pioneer-band">
+        <div class="credit"><h3>${esc(p.name)}</h3><span>${t("by")} ${esc(p.creator)}</span>
+          ${external(p.officialUrl, t("official"))}<strong>${count}</strong>
+        </div>
+        <p>${esc(local(p, "tribute"))}</p>
+      </div>${grid(items)}</section>`;
+  }).join("");
 }
 
 function render() {
@@ -167,154 +198,50 @@ function render() {
   if (sort === "name") rows.sort((a, b) => a.name.localeCompare(b.name, "en"));
   if (sort === "stars") rows.sort((a, b) => (b.stars ?? -1) - (a.stars ?? -1));
   if (sort === "featured") rows.sort((a, b) => Number(b.featured) - Number(a.featured));
-
-  const active = facets.hardware.size + facets.platforms.size;
+  const active = facets.hardware.size + facets.platforms.size + Number($("#featured").checked);
   $("#filters span").textContent = t("filters") + (active ? ` (${active})` : "");
+  $("#clear").hidden = !active && !category && !$("#search").value;
   $("#count").textContent = `${rows.length} / ${projects.length}`;
+  document.querySelectorAll("[data-view]").forEach(btn => btn.setAttribute("aria-pressed", btn.dataset.view === view));
   $("#categories").innerHTML = [{ id: "" }, ...categories].map(c => {
-    const n = list => list.filter(p => !c.id || p.category === c.id).length;
-    const name = labels[c.id || "all"] ? t(c.id || "all") : local(c, "name");
-    const total = n(projects);
-    const visible = n(matches);
+    const name = t(c.id || "all");
+    const n = matches.filter(p => !c.id || p.category === c.id).length;
     return `<button data-id="${c.id}" aria-pressed="${category === c.id}" title="${esc(c.id ? local(c, "name") : name)}">
-      ${esc(name)} <span>${visible === total ? total : visible + "/" + total}</span></button>`;
+      ${esc(name)} <span>${n}</span></button>`;
   }).join("");
   for (const [key, selected] of Object.entries(facets)) {
-    const values = [...new Set(projects.flatMap(p => p[key]))];
-    $("#" + key).innerHTML = values.map((v, i) =>
-      `<button data-index="${i}" aria-pressed="${selected.has(v)}">${esc(v)}</button>`).join("");
+    $("#" + key).innerHTML = facetValues[key].map((v, i) =>
+      `<button data-index="${i}" aria-pressed="${selected.has(v)}">${esc(t(v))}</button>`).join("");
   }
-  $("#cards").innerHTML = rows.map(card).join("");
-  $("#cards").querySelectorAll("img[data-fallback]").forEach(el => {
-    el.onerror = () => {
-      if (el.src !== el.dataset.fallback) {
-        el.src = el.dataset.fallback;
-      } else {
-        el.onerror = null;
-      }
-    };
-  });
-  $("#cards").querySelectorAll("video.card-video").forEach(v => {
+  observer?.disconnect();
+  $("#cards").innerHTML = gallery(rows);
+  document.querySelectorAll(".card-video").forEach(v => {
     v.muted = true;
-    v.onerror = () => {
-      const img = document.createElement("img");
-      img.src = v.poster || "";
-      img.alt = "";
-      img.loading = "lazy";
-      v.replaceWith(img);
-    };
-    if (videoObserver) videoObserver.observe(v);
-    else if (!reducedMotion) v.play().catch(() => {});
+    if (!motion.matches) observer?.observe(v);
   });
   $("#empty").hidden = !!rows.length;
+  syncUrl();
 }
 
-function reset(query = "") {
-  $("#search").value = query;
-  $("#sort").value = "featured";
-  $("#featured").checked = false;
-  category = "";
-  Object.values(facets).forEach(set => set.clear());
-  render();
-  $("#search").focus({ preventScroll: true });
-  $("#directory").scrollIntoView();
-}
-
-function setLang(isZh) {
-  zh = isZh;
-  try { localStorage.setItem("forkengers.lang", zh ? "zh" : "en"); } catch { /* Session only */ }
-  try {
-    const u = new URL(location.href);
-    u.searchParams.set("lang", zh ? "zh" : "en");
-    history.replaceState(null, "", u);
-  } catch { /* file:// */ }
-  translate();
-}
-document.querySelectorAll(".lang-switch button").forEach(btn => {
-  btn.onclick = () => setLang(btn.dataset.lang === "zh");
-});
-const guideModal = $("#guide-modal");
-function fillGuideModal() {
-  if (!guideModal) return;
-  const slug = config.repoOwner !== "YOUR_GITHUB_USERNAME"
-    ? `${config.repoOwner}/${config.repoName}` : "meatempire/forkengers";
-  const baseRepo = `https://github.com/${slug}/blob/${config.defaultBranch}/`;
-  $("#gm-title").textContent = zh ? "零门槛与全平台安装指南" : "Zero-Barrier & Multi-Agent Install Guide";
-  $("#gm-sub").textContent = zh ? "优先推荐「一句话发给 AI」，也支持全局公共安装与各家客户端" : "Agent Prompt first (zero commands) — plus global shared installs for every agent & OS";
-  $("#gm-full-link").href = baseRepo + (zh ? "INSTALLATION_ZH.md" : "INSTALLATION.md");
-  $("#gm-full-link").textContent = t("fullDocLink");
-  $("#gm-copy-starter").textContent = t("quickCopy");
-  $("#gm-body").innerHTML = zh ? `
-    <div class="gm-card gm-primary">
-      <h4>🥇 方法一（首选推荐）：直接复制 1 句话发给任意 AI Agent</h4>
-      <p>不用懂命令行、不用先装任何插件！发给 Claude Code、Codex、Antigravity、Cursor、OpenCode、WorkBuddy、DeepSeek、豆包或 Perplexity 即可：</p>
-      <code>${esc(t("quickPromptText"))}</code>
-      <p class="gm-tip">如果已经看中下方某个项目，直接点卡片右下角 <strong>🤖 AI 一键安装</strong> 即可复制该项目专属指令！</p>
-    </div>
-    <div class="gm-card">
-      <h4>🌍 方法二：安装到电脑「全局公共技能目录」（跨所有项目通用）</h4>
-      <p><strong>一行全局安装（推荐，注意加 <code>-g</code>）：</strong></p>
-      <code>npx skills add ${slug} -g</code>
-      <p><strong>全局公共目录位置：</strong>macOS / Linux 为 <code>~/.agents/skills/</code>（Claude Code 为 <code>~/.claude/skills/</code>、Codex 为 <code>~/.codex/skills/</code>、OpenCode 为 <code>~/.config/opencode/skills/</code>）；Windows 为 <code>%USERPROFILE%\\.agents\\skills\\</code>。</p>
-    </div>
-    <div class="gm-card">
-      <h4>🧩 方法三：各家原生插件与全系统覆盖</h4>
-      <ul>
-        <li><strong>Claude Code：</strong><code>/plugin marketplace add ${slug}</code> → <code>/plugin install forkengers@forkengers</code></li>
-        <li><strong>Antigravity：</strong><code>agy plugin install https://github.com/${slug}</code></li>
-        <li><strong>Codex / OpenCode / Cursor / Windsurf / Cline / Trae / Gemini CLI：</strong>运行 <code>npx skills add ${slug} -g</code> 或打开克隆目录</li>
-        <li><strong>WorkBuddy / DeepSeek / 豆包 / Perplexity：</strong>发送上方 <code>llms.txt</code> 提示词或导入 <code>skills/</code> 包</li>
-      </ul>
-    </div>
-  ` : `
-    <div class="gm-card gm-primary">
-      <h4>🥇 Method 1 (Best for Beginners): Paste 1 Sentence Into ANY AI Agent</h4>
-      <p>Zero terminal commands or plugins required — paste into Claude Code, Codex, Antigravity, Cursor, OpenCode, WorkBuddy, DeepSeek, Doubao, or Perplexity:</p>
-      <code>${esc(t("quickPromptText"))}</code>
-      <p class="gm-tip">Already spotted a project below? Click <strong>🤖 Agent install</strong> on that card to copy its dedicated zero-edit prompt!</p>
-    </div>
-    <div class="gm-card">
-      <h4>🌍 Method 2: Install Globally to Shared User Skills (Works Across All Projects)</h4>
-      <p><strong>One-line global install (note the <code>-g</code> flag):</strong></p>
-      <code>npx skills add ${slug} -g</code>
-      <p><strong>Global paths by OS:</strong> macOS / Linux uses <code>~/.agents/skills/</code> (<code>~/.claude/skills/</code>, <code>~/.codex/skills/</code>, <code>~/.config/opencode/skills/</code>); Windows uses <code>%USERPROFILE%\\.agents\\skills\\</code>.</p>
-    </div>
-    <div class="gm-card">
-      <h4>🧩 Method 3: Native Plugins & Full Agent Coverage</h4>
-      <ul>
-        <li><strong>Claude Code:</strong> <code>/plugin marketplace add ${slug}</code> → <code>/plugin install forkengers@forkengers</code></li>
-        <li><strong>Antigravity:</strong> <code>agy plugin install https://github.com/${slug}</code></li>
-        <li><strong>Codex / OpenCode / Cursor / Windsurf / Cline / Trae / Gemini CLI:</strong> run <code>npx skills add ${slug} -g</code> or open a clone</li>
-        <li><strong>WorkBuddy / DeepSeek / Doubao / Perplexity:</strong> paste the <code>llms.txt</code> prompt above or import <code>skills/</code></li>
-      </ul>
-    </div>
-  `;
-}
-function openGuideModal() {
-  fillGuideModal();
-  if (guideModal) guideModal.showModal();
-}
-if ($("#open-guide")) $("#open-guide").onclick = openGuideModal;
-if ($("#guide-inline-btn")) $("#guide-inline-btn").onclick = openGuideModal;
-if (guideModal) {
-  $("#gm-close").onclick = () => guideModal.close();
-  guideModal.onclick = event => { if (event.target === guideModal) guideModal.close(); };
-  $("#gm-copy-starter").onclick = async () => {
-    const promptText = t("quickPromptText");
-    try { await navigator.clipboard.writeText(promptText); showToast(t("quickCopied")); }
-    catch { window.prompt(t("manual"), promptText); }
-  };
-}
 $("#filters").onclick = () => {
   $("#facets").hidden = !$("#facets").hidden;
-  $("#filters").setAttribute("aria-expanded", String(!$("#facets").hidden));
-};
-$("#cases").onclick = event => {
-  const button = event.target.closest("button");
-  if (button) reset(find(button.dataset.case).originalProject);
+  syncUrl();
 };
 $("#search").oninput = $("#featured").onchange = $("#sort").onchange = render;
-$("#clear").onclick = $("#reset").onclick = () => reset();
+$("#clear").onclick = $("#reset").onclick = () => {
+  $("#search").value = category = "";
+  $("#sort").value = "featured";
+  $("#featured").checked = false;
+  Object.values(facets).forEach(set => set.clear());
+  render();
+  $("#search").focus();
+};
+$("#views").onclick = event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  view = button.dataset.view;
+  render();
+};
 $("#categories").onclick = event => {
   const button = event.target.closest("button");
   if (!button) return;
@@ -326,146 +253,200 @@ for (const [key, selected] of Object.entries(facets)) {
   $("#" + key).onclick = event => {
     const button = event.target.closest("button");
     if (!button) return;
-    const value = button.textContent;
+    const value = facetValues[key][button.dataset.index];
     if (selected.has(value)) selected.delete(value);
     else selected.add(value);
     render();
     $(`#${key} [data-index="${button.dataset.index}"]`).focus();
   };
 }
+
+const systems = ["macOS", "Windows", "Linux"];
+const agents = ["any", "Claude Code", "Codex", "Antigravity", "Cursor", "OpenCode", "chat"];
+let os = /Windows/i.test(navigator.userAgent) ? "Windows" : /Macintosh|Mac OS/i.test(navigator.userAgent) ? "macOS" : "Linux";
+let agent = "any";
+const picker = $("#project-select");
+let toastTimer;
+
 function agentPrompt(p) {
-  const url = "https://github.com/" + p.repo;
-  if (zh) {
-    return `请帮我在本机安全安装开源项目 ${p.name}（${url}）。\n1. 先查阅该仓库最新的 README、许可证（${p.license}）和系统依赖（参考安装方式：${p.installMethod}；注意事项：${p.agentInstallNotesZh}）。\n2. 检测我当前的操作系统、硬件（目标平台：${p.platforms.join("/")}；硬件：${p.hardware.join("/")}）及已安装运行时。\n3. 给出清晰的隔离安装与验证步骤，在安装依赖或执行脚本前先向我确认。`;
-  }
-  return `Help me safely install ${p.name} (${url}) on my machine.\n1. Inspect the repository's latest README, license (${p.license}), and prerequisites (typical method: ${p.installMethod}; setup note: ${p.agentInstallNotes}).\n2. Check my OS, hardware (supported: ${p.platforms.join(", ")} / ${p.hardware.join(", ")}), and installed runtimes.\n3. Propose an isolated installation and smoke-test plan, and ask for my confirmation before installing dependencies or running scripts.`;
+  const prefix = agent === "any" ? "" : t(agent) + (zh ? "，" : ", ");
+  const task = p
+    ? (zh ? `查阅 ${p.name}（${repoUrl(p)}）的最新 README 和 ${p.license} 许可证，核对我的 ${os} 系统及硬件是否兼容`
+      : `check the latest README and ${p.license} license for ${p.name} (${repoUrl(p)}) and verify compatibility with my ${os} system and hardware`)
+    : (zh ? `阅读 ${indexUrl}，询问我的需求和硬件配置，为我的 ${os} 设备推荐两个兼容的项目，等我选定后核对 README 和许可证`
+      : `read ${indexUrl}, ask about my goals and hardware, recommend two projects for ${os}, then check the README and license for the one I choose`);
+  const gameFiles = p?.category === "game-replicas"
+    ? (zh ? "，如需原版游戏文件请提醒我自行提供合法副本" : ", using only my own lawful copies of any required game files")
+    : "";
+  const steps = agent === "chat" || agent === "any"
+    ? (zh ? "逐步指导我隔离安装并验证" : "guide me through isolated setup and testing")
+    : (zh ? "帮我在独立环境中安装并验证" : "help me install and test it in an isolated environment");
+  return zh ? `${prefix}请${task}${gameFiles}，确认兼容后${steps}，下载、安装或执行命令前先征得我的同意。`
+    : `${prefix ? prefix + "please" : "Please"} ${task}${gameFiles}, and if compatible, ${steps}, asking for my approval before any download, installation or command.`;
 }
 
-let timer;
-function showToast(msg) {
-  $("#toast").textContent = msg;
-  clearTimeout(timer);
-  timer = setTimeout(() => $("#toast").textContent = "", 3200);
-}
-let activePreviewId = "";
-const lightbox = $("#lightbox");
-function openLightbox(id) {
-  const p = find(id);
-  if (!p || !lightbox) return;
-  activePreviewId = id;
-  const repo = "https://github.com/" + p.repo;
-  const og = "https://opengraph.githubassets.com/1/" + p.repo;
-  $("#lb-title").textContent = p.name;
-  $("#lb-credit").textContent = `${t("credit")} ${p.repo}`;
-  const img = $("#lb-img");
-  const vid = $("#lb-video");
-  const demo = $("#lb-demo");
-  const playOverlay = $("#lb-play-overlay");
-  vid.pause();
-  vid.removeAttribute("src");
-  vid.load();
-  if (p.previewVideo) {
-    img.hidden = true;
-    playOverlay.hidden = true;
-    vid.hidden = false;
-    vid.muted = true;
-    vid.loop = true;
-    vid.playsInline = true;
-    vid.autoplay = !reducedMotion;
-    vid.poster = p.previewImage || og;
-    vid.src = p.previewVideo;
-    if (!reducedMotion) vid.play().catch(() => {});
-  } else {
-    vid.hidden = true;
-    img.hidden = false;
-    img.alt = `${p.name} official preview`;
-    img.referrerPolicy = "no-referrer";
-    img.onerror = () => {
-      if (img.src !== og) img.src = og;
-      else img.onerror = null;
-    };
-    img.src = p.previewImage || og;
-    if (p.previewKind === "video" && p.demoUrl) {
-      playOverlay.href = p.demoUrl;
-      $("#lb-play-label").textContent = t("watchDemo");
-      $("#lb-play-note").textContent = t("videoNote");
-      playOverlay.hidden = false;
-    } else {
-      playOverlay.hidden = true;
-    }
+function updatePrompt() {
+  const p = find(picker.value);
+  const original = p && originals.get(p.pioneerId);
+  $("#project-links").hidden = !p;
+  $("#project-links").innerHTML = p
+    ? `<span>${t("inspired")} ${external(original.officialUrl, original.name + " ↗")}</span> ${external(repoUrl(p), "GitHub ↗")}` : "";
+  $("#prompt").textContent = agentPrompt(p);
+  $("#clone").textContent = `git clone ${repoUrl(p)}.git`;
+  $("#toast").textContent = "";
+  for (const button of drawer.querySelectorAll("[data-option]")) {
+    const selected = button.parentElement.id === "os-options" ? os : agent;
+    button.setAttribute("aria-pressed", button.dataset.option === selected);
   }
-  const demoHref = p.demoUrl || p.previewVideo || "";
-  if (demoHref) {
-    demo.href = demoHref;
-    demo.textContent = t("watchDemo");
-    demo.hidden = false;
-  } else {
-    demo.hidden = true;
+}
+
+function fillDrawer() {
+  const selected = picker.value;
+  picker.replaceChildren(new Option(t("discover"), ""));
+  for (const p of [...projects].sort((a, b) => a.name.localeCompare(b.name))) picker.add(new Option(p.name, p.id));
+  picker.value = selected;
+  for (const [id, values] of [["os-options", systems], ["agent-options", agents]]) {
+    $("#" + id).innerHTML = values.map(v => `<button data-option="${v}">${t(v)}</button>`).join("");
   }
-  $("#lb-repo").href = repo;
-  $("#lb-repo").textContent = t("openRepo");
-  $("#lb-agent").textContent = t("install");
-  lightbox.showModal();
+  $("#skills").textContent = `npx skills add ${slug} -g`;
+  $("#guide").href = docsUrl + (zh ? "INSTALLATION_ZH.md" : "INSTALLATION.md");
+  updatePrompt();
 }
-if (lightbox) {
-  const closeLb = () => {
-    const vid = $("#lb-video");
-    if (vid) { vid.pause(); vid.removeAttribute("src"); vid.load(); }
-    lightbox.close();
-  };
-  $("#lb-close").onclick = closeLb;
-  lightbox.onclick = event => { if (event.target === lightbox) closeLb(); };
-  lightbox.onclose = () => {
-    const vid = $("#lb-video");
-    if (vid) { vid.pause(); }
-  };
-  $("#lb-agent").onclick = async () => {
-    const p = find(activePreviewId);
-    if (!p) return;
-    const promptText = agentPrompt(p);
-    try {
-      await navigator.clipboard.writeText(promptText);
-      showToast(t("installCopied"));
-    } catch {
-      window.prompt(t("manual"), promptText);
-    }
-  };
+
+function openDrawer(id = "") {
+  drawer.dataset.trigger = id ? `[data-agent="${id}"]` : "#discover";
+  picker.value = id;
+  drawer.querySelector("details").open = false;
+  updatePrompt();
+  $("#drawer-close").before(language);
+  drawer.showModal();
+  drawer.scrollTop = 0;
 }
-$("#copy-quick").onclick = async () => {
-  const promptText = t("quickPromptText");
+$("#discover").onclick = () => openDrawer();
+picker.onchange = updatePrompt;
+$("#os-options").onclick = $("#agent-options").onclick = event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (event.currentTarget.id === "os-options") os = button.dataset.option;
+  else agent = button.dataset.option;
+  updatePrompt();
+};
+$("#copy-prompt").onclick = async () => {
+  const value = $("#prompt").textContent;
   try {
-    await navigator.clipboard.writeText(promptText);
-    showToast(t("quickCopied"));
-  } catch {
-    window.prompt(t("manual"), promptText);
-  }
+    await navigator.clipboard.writeText(value);
+    if (value !== $("#prompt").textContent) return;
+    $("#toast").textContent = t("copied");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $("#toast").textContent = "", 3200);
+  } catch { window.prompt(t("copyManually"), value); }
 };
 
-$("#cards").onclick = async event => {
-  const previewBtn = event.target.closest("[data-preview]");
-  if (previewBtn) {
-    openLightbox(previewBtn.dataset.preview);
-    return;
+let preview;
+const video = $("#lb-video");
+const image = $("#lb-img");
+function translatePreview() {
+  $("#lb-credit").textContent = `${t("credit")} ${preview.repo}`;
+  $("#lb-play-label").textContent = $("#lb-demo").textContent = t("watchDemo");
+  $("#lb-repo").textContent = t("openRepo");
+  image.alt = preview.name;
+}
+function openLightbox(id) {
+  preview = find(id);
+  translatePreview();
+  $("#lb-title").textContent = preview.name;
+  $("#lb-repo").href = repoUrl(preview);
+  const demo = preview.demoUrl || preview.previewVideo;
+  $("#lb-demo").hidden = !demo;
+  $("#lb-demo").href = demo || "";
+  const overlay = $("#lb-play-overlay");
+  overlay.hidden = !(preview.previewKind === "video" && preview.demoUrl && !preview.previewVideo);
+  overlay.href = preview.demoUrl || "";
+  $("#lb-unavailable").hidden = true;
+  video.hidden = !preview.previewVideo;
+  image.hidden = !!preview.previewVideo;
+  const showImage = () => {
+    video.hidden = true;
+    image.hidden = false;
+    image.onerror = () => {
+      fallback(image, preview);
+      $("#lb-unavailable").hidden = !image.hidden;
+    };
+    image.src = preview.previewImage;
+  };
+  if (preview.previewVideo) {
+    video.muted = true;
+    video.autoplay = !motion.matches;
+    video.poster = preview.previewImage;
+    video.onerror = showImage;
+    video.src = preview.previewVideo;
+  } else showImage();
+  $("#lb-close").before(language);
+  lightbox.showModal();
+}
+$("#lb-agent").onclick = () => {
+  lightbox.close();
+  openDrawer(preview.id);
+};
+$("#cards").onclick = event => {
+  const button = event.target.closest("button");
+  if (button?.matches(".pills button")) {
+    const extra = button.previousElementSibling;
+    extra.hidden = !extra.hidden;
+    button.setAttribute("aria-expanded", !extra.hidden);
+    button.setAttribute("aria-label", t(extra.hidden ? "more" : "less"));
+    button.textContent = extra.hidden ? "+" + extra.childElementCount : "−";
   }
-  const agentBtn = event.target.closest("[data-agent]");
-  if (agentBtn) {
-    const promptText = agentPrompt(find(agentBtn.dataset.agent));
-    try {
-      await navigator.clipboard.writeText(promptText);
-      showToast(t("installCopied"));
-    } catch {
-      window.prompt(t("manual"), promptText);
+  if (button?.dataset.preview) openLightbox(button.dataset.preview);
+  if (button?.dataset.agent) openDrawer(button.dataset.agent);
+};
+for (const dialog of [drawer, lightbox]) {
+  dialog.querySelector(".close").onclick = () => dialog.close();
+  dialog.onclick = event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  };
+  dialog.onclose = () => {
+    if (dialog.open) return;
+    if (dialog.contains(language)) $("#lang-slot").append(language);
+    if (!document.querySelector("dialog[open]") && document.activeElement === document.body) {
+      const trigger = dialog === lightbox ? `[data-preview="${preview.id}"]` : drawer.dataset.trigger;
+      $(trigger)?.focus({ preventScroll: true });
     }
-    return;
-  }
-  const button = event.target.closest("[data-copy]");
-  if (!button) return;
-  const cmd = "git clone https://github.com/" + find(button.dataset.copy).repo + ".git";
-  try {
-    await navigator.clipboard.writeText(cmd);
-    showToast(t("copied"));
-  } catch {
-    window.prompt(t("manual"), cmd);
-  }
+    if (dialog === lightbox) {
+      video.onerror = null;
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      image.removeAttribute("src");
+    }
+  };
+}
+motion.onchange = () => {
+  if (motion.matches) video.pause();
+  render();
+};
+
+function translate() {
+  document.documentElement.lang = zh ? "zh-Hans" : "en";
+  document.title = zh ? "复制者联盟 — Forkengers" : "Forkengers — Fork. Port. Assemble.";
+  document.querySelectorAll("[data-text]").forEach(el => el.textContent = t(el.dataset.text));
+  document.querySelectorAll(".close").forEach(el => el.setAttribute("aria-label", t("close")));
+  language.textContent = zh ? "🌐 EN" : "🌐 中文";
+  language.setAttribute("aria-label", t("language"));
+  $("#search").placeholder = t("search");
+  $("#search").setAttribute("aria-label", t("search"));
+  $("#sort").setAttribute("aria-label", t("sort"));
+  $("#summary").textContent = zh ? `${pioneers.length} 位先驱 · ${projects.length} 个项目 · ${categories.length} 个分类`
+    : `${pioneers.length} pioneers · ${projects.length} projects · ${categories.length} categories`;
+  if (lightbox.open) translatePreview();
+  fillDrawer();
+  render();
+}
+language.onclick = () => {
+  zh = !zh;
+  try { localStorage.setItem("forkengers.lang", zh ? "zh" : "en"); } catch { /* Session only */ }
+  translate();
 };
 translate();

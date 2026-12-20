@@ -2,6 +2,14 @@
 
 All notable changes to **Forkengers** are documented in this file.
 
+## [2.0.0] - 2026-12-20
+
+- Credit 21 pioneers with creator names, tributes and official links. Browse by pioneer or switch to a flat grid.
+- Add nine game projects, bringing the directory to 69 projects across ten categories.
+- Choose an operating system and AI agent in one install drawer, then copy a tailored discovery or project prompt.
+- Keep filters and previews in place when switching languages, and share filtered views by URL.
+- Validate pioneer references and publish attribution in both READMEs and the agent index.
+
 ## [1.2.1] - 2026-12-19
 
 ### Added

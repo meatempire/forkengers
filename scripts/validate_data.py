@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data/projects.json"
@@ -30,6 +31,25 @@ def validate(data):
     require("starsSyncedAt" in data and (
         data["starsSyncedAt"] is None or nonempty(data["starsSyncedAt"])
     ), "starsSyncedAt: expected a date or null")
+    pioneers = set()
+    rows = data.get("pioneers")
+    require(isinstance(rows, list) and rows, "pioneers: expected a non-empty array")
+    for i, row in enumerate(rows):
+        path = f"pioneers[{i}]"
+        fields(row, "id name creator officialUrl tribute tributeZh", path)
+        key = row["id"]
+        require(re.fullmatch(r"[a-z0-9_-]+", key), f"{path}.id: invalid identifier")
+        require(key not in pioneers, f"{path}.id: duplicate {key}")
+        pioneers.add(key)
+        url = row["officialUrl"]
+        try:
+            parts = urlsplit(url)
+            valid = (url.startswith("https://") and parts.hostname and parts.username is None
+                     and not re.search(r'[\s<>\\"]', url) and parts.port != 0)
+        except ValueError:
+            valid = False
+        require(valid, f"{path}.officialUrl: expected https:// URL")
+
     categories, ids, repos = set(), set(), set()
     for group in ("categories", "projects"):
         rows = data.get(group)
@@ -45,9 +65,10 @@ def validate(data):
                 fields(row, "icon nameZh description descriptionZh", path)
                 categories.add(row["id"])
                 continue
-            fields(row, "repo category originalProject originalLimitation originalLimitationZh "
+            fields(row, "repo category pioneerId originalProject originalLimitation originalLimitationZh "
                    "breakthrough breakthroughZh language license installMethod "
                    "agentInstallNotes agentInstallNotesZh previewImage previewKind", path)
+            require(row["pioneerId"] in pioneers, f"{path}.pioneerId: unknown {row['pioneerId']}")
             require(row["previewImage"].startswith("https://"), f"{path}.previewImage: expected https:// URL")
             require(row["previewKind"] in {"video", "gif", "screenshot", "og"},
                     f"{path}.previewKind: expected video, gif, screenshot, or og")
@@ -75,6 +96,30 @@ def validate(data):
     return data
 
 
+def public_catalog(data):
+    """Adapt legacy copy for publication without editing the curated source."""
+    def public_category(category):
+        if "breaking vendor lock-in" not in category["description"]:
+            return category
+        return dict(category,
+                    description="Open-source coding agents and workspaces inspired by Claude Code, Cursor, and Devin.",
+                    descriptionZh="受 Claude Code、Cursor 和 Devin 启发的开源编程智能体与多智能体工作台。")
+
+    def public_project(project):
+        note = project["originalLimitation"]
+        note = note.replace("opaque diffs and lock-in", "limited visibility into changes and limited portability")
+        note = note.replace("single-provider lock-in", "reliance on a single provider")
+        note = note.replace("cloud SDK lock-in", "relying on a cloud SDK")
+        return dict(project, originalLimitation=note)
+
+    return dict(data, categories=[public_category(c) for c in data["categories"]],
+                projects=[public_project(p) for p in data["projects"]])
+
+
+def published_bytes(data):
+    return (json.dumps(public_catalog(data), ensure_ascii=False, indent=2) + "\n").encode()
+
+
 def load(path=SOURCE):
     return validate(json.loads(path.read_bytes().decode("utf-8")))
 
@@ -88,9 +133,9 @@ def main():
         data = load(args.data)
         if args.check_generated:
             target = ROOT / "docs/data/projects.json"
-            require(target.is_file() and target.read_bytes().replace(b"\r\n", b"\n") == args.data.read_bytes().replace(b"\r\n", b"\n"),
+            require(target.is_file() and target.read_bytes().replace(b"\r\n", b"\n") == published_bytes(data),
                     "docs/data/projects.json is missing or stale. Run python scripts/build_all.py")
-        print(f"Valid: {len(data['projects'])} projects, {len(data['categories'])} categories")
+        print(f"Valid: {len(data['projects'])} projects, {len(data['categories'])} categories, {len(data['pioneers'])} pioneers")
     except (ValueError, OSError) as exc:
         print(f"Validation failed: {exc}", file=sys.stderr)
         return 1

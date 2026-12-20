@@ -1,7 +1,7 @@
 # Forkengers — Complete Installation Guide (Agent Prompt First · All Agents · Windows / macOS / Linux)
 
 <p align="center">
-  <a href="https://meatempire.github.io/forkengers/"><strong>🌐 Interactive Main Page (Instant EN / 简体中文 Switch)</strong></a> ·
+  <a href="https://meatempire.github.io/forkengers/"><strong>🌐 Interactive Directory</strong></a> ·
   <a href="./INSTALLATION.md">English</a> ·
   <a href="./INSTALLATION_ZH.md">简体中文</a>
 </p>
@@ -24,7 +24,7 @@ Read https://meatempire.github.io/forkengers/llms.txt, ask me in plain language 
 *(Note: Local coding agents can check your OS and runtimes directly after you approve. If you use a web-only chat app like Perplexity, Doubao web, or DeepSeek web, simply reply with your OS—Windows, macOS, or Linux—when it asks.)*
 
 ### 1B. Install a Specific Project From Forkengers (Zero Editing)
-- Open the **[Interactive Main Page](https://meatempire.github.io/forkengers/)** (switches `EN | 简体中文` instantaneously in-place), find any of the 60 projects, and click the bright **`🤖 Agent install`** button on its card — then paste straight into your AI agent.
+- Open the **[Interactive Directory](https://meatempire.github.io/forkengers/)**, browse any of the 69 verified AI & game projects (by Pioneer or Grid), and click **`⚡ Install with AI`** on any card to open the Unified Agent Install Drawer — pick your OS and AI agent, then copy and paste straight into your AI agent.
 - Or click **`🤖 1-Click AI Prompt`** in any row of [README.md](./README.md) to copy that project's dedicated ready-to-paste prompt.
 
 ### 1C. Ask Your AI Agent to Install Forkengers Globally for You

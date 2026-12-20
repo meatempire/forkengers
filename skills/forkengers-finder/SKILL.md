@@ -1,7 +1,7 @@
 ---
 name: forkengers-finder
 description: >-
-  Recommend verified open-source AI replicas, cross-OS/hardware ports, and modular agent plugins from the Forkengers catalog tailored to a user's goal, OS, RAM/GPU, and privacy constraints. Use when a user asks for a free, local, or cross-platform alternative to a closed or OS-locked AI tool (e.g., OpenAI Skydive, Claude Cowork, OpenClaw, Manus, Perplexity, NotebookLM, ElevenLabs, Wispr Flow, Cursor, Devin, or Sora).
+  Recommend verified open-source AI tools, classic & AI game ports, cross-OS/hardware replicas, and modular agent plugins from the Forkengers catalog tailored to a user's goal, OS, RAM/GPU, and privacy constraints. Use when a user asks for an open-source, local, or cross-platform project inspired by pioneering AI tools or classic games (e.g., OpenAI Skydive, Claude Cowork, OpenClaw, Manus, Perplexity, NotebookLM, ElevenLabs, Wispr Flow, Cursor, Devin, Sora, CS:GO, Pokémon, Zelda 64, RollerCoaster Tycoon 2, Morrowind, Red Alert, or Minecraft).
 ---
 
 # Forkengers Finder — Match the Right Open-Source Replica to Any Machine

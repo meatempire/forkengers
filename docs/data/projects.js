@@ -1,10 +1,10 @@
 window.FORKENGERS_DATA = {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "2.0.0",
   "projectName": "Forkengers",
   "projectNameZh": "复制者联盟",
-  "tagline": "Fork. Port. Assemble. — The open-source league of AI replicas, cross-OS/hardware ports, and modular agent plugins breaking platform lock-in.",
-  "taglineZh": "复刻、移植、集结 —— 打破平台、系统与硬件限制的开源 AI 复刻项目、跨端魔改与智能体插件联盟。",
-  "lastUpdated": "2026-12-19",
+  "tagline": "Fork. Port. Assemble. — Open-source ports, community adaptations, and agent plugins inspired by pioneering AI tools and classic games.",
+  "taglineZh": "复刻、移植、集结 —— 致敬原创先驱，汇聚让优秀 AI 工具与经典游戏跨越系统与硬件边界的开源移植与社区生态。",
+  "lastUpdated": "2026-12-20",
   "starsSyncedAt": "2026-12-19",
   "categories": [
     {
@@ -28,8 +28,8 @@ window.FORKENGERS_DATA = {
       "icon": "⚡",
       "name": "Coding Agent & AI Workspace Clones",
       "nameZh": "AI 编程智能体与跨端工作台复刻",
-      "description": "Open-source rivals and multi-agent orchestrators breaking vendor lock-in from Claude Code, Cursor, and Devin.",
-      "descriptionZh": "打破 Claude Code、Cursor、Devin 等闭源编程工具绑定的开源复刻版、终端代理与多智能体编排工作台。"
+      "description": "Open-source coding agents and workspaces inspired by Claude Code, Cursor, and Devin.",
+      "descriptionZh": "受 Claude Code、Cursor 和 Devin 启发的开源编程智能体与多智能体工作台。"
     },
     {
       "id": "agent-plugins",
@@ -78,6 +78,14 @@ window.FORKENGERS_DATA = {
       "nameZh": "智能体记忆、本地网关与模型路由",
       "description": "Self-hosted local LLM runners, high-throughput serving engines, unified chat workspaces, and persistent agent memory graphs.",
       "descriptionZh": "自托管本地模型运行环境、高吞吐推理服务、多模型统一工作台与持久化智能体记忆图谱。"
+    },
+    {
+      "id": "game-replicas",
+      "icon": "🕹️",
+      "name": "Classic & Popular Game Ports & AI Replicas",
+      "nameZh": "经典与热门游戏移植及 AI 复刻",
+      "description": "Clean-room open-source engine ports, static recompilers, neural world models, and autonomous game agents inspired by CS:GO, Pokémon, Zelda, Minecraft, and PC classics.",
+      "descriptionZh": "致敬 CS:GO、Pokémon、塞尔达、Minecraft、红警、过山车大亨等经典作品的净室开源引擎移植、静态重编译、神经网络世界模型与游戏智能体。"
     }
   ],
   "projects": [
@@ -117,7 +125,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Check macOS Accessibility & Screen Recording permissions; start with dry-run mode before enabling `--live`.",
       "agentInstallNotesZh": "需授予 macOS 辅助功能与录屏权限，建议先用默认干跑模式测试再开启 `--live`。",
       "previewImage": "https://raw.githubusercontent.com/walidboulanouar/freefall/main/assets/freefall-hook-talk-small.gif",
-      "previewKind": "gif"
+      "previewKind": "gif",
+      "pioneerId": "openai-skydive"
     },
     {
       "id": "opensky",
@@ -156,7 +165,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Check GitHub Releases for signed macOS/Windows/Linux installers, or run locally with Node.js + Ollama/Whisper.",
       "agentInstallNotesZh": "优先查看 GitHub Releases 签名安装包，或用 Node.js 配合本地 Ollama/Whisper 启动。",
       "previewImage": "https://raw.githubusercontent.com/saadkamal/opensky/main/docs/demo/opensky.gif",
-      "previewKind": "gif"
+      "previewKind": "gif",
+      "pioneerId": "openai-skydive"
     },
     {
       "id": "spacedive",
@@ -190,7 +200,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Requires macOS with Swift/Xcode toolchain and a Gemini Live API key; grant screen/microphone permissions.",
       "agentInstallNotesZh": "需 macOS Swift/Xcode 构建环境与 Gemini Live API Key，并授予麦克风与屏幕控制权限。",
       "previewImage": "https://opengraph.githubassets.com/1/abuzar0013/spacedive",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "openai-skydive"
     },
     {
       "id": "localdive",
@@ -228,7 +239,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Ensure Ollama is running with a supported local VLM/Whisper stack before launching Localdive.",
       "agentInstallNotesZh": "启动前请确保本地 Ollama 已运行并拉取所需的视觉语言与语音模型。",
       "previewImage": "https://raw.githubusercontent.com/EschatiaLabs/localdive/media/demo/v5/en.webp",
-      "previewKind": "gif"
+      "previewKind": "gif",
+      "pioneerId": "openai-skydive"
     },
     {
       "id": "openskydive",
@@ -267,7 +279,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Verify OS display-server prerequisites (X11 on Linux) and configure local Ollama or API credentials.",
       "agentInstallNotesZh": "安装前核查桌面控制依赖（Linux 需 X11），并配置本地 Ollama 或模型 API。",
       "previewImage": "https://raw.githubusercontent.com/ThinkFlowLab/openSkydive/main/assets/demo/expense-claim.gif",
-      "previewKind": "gif"
+      "previewKind": "gif",
+      "pioneerId": "openai-skydive"
     },
     {
       "id": "openwork",
@@ -306,7 +319,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Check official Releases for Windows/macOS/Linux installers and configure your OpenCode/provider keys.",
       "agentInstallNotesZh": "查看官方 Releases 下载跨平台安装包，完成后接入你的模型供应商或本地服务。",
       "previewImage": "https://github.com/user-attachments/assets/66a8dd9b-5260-488c-957d-e54331e78c1c",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "claude-cowork"
     },
     {
       "id": "open-cowork",
@@ -343,7 +357,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Requires WSL2 on Windows or Lima on macOS for isolated sandboxed execution.",
       "agentInstallNotesZh": "Windows 需启用 WSL2、macOS 需配置 Lima 以运行隔离工作区沙箱。",
       "previewImage": "https://opengraph.githubassets.com/1/OpenCoworkAI/open-cowork",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "claude-cowork"
     },
     {
       "id": "open-claude-cowork",
@@ -380,7 +395,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Clone and install Node.js dependencies; configure your LLM provider and optional Composio Tool Router key.",
       "agentInstallNotesZh": "克隆后安装 Node.js 依赖，配置模型 Key 及可选的 Composio Tool Router 令牌。",
       "previewImage": "https://opengraph.githubassets.com/1/ComposioHQ/open-claude-cowork",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "claude-cowork"
     },
     {
       "id": "goose",
@@ -418,7 +434,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Install via official script, Homebrew, or Desktop release, then run `goose configure` to pick your LLM.",
       "agentInstallNotesZh": "通过官方脚本、Homebrew 或桌面版安装，随后运行 `goose configure` 选择模型。",
       "previewImage": "https://opengraph.githubassets.com/1/aaif-goose/goose",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "claude-cowork"
     },
     {
       "id": "picoclaw",
@@ -458,7 +475,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Download a single prebuilt Go binary for Linux/ARM/macOS/Windows or compile with `go build`.",
       "agentInstallNotesZh": "直接下载对应架构（含 ARM/Linux/macOS/Windows）的单文件 Go 二进制或使用 `go build` 编译。",
       "previewImage": "https://raw.githubusercontent.com/sipeed/picoclaw/main/assets/picoclaw_mem.gif",
-      "previewKind": "gif"
+      "previewKind": "gif",
+      "pioneerId": "openclaw"
     },
     {
       "id": "zeroclaw",
@@ -496,7 +514,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Download a prebuilt release binary or build from source with `cargo build --release`.",
       "agentInstallNotesZh": "下载预编译发行版或使用 `cargo build --release` 从源码编译。",
       "previewImage": "https://raw.githubusercontent.com/zeroclaw-labs/zeroclaw/master/docs/assets/zeroclaw-banner.png",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "openclaw"
     },
     {
       "id": "ironclaw",
@@ -533,7 +552,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Verify Rust toolchain and Docker availability if enabling containerized + WASM tool sandboxes.",
       "agentInstallNotesZh": "如需启用容器与 WASM 沙箱隔离，请先确认 Rust 工具链与 Docker 可用。",
       "previewImage": "https://opengraph.githubassets.com/1/nearai/ironclaw",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "openclaw"
     },
     {
       "id": "nanobot",
@@ -570,7 +590,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Install in a fresh Python venv and configure your API key or local OpenAI-compatible endpoint.",
       "agentInstallNotesZh": "在独立 Python 虚拟环境中安装，并配置模型 API Key 或本地兼容接口。",
       "previewImage": "https://raw.githubusercontent.com/HKUDS/nanobot/preview/images/nanobot-demo-v10.webp",
-      "previewKind": "gif"
+      "previewKind": "gif",
+      "pioneerId": "openclaw"
     },
     {
       "id": "nanoclaw",
@@ -606,7 +627,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Ensure Node.js and Docker (or Apple Container on macOS) are installed for isolated agent runs.",
       "agentInstallNotesZh": "确认已安装 Node.js 与 Docker（或 macOS 容器运行时）以保障隔离执行。",
       "previewImage": "https://opengraph.githubassets.com/1/qwibitai/nanoclaw",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "openclaw"
     },
     {
       "id": "openmanus",
@@ -644,7 +666,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Clone repo, create a clean Python environment, and copy `config/config.example.toml` to `config/config.toml`.",
       "agentInstallNotesZh": "克隆仓库并创建独立 Python 环境，从 `config.example.toml` 生成配置文件并填入模型参数。",
       "previewImage": "https://opengraph.githubassets.com/1/FoundationAgents/OpenManus",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "manus"
     },
     {
       "id": "agenticseek",
@@ -682,7 +705,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Ensure Docker and a local LLM backend (Ollama/LM Studio) are running before starting the local agent stack.",
       "agentInstallNotesZh": "启动前请确保 Docker 与本地模型服务（Ollama/LM Studio）已就绪。",
       "previewImage": "https://opengraph.githubassets.com/1/Fosowl/agenticSeek",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "manus"
     },
     {
       "id": "hermes-agent",
@@ -719,7 +743,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Set up an isolated Python environment and configure your open-weight or cloud model provider in upstream config.",
       "agentInstallNotesZh": "创建独立 Python 环境，按上游文档配置开源权重模型或云端接口。",
       "previewImage": "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/assets/banner.png",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "manus"
     },
     {
       "id": "opencode",
@@ -757,7 +782,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Install via `npm`/`brew`/curl script from upstream README and run `opencode` inside your project directory.",
       "agentInstallNotesZh": "按上游文档用 `npm`/`brew` 或安装脚本安装，在项目根目录运行 `opencode` 即可。",
       "previewImage": "https://raw.githubusercontent.com/anomalyco/opencode/dev/services/site/public/v1/docs/assets/lander/screenshot.png",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "claude-code"
     },
     {
       "id": "openhands",
@@ -794,7 +820,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Requires Docker to launch the sandboxed code-execution runtime; follow upstream `docker run` or CLI instructions.",
       "agentInstallNotesZh": "需安装 Docker 以运行隔离代码执行沙箱，按上游 `docker run` 或 CLI 指引启动。",
       "previewImage": "https://assets.openhands.dev/screenshot/automation-preview.png",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "devin"
     },
     {
       "id": "cline",
@@ -832,7 +859,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Install directly from the VS Code Marketplace (or Open VSX) and select your preferred local/BYOK LLM provider.",
       "agentInstallNotesZh": "直接从 VS Code 插件市场（或 Open VSX）安装，并在设置中配置本地或自带 Key 模型。",
       "previewImage": "https://opengraph.githubassets.com/1/cline/cline",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "cursor-copilot"
     },
     {
       "id": "continue",
@@ -870,7 +898,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Install from VS Code Marketplace or JetBrains Marketplace, then connect Ollama, vLLM, or cloud APIs.",
       "agentInstallNotesZh": "从 VS Code 或 JetBrains 插件市场安装，再接入 Ollama、vLLM 或云端 API。",
       "previewImage": "https://raw.githubusercontent.com/continuedev/continue/main/media/github-readme.png",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "cursor-copilot"
     },
     {
       "id": "aider",
@@ -879,7 +908,7 @@ window.FORKENGERS_DATA = {
       "category": "coding-agents",
       "featured": false,
       "originalProject": "Proprietary AI Pair Programmers",
-      "originalLimitation": "Heavy Electron IDEs with opaque diffs and lock-in",
+      "originalLimitation": "Heavy Electron IDEs with limited visibility into changes and limited portability",
       "originalLimitationZh": "重型闭源 IDE 绑定、代码改动不透明",
       "breakthrough": "Git-native terminal AI pair programmer that edits multi-file repos cleanly with automatic commits, repo maps, and broad cloud/local model support.",
       "breakthroughZh": "Git 原生终端 AI 结对编程工具，支持代码库索引映射、多文件精准修改与自动提交，兼容几乎所有主流与本地模型。",
@@ -908,7 +937,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Install globally via `pipx`/`uv tool` or in a venv, then run `aider` inside any Git repository.",
       "agentInstallNotesZh": "推荐用 `pipx` 或 `uv tool` 安装，在任意 Git 仓库目录运行 `aider` 即可结对编程。",
       "previewImage": "https://opengraph.githubassets.com/1/Aider-AI/aider",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "cursor-copilot"
     },
     {
       "id": "swe-agent",
@@ -943,7 +973,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Requires Docker and Python on Linux/macOS to execute isolated repository evaluation containers.",
       "agentInstallNotesZh": "需在 Linux/macOS 上配合 Docker 与 Python 运行隔离的代码修复容器。",
       "previewImage": "https://raw.githubusercontent.com/princeton-nlp/SWE-agent/main/assets/swe-agent-banner.png",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "devin"
     },
     {
       "id": "t3code",
@@ -982,7 +1013,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Check GitHub Releases for desktop builds or clone and run locally via Node.js/pnpm per upstream README.",
       "agentInstallNotesZh": "查看 GitHub Releases 桌面构建，或按上游文档使用 Node.js/pnpm 本地启动。",
       "previewImage": "https://raw.githubusercontent.com/pingdotgg/t3code/main/.github/readme/hero.webp",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "claude-code"
     },
     {
       "id": "orca",
@@ -1018,7 +1050,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Download the desktop release for your OS and connect your local Git repos and coding agents.",
       "agentInstallNotesZh": "下载对应系统的桌面版，接入本地 Git 仓库与已有编程智能体。",
       "previewImage": "https://raw.githubusercontent.com/stablyai/orca/main/docs/assets/readme-hero.jpg",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "claude-code"
     },
     {
       "id": "superpowers",
@@ -1054,7 +1087,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Install via your coding agent's plugin/skills command or clone into your agent's skills directory.",
       "agentInstallNotesZh": "通过编程智能体的插件/Skills 命令安装，或克隆至对应智能体的 skills 目录。",
       "previewImage": "https://opengraph.githubassets.com/1/obra/superpowers",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "agent-skills-mcp"
     },
     {
       "id": "mattpocock-skills",
@@ -1090,7 +1124,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Copy or install selected `.agents` skills (such as `grill-me`) into your agent's skills folder.",
       "agentInstallNotesZh": "按需复制或安装 `.agents` 中的工程技能（如 `grill-me`）到智能体技能目录。",
       "previewImage": "https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "agent-skills-mcp"
     },
     {
       "id": "anthropics-skills",
@@ -1125,7 +1160,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Follow upstream instructions to load individual `SKILL.md` folders into any Agent Skills-compatible client.",
       "agentInstallNotesZh": "按上游文档将所需 `SKILL.md` 目录挂载至支持 Agent Skills 规范的客户端。",
       "previewImage": "https://opengraph.githubassets.com/1/anthropics/skills",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "agent-skills-mcp"
     },
     {
       "id": "mcp-servers",
@@ -1161,7 +1197,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Add desired servers (`filesystem`, `git`, `memory`, etc.) to your agent's MCP config via `npx` or `uvx`.",
       "agentInstallNotesZh": "使用 `npx` 或 `uvx` 将所需参考服务（如 `filesystem`、`git`）添加到智能体 MCP 配置中。",
       "previewImage": "https://opengraph.githubassets.com/1/modelcontextprotocol/servers",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "agent-skills-mcp"
     },
     {
       "id": "context7",
@@ -1197,7 +1234,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Register `@upstash/context7-mcp` in your coding agent's MCP settings for live version-accurate library docs.",
       "agentInstallNotesZh": "在编程智能体的 MCP 配置中注册 `@upstash/context7-mcp` 即可注入最新框架文档。",
       "previewImage": "https://raw.githubusercontent.com/upstash/context7/master/public/cover.png",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "agent-skills-mcp"
     },
     {
       "id": "browser-use",
@@ -1234,7 +1272,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Install `browser-use` in a Python venv and run `playwright install chromium` for browser automation.",
       "agentInstallNotesZh": "在 Python 虚拟环境中安装 `browser-use` 并运行 `playwright install chromium` 安装浏览器内核。",
       "previewImage": "https://github.com/user-attachments/assets/2ccdb752-22fb-41c7-8948-857fc1ad7e24",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "openai-operator"
     },
     {
       "id": "stagehand",
@@ -1270,7 +1309,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Install `@browserbasehq/stagehand` via npm/pnpm with Playwright and configure your LLM provider.",
       "agentInstallNotesZh": "使用 npm/pnpm 安装 `@browserbasehq/stagehand` 与 Playwright，并配置模型密钥。",
       "previewImage": "https://raw.githubusercontent.com/browserbase/stagehand/main/media/stagehand-website-banner.png",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "openai-operator"
     },
     {
       "id": "firecrawl",
@@ -1307,7 +1347,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Self-host with upstream `docker compose` or attach the Firecrawl MCP server to your coding agent.",
       "agentInstallNotesZh": "按上游 `docker compose` 自托管部署，或直接将 Firecrawl MCP 服务接入智能体。",
       "previewImage": "https://raw.githubusercontent.com/firecrawl/firecrawl/main/img/open-source-cloud.png",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "openai-operator"
     },
     {
       "id": "plannotator",
@@ -1343,7 +1384,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Install via upstream CLI/hook setup to intercept plan approvals in your supported coding agent.",
       "agentInstallNotesZh": "按上游 CLI 或 Hook 指引安装，即可在智能体提交计划时自动弹出可视化批注页。",
       "previewImage": "https://raw.githubusercontent.com/backnotprop/plannotator/main/.github/assets/banner.webp",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "agent-skills-mcp"
     },
     {
       "id": "orkas-videostudio",
@@ -1382,7 +1424,8 @@ window.FORKENGERS_DATA = {
       "previewKind": "video",
       "demoUrl": "https://github.com/Orkas-AI/Orkas-VideoStudio#orkasvideostudio",
       "archived": false,
-      "pushedAt": "2026-12-13T10:19:50Z"
+      "pushedAt": "2026-12-13T10:19:50Z",
+      "pioneerId": "claude-motion"
     },
     {
       "id": "vane-perplexica",
@@ -1421,7 +1464,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Clone and run via `docker compose up -d` (includes SearxNG), then configure Ollama or cloud LLMs in Settings.",
       "agentInstallNotesZh": "克隆后运行 `docker compose up -d`（内置 SearxNG），在设置页绑定 Ollama 或云端模型。",
       "previewImage": "https://opengraph.githubassets.com/1/ItzCrazyKns/Vane",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "perplexity"
     },
     {
       "id": "open-notebook",
@@ -1460,7 +1504,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Deploy via upstream `docker compose` or Python setup, then add your preferred LLM and TTS providers.",
       "agentInstallNotesZh": "通过上游 `docker compose` 或 Python 方式部署，再配置所需大语言与语音模型。",
       "previewImage": "https://raw.githubusercontent.com/lfnovo/open-notebook/main/docs/assets/asset_list.png",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "notebooklm"
     },
     {
       "id": "surfsense",
@@ -1498,7 +1543,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Follow upstream Docker setup to initialize backend services, Postgres/pgvector, and workspace connectors.",
       "agentInstallNotesZh": "参照上游 Docker 文档启动后端、向量数据库与外部知识源连接器。",
       "previewImage": "https://raw.githubusercontent.com/MODSetter/SurfSense/main/www/public/homepage/banner.png",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "notebooklm"
     },
     {
       "id": "anything-llm",
@@ -1538,7 +1584,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Download the native Windows/macOS/Linux desktop installer or run the official Docker image.",
       "agentInstallNotesZh": "下载原生桌面安装包或运行官方 Docker 镜像，即可开箱体验本地 RAG 与 MCP 智能体。",
       "previewImage": "https://opengraph.githubassets.com/1/Mintplex-Labs/anything-llm",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "notebooklm"
     },
     {
       "id": "bolt-diy",
@@ -1547,7 +1594,7 @@ window.FORKENGERS_DATA = {
       "category": "ai-apps",
       "featured": false,
       "originalProject": "Bolt.new / v0 / Lovable",
-      "originalLimitation": "Cloud token paywalls and single-provider lock-in for AI full-stack generation",
+      "originalLimitation": "Cloud token paywalls and reliance on a single provider for AI full-stack generation",
       "originalLimitationZh": "AI 全栈应用生成受限于云端 Token 计费与单一模型绑定",
       "breakthrough": "Official community open-source fork of Bolt letting you prompt, preview, and export full-stack apps using Ollama, OpenRouter, Claude, Gemini, or OpenAI.",
       "breakthroughZh": "Bolt 开源社区版，支持本地 Ollama 与主流云端 API 自由切换，在浏览器沙箱中即时生成并导出全栈应用。",
@@ -1577,7 +1624,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Clone, install with `pnpm` (or run Docker), and configure Ollama/OpenRouter/API keys in the UI.",
       "agentInstallNotesZh": "克隆后用 `pnpm` 安装或用 Docker 启动，在界面中自由配置 Ollama 或云端 API。",
       "previewImage": "https://opengraph.githubassets.com/1/stackblitz-labs/bolt.diy",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "lovable-v0"
     },
     {
       "id": "dyad",
@@ -1615,7 +1663,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Download the official local desktop installer from GitHub Releases and connect your BYOK or local model.",
       "agentInstallNotesZh": "从 GitHub Releases 下载本地桌面安装包，接入自有 API Key 或本地模型即可构建应用。",
       "previewImage": "https://github.com/user-attachments/assets/f6c83dfc-6ffd-4d32-93dd-4b9c46d17790",
-      "previewKind": "gif"
+      "previewKind": "gif",
+      "pioneerId": "lovable-v0"
     },
     {
       "id": "llama-cpp",
@@ -1659,7 +1708,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Install via `brew`/`winget`/prebuilt release binaries or compile with CMake for CUDA/ROCm/Vulkan/Metal.",
       "agentInstallNotesZh": "可通过 `brew`/`winget`/预编译包安装，或用 CMake 启用 CUDA/ROCm/Vulkan/Metal 加速编译。",
       "previewImage": "https://github.com/user-attachments/assets/88726b48-1713-48aa-a525-95a02e78afc4",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "cuda-llm-stacks"
     },
     {
       "id": "mlx-lm",
@@ -1693,7 +1743,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Requires Apple Silicon macOS; install `mlx-lm` in a Python venv to run and fine-tune MLX models natively.",
       "agentInstallNotesZh": "仅限 Apple Silicon macOS，在 Python 虚拟环境中安装 `mlx-lm` 即可原生推理与微调。",
       "previewImage": "https://opengraph.githubassets.com/1/ml-explore/mlx-lm",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "cuda-llm-stacks"
     },
     {
       "id": "exo",
@@ -1730,7 +1781,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Requires Python on Apple Silicon Macs (or separate Linux nodes); follow upstream source setup per OS.",
       "agentInstallNotesZh": "按上游文档在多台 Apple Silicon Mac（或独立 Linux 节点）上通过源码环境组网部署。",
       "previewImage": "https://raw.githubusercontent.com/exo-explore/exo/main/docs/imgs/macos-app-one-macbook.png",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "cuda-llm-stacks"
     },
     {
       "id": "pocketpal-ai",
@@ -1768,7 +1820,8 @@ window.FORKENGERS_DATA = {
       "agentInstallNotes": "Install directly from App Store / Google Play / GitHub Releases, or build with React Native per upstream README.",
       "agentInstallNotesZh": "可直接从应用商店或 GitHub Releases 安装移动端，或按上游 React Native 说明自行编译。",
       "previewImage": "https://raw.githubusercontent.com/a-ghorbani/pocketpal-ai/main/src/assets/pocketpal-dark-v2.png",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "cuda-llm-stacks"
     },
     {
       "id": "whisper-cpp",
@@ -1811,7 +1864,8 @@ window.FORKENGERS_DATA = {
       "archived": false,
       "pushedAt": "2026-12-11T11:43:49Z",
       "previewImage": "https://user-images.githubusercontent.com/1991296/235238348-05d0f6a4-da44-4900-a1de-d0707e75b763.jpeg",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "speech-voice-pioneers"
     },
     {
       "id": "handy",
@@ -1850,7 +1904,8 @@ window.FORKENGERS_DATA = {
       "archived": false,
       "pushedAt": "2026-12-09T21:32:26Z",
       "previewImage": "https://opengraph.githubassets.com/1/cjpais/Handy",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "speech-voice-pioneers"
     },
     {
       "id": "chatterbox",
@@ -1888,7 +1943,8 @@ window.FORKENGERS_DATA = {
       "archived": false,
       "pushedAt": "2026-11-04T18:48:12Z",
       "previewImage": "https://github.com/user-attachments/assets/35cf756b-3506-4943-9c72-c05ddfa4e525",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "speech-voice-pioneers"
     },
     {
       "id": "kokoro",
@@ -1926,7 +1982,8 @@ window.FORKENGERS_DATA = {
       "archived": false,
       "pushedAt": "2025-08-06T22:28:53Z",
       "previewImage": "https://opengraph.githubassets.com/1/hexgrad/kokoro",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "speech-voice-pioneers"
     },
     {
       "id": "realtimestt",
@@ -1935,7 +1992,7 @@ window.FORKENGERS_DATA = {
       "category": "voice-audio",
       "featured": false,
       "originalProject": "Proprietary Real-Time Voice Pipelines",
-      "originalLimitation": "Building low-latency wake-word and streaming dictation loops usually meant cloud SDK lock-in",
+      "originalLimitation": "Building low-latency wake-word and streaming dictation loops usually meant relying on a cloud SDK",
       "originalLimitationZh": "搭建低延迟唤醒词与流式语音识别链路通常被迫绑定商业云端 SDK",
       "breakthrough": "Apache-2.0 local Python speech-to-text library combining VAD, wake-word detection, and fast streaming transcription for voice agents.",
       "breakthroughZh": "Apache-2.0 本地流式语音识别库，整合语音活动检测、唤醒词与实时转写，可直接驱动开源语音智能体。",
@@ -1963,7 +2020,8 @@ window.FORKENGERS_DATA = {
       "archived": false,
       "pushedAt": "2026-12-18T18:50:52Z",
       "previewImage": "https://opengraph.githubassets.com/1/KoljaB/RealtimeSTT",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "speech-voice-pioneers"
     },
     {
       "id": "comfyui",
@@ -2002,7 +2060,8 @@ window.FORKENGERS_DATA = {
       "archived": false,
       "pushedAt": "2026-12-19T06:05:35Z",
       "previewImage": "https://github.com/user-attachments/assets/59232d56-277e-4144-9a77-9fc972925874",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "creative-ai-studios"
     },
     {
       "id": "framepack",
@@ -2038,7 +2097,8 @@ window.FORKENGERS_DATA = {
       "archived": false,
       "pushedAt": "2025-10-16T01:28:50Z",
       "previewImage": "https://github.com/user-attachments/assets/2cc030b4-87e1-40a0-b5bf-1b7d6b62820b",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "creative-ai-studios"
     },
     {
       "id": "invokeai",
@@ -2076,7 +2136,8 @@ window.FORKENGERS_DATA = {
       "archived": false,
       "pushedAt": "2026-12-19T04:07:31Z",
       "previewImage": "https://raw.githubusercontent.com/invoke-ai/InvokeAI/main/.github/readme/hero.webp",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "creative-ai-studios"
     },
     {
       "id": "sd-webui-forge",
@@ -2112,7 +2173,8 @@ window.FORKENGERS_DATA = {
       "archived": false,
       "pushedAt": "2025-07-31T01:33:17Z",
       "previewImage": "https://github.com/lllyasviel/stable-diffusion-webui-forge/assets/19834515/c49bd60d-82bd-4086-9859-88d472582b94",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "creative-ai-studios"
     },
     {
       "id": "stable-diffusion-cpp",
@@ -2153,7 +2215,8 @@ window.FORKENGERS_DATA = {
       "archived": false,
       "pushedAt": "2026-12-19T07:11:59Z",
       "previewImage": "https://opengraph.githubassets.com/1/leejet/stable-diffusion.cpp",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "creative-ai-studios"
     },
     {
       "id": "ollama",
@@ -2192,7 +2255,8 @@ window.FORKENGERS_DATA = {
       "archived": false,
       "pushedAt": "2026-12-19T07:10:40Z",
       "previewImage": "https://github.com/ollama/ollama/assets/3325447/0d0b44e2-8f4a-4e99-9b52-a5c1c741c8f7",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "cloud-llm-apis"
     },
     {
       "id": "vllm",
@@ -2228,7 +2292,8 @@ window.FORKENGERS_DATA = {
       "archived": false,
       "pushedAt": "2026-12-19T06:48:24Z",
       "previewImage": "https://opengraph.githubassets.com/1/vllm-project/vllm",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "cloud-llm-apis"
     },
     {
       "id": "mem0",
@@ -2265,7 +2330,8 @@ window.FORKENGERS_DATA = {
       "archived": false,
       "pushedAt": "2026-12-16T11:30:24Z",
       "previewImage": "https://raw.githubusercontent.com/mem0ai/mem0/main/docs/images/banner-sm.png",
-      "previewKind": "screenshot"
+      "previewKind": "screenshot",
+      "pioneerId": "cloud-llm-apis"
     },
     {
       "id": "librechat",
@@ -2304,7 +2370,8 @@ window.FORKENGERS_DATA = {
       "archived": false,
       "pushedAt": "2026-12-19T04:37:43Z",
       "previewImage": "https://opengraph.githubassets.com/1/LibreChat-AI/LibreChat",
-      "previewKind": "og"
+      "previewKind": "og",
+      "pioneerId": "cloud-llm-apis"
     },
     {
       "id": "graphiti",
@@ -2341,7 +2408,507 @@ window.FORKENGERS_DATA = {
       "archived": false,
       "pushedAt": "2026-12-18T02:17:41Z",
       "previewImage": "https://raw.githubusercontent.com/getzep/graphiti/main/images/graphiti-graph-intro.gif",
-      "previewKind": "gif"
+      "previewKind": "gif",
+      "pioneerId": "cloud-llm-apis"
+    },
+    {
+      "id": "diamond-csgo",
+      "name": "DIAMOND (CS:GO World Model)",
+      "repo": "eloialonso/diamond",
+      "category": "game-replicas",
+      "pioneerId": "csgo-fps-world",
+      "featured": true,
+      "originalProject": "Counter-Strike: Global Offensive (CS:GO)",
+      "originalLimitation": "Real-time FPS gameplay traditionally required a full compiled C++ game engine and 3D map assets",
+      "originalLimitationZh": "实时 FPS 游戏体验传统上依赖完整的 C++ 游戏引擎与三维地图资源",
+      "breakthrough": "MIT-licensed neural diffusion world model capable of simulating playable real-time Counter-Strike: Global Offensive (Dust II) gameplay directly on a GPU.",
+      "breakthroughZh": "MIT 开源神经网络扩散世界模型，可直接由 AI 在显卡上实时交互模拟可玩的《CS:GO》（Dust II）游戏画面与操作反馈。",
+      "platforms": [
+        "Linux",
+        "Windows"
+      ],
+      "hardware": [
+        "NVIDIA CUDA",
+        "GPU"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "tags": [
+        "csgo",
+        "world-model",
+        "diffusion",
+        "game-ai",
+        "playable"
+      ],
+      "stars": 2140,
+      "installMethod": "Python / PyTorch",
+      "agentInstallNotes": "Requires Python and an NVIDIA GPU (CUDA) to run real-time CS:GO world-model inference; follow upstream README to download weights and launch `play.py`.",
+      "agentInstallNotesZh": "需 Python 与 NVIDIA CUDA 显卡运行实时 CS:GO 世界模型推理；按上游 README 下载权重并运行 `play.py` 即可试玩。",
+      "previewImage": "https://opengraph.githubassets.com/1/eloialonso/diamond",
+      "previewKind": "og"
+    },
+    {
+      "id": "pokemon-red-rl",
+      "name": "Pokémon Red RL Experiments",
+      "repo": "PWhiddy/PokemonRedExperiments",
+      "category": "game-replicas",
+      "pioneerId": "pokemon",
+      "featured": true,
+      "originalProject": "Pokémon Red",
+      "originalLimitation": "Classic Game Boy RPGs lacked open-source RL agent benchmarks showing emergent long-horizon gameplay",
+      "originalLimitationZh": "经典掌机 RPG 缺少直观易复现的强化学习自主通关开源实验框架",
+      "breakthrough": "MIT-licensed open-source reinforcement-learning suite training autonomous AI agents to explore and play Pokémon Red (bring your own legally obtained ROM).",
+      "breakthroughZh": "爆火 MIT 开源强化学习项目，训练自主 AI 智能体从零探索并游玩《宝可梦 红》（需自行准备合法正版 ROM）。",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "hardware": [
+        "CPU",
+        "GPU"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "tags": [
+        "pokemon",
+        "reinforcement-learning",
+        "game-ai",
+        "emulator"
+      ],
+      "stars": 7952,
+      "installMethod": "Python / pip",
+      "agentInstallNotes": "Requires a legally obtained Pokémon Red ROM provided by the user; set up an isolated Python venv and follow upstream README to run pre-trained or new RL sessions.",
+      "agentInstallNotesZh": "需由用户自行提供合法正版《宝可梦 红》ROM；在独立 Python 虚拟环境中按上游 README 运行预训练演示或新训练。",
+      "previewImage": "https://raw.githubusercontent.com/PWhiddy/PokemonRedExperiments/master/assets/youtube.jpg",
+      "previewKind": "screenshot"
+    },
+    {
+      "id": "pokemon-showdown",
+      "name": "Pokémon Showdown",
+      "repo": "smogon/pokemon-showdown",
+      "category": "game-replicas",
+      "pioneerId": "pokemon",
+      "featured": false,
+      "originalProject": "Pokémon Battle System",
+      "originalLimitation": "Console-locked competitive Pokémon battles made cross-OS testing and AI battle bots difficult",
+      "originalLimitationZh": "主机端对战环境封闭，难以跨平台测试阵容或接入 AI 对战智能体",
+      "breakthrough": "MIT-licensed open-source TypeScript battle simulator and server running natively in any browser, OS, or automated AI battle agent pipeline.",
+      "breakthroughZh": "MIT 开源 TypeScript 宝可梦对战引擎与服务器，跨平台流畅运行于任意浏览器与系统，广泛用于玩家对战与 AI 策略研究。",
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "hardware": [
+        "Cross-Platform",
+        "CPU"
+      ],
+      "language": "TypeScript",
+      "license": "MIT",
+      "tags": [
+        "pokemon",
+        "simulator",
+        "multiplayer",
+        "game-engine"
+      ],
+      "stars": 6101,
+      "installMethod": "Node.js / Git Clone",
+      "agentInstallNotes": "Clone the repository with Node.js installed and run the upstream build/start script to launch a local battle server or connect AI battle bots.",
+      "agentInstallNotesZh": "确认本机已安装 Node.js，克隆后按上游命令编译启动即可搭建本地对战服务器或接入 AI 对战机器人。",
+      "previewImage": "https://opengraph.githubassets.com/1/smogon/pokemon-showdown",
+      "previewKind": "og"
+    },
+    {
+      "id": "zelda64-recomp",
+      "name": "Zelda 64: Recompiled",
+      "repo": "Zelda64Recomp/Zelda64Recomp",
+      "category": "game-replicas",
+      "pioneerId": "classic-console-pc-games",
+      "featured": true,
+      "originalProject": "The Legend of Zelda: Majora's Mask",
+      "originalLimitation": "Original N64 release was locked to 20 FPS console hardware without widescreen or modern OS support",
+      "originalLimitationZh": "原版受限于 N64 主机与 20 帧锁帧，缺少宽屏、高帧率与现代桌面系统原生支持",
+      "breakthrough": "GPL-3.0 static recompilation port running Majora's Mask natively on Windows, macOS, Linux, and Steam Deck with ultrawide, high FPS, ray tracing, and mod support (requires user's own legal ROM).",
+      "breakthroughZh": "GPL-3.0 静态重编译原生移植版，在 Windows、macOS、Linux 与 Steam Deck 上解锁高帧率、超宽屏、光追与模组支持（需用户自有合法 ROM）。",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "hardware": [
+        "Vulkan",
+        "Apple Silicon",
+        "x86_64"
+      ],
+      "language": "C",
+      "license": "GPL-3.0",
+      "tags": [
+        "zelda",
+        "static-recompilation",
+        "source-port",
+        "cross-os"
+      ],
+      "stars": 7830,
+      "installMethod": "Official Release Binary",
+      "agentInstallNotes": "Download the official GitHub Release binary for Windows/macOS/Linux and supply your own legally obtained US 1.0 Majora's Mask ROM when prompted.",
+      "agentInstallNotesZh": "直接从 GitHub Releases 下载对应系统的官方发行版，启动时按提示选择你自己合法拥有的美版 1.0 ROM 即可原生运行。",
+      "previewImage": "https://raw.githubusercontent.com/Zelda64Recomp/Zelda64Recomp/dev/docs/deck_gyro_1.jpg",
+      "previewKind": "screenshot"
+    },
+    {
+      "id": "openrct2",
+      "name": "OpenRCT2",
+      "repo": "OpenRCT2/OpenRCT2",
+      "category": "game-replicas",
+      "pioneerId": "classic-console-pc-games",
+      "featured": false,
+      "originalProject": "RollerCoaster Tycoon 2",
+      "originalLimitation": "Original x86 Windows-only assembly build lacked macOS/Linux/Android support, multiplayer, and high-DPI UI",
+      "originalLimitationZh": "原版仅支持早期 x86 Windows，缺少 macOS/Linux/Android 适配、联机与高分屏支持",
+      "breakthrough": "GPL-3.0 clean-room C++ re-implementation bringing RollerCoaster Tycoon 2 to Windows, macOS, Linux, and Android with online multiplayer and modern scripting (requires original game files).",
+      "breakthroughZh": "GPL-3.0 净室 C++ 开源重写引擎，将《过山车大亨 2》带到 Windows、macOS、Linux 与 Android，新增在线联机与脚本插件（需正版游戏文件）。",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android"
+      ],
+      "hardware": [
+        "x86_64",
+        "Apple Silicon",
+        "ARM"
+      ],
+      "language": "C++",
+      "license": "GPL-3.0",
+      "tags": [
+        "rct2",
+        "engine-port",
+        "multiplayer",
+        "cross-os"
+      ],
+      "stars": 16707,
+      "installMethod": "Official Installer / Homebrew",
+      "agentInstallNotes": "Install the official release for your OS (or via `brew`/`winget`) and point OpenRCT2 to your legally owned RollerCoaster Tycoon 2 installation folder.",
+      "agentInstallNotesZh": "通过官方安装包（或 `brew`/`winget`）安装后，指定本机合法拥有的《过山车大亨 2》游戏目录即可畅玩。",
+      "previewImage": "https://opengraph.githubassets.com/1/OpenRCT2/OpenRCT2",
+      "previewKind": "og"
+    },
+    {
+      "id": "openmw",
+      "name": "OpenMW",
+      "repo": "OpenMW/openmw",
+      "category": "game-replicas",
+      "pioneerId": "classic-console-pc-games",
+      "featured": false,
+      "originalProject": "The Elder Scrolls III: Morrowind",
+      "originalLimitation": "Original 2002 Windows-only engine struggled on modern GPUs, macOS, Linux, and high resolutions",
+      "originalLimitationZh": "2002 年原版 Windows 引擎在现代显卡、macOS、Linux 与高分辨率下兼容性受限",
+      "breakthrough": "GPL-3.0 clean-room open-source C++ engine porting Morrowind natively to Windows, macOS, and Linux with distant terrain, shaders, and VR/multiplayer forks (requires owned game data).",
+      "breakthroughZh": "GPL-3.0 净室开源 C++ 引擎，将《上古卷轴 3：晨风》原生移植到 Windows、macOS 与 Linux，支持现代着色器、远景与多人衍生版（需正版数据文件）。",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "hardware": [
+        "x86_64",
+        "Apple Silicon",
+        "GPU"
+      ],
+      "language": "C++",
+      "license": "GPL-3.0",
+      "tags": [
+        "morrowind",
+        "rpg",
+        "engine-port",
+        "cross-os"
+      ],
+      "stars": 6850,
+      "installMethod": "Official Installer / Package",
+      "agentInstallNotes": "Download the official OpenMW installer for Windows/macOS/Linux and run the setup wizard to link your legally owned Morrowind data files.",
+      "agentInstallNotesZh": "下载对应系统的 OpenMW 官方安装包，按安装向导关联本机合法拥有的《上古卷轴 3》数据文件即可。",
+      "previewImage": "https://opengraph.githubassets.com/1/OpenMW/openmw",
+      "previewKind": "og"
+    },
+    {
+      "id": "openra",
+      "name": "OpenRA",
+      "repo": "OpenRA/OpenRA",
+      "category": "game-replicas",
+      "pioneerId": "classic-console-pc-games",
+      "featured": true,
+      "originalProject": "Command & Conquer: Red Alert",
+      "originalLimitation": "Classic 90s Westwood RTS binaries did not run natively on modern macOS, Linux, or online lobbies",
+      "originalLimitationZh": "90 年代经典即时战略游戏难以在现代 macOS、Linux 与在线对战大厅原生运行",
+      "breakthrough": "GPL-3.0 cross-platform open-source RTS engine modernizing Red Alert, Tiberian Dawn, and Dune 2000 with HD rendering, replays, and built-in online multiplayer.",
+      "breakthroughZh": "GPL-3.0 跨平台开源即时战略引擎，让《红色警戒》《泰伯利亚黎明》《沙丘 2000》在现代系统支持高清画面、录像与在线对战。",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "hardware": [
+        "x86_64",
+        "Apple Silicon",
+        "CPU"
+      ],
+      "language": "C#",
+      "license": "GPL-3.0",
+      "tags": [
+        "red-alert",
+        "rts",
+        "engine-port",
+        "multiplayer"
+      ],
+      "stars": 17985,
+      "installMethod": "Official Installer / Release",
+      "agentInstallNotes": "Download the official cross-platform OpenRA installer from GitHub Releases; the in-app wizard guides downloading freeware/owned game assets.",
+      "agentInstallNotesZh": "从 GitHub Releases 下载对应系统的 OpenRA 官方安装包，启动后内置向导会引导配置免费释放/自有游戏资源。",
+      "previewImage": "https://opengraph.githubassets.com/1/OpenRA/OpenRA",
+      "previewKind": "og"
+    },
+    {
+      "id": "voyager-minecraft",
+      "name": "Voyager (Minecraft LLM Agent)",
+      "repo": "MineDojo/Voyager",
+      "category": "game-replicas",
+      "pioneerId": "open-world-game-ai",
+      "featured": false,
+      "originalProject": "Minecraft",
+      "originalLimitation": "Standard LLM bots lacked persistent executable skill libraries for open-ended 3D sandbox games",
+      "originalLimitationZh": "普通大模型游戏脚本缺少可持续积累、跨任务复用的三维沙盒技能库",
+      "breakthrough": "MIT-licensed lifelong-learning embodied LLM agent that writes, refines, and reuses JavaScript control skills autonomously inside Minecraft.",
+      "breakthroughZh": "MIT 开源终身学习具身大模型智能体，可在《Minecraft》中自主编写、迭代并复用技能库完成长期探索与建造任务。",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "hardware": [
+        "CPU",
+        "GPU"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "tags": [
+        "minecraft",
+        "embodied-ai",
+        "game-agent",
+        "skill-library"
+      ],
+      "stars": 7386,
+      "installMethod": "Python + Node.js / Mineflayer",
+      "agentInstallNotes": "Requires Minecraft Java Edition (with Fabric/LAN world), Python, Node.js, and an LLM API key; follow upstream installation steps carefully in an isolated venv.",
+      "agentInstallNotesZh": "需正版 Minecraft Java 版（配合 Fabric 局域网世界）、Python、Node.js 与模型 API Key；建议在独立虚拟环境中按上游步骤配置。",
+      "previewImage": "https://raw.githubusercontent.com/MineDojo/Voyager/main/images/pull.png",
+      "previewKind": "screenshot"
+    },
+    {
+      "id": "cradle-game-agent",
+      "name": "Cradle",
+      "repo": "BAAI-Agents/Cradle",
+      "category": "game-replicas",
+      "pioneerId": "open-world-game-ai",
+      "featured": true,
+      "originalProject": "Red Dead Redemption 2 & AAA PC Games",
+      "originalLimitation": "Most game AI relied on private internal game APIs instead of general screen vision and keyboard/mouse controls",
+      "originalLimitationZh": "传统游戏 AI 依赖游戏内部私有接口，无法像人类一样看屏幕、用键鼠玩商业 3A 大作",
+      "breakthrough": "MIT-licensed general computer-control AI agent playing complex PC titles (Red Dead Redemption 2, Stardew Valley, Cities: Skylines, Dealers Life 2) purely via screenshots and keyboard/mouse actions.",
+      "breakthroughZh": "MIT 开源通用屏幕操控游戏智能体，仅凭实时画面与键鼠操作即可游玩《荒野大镖客 2》《星露谷物语》《城市：天际线》等商业大作。",
+      "platforms": [
+        "Windows"
+      ],
+      "hardware": [
+        "NVIDIA CUDA",
+        "GPU",
+        "x86_64"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "tags": [
+        "aaa-games",
+        "computer-use",
+        "game-agent",
+        "vision"
+      ],
+      "stars": 2619,
+      "installMethod": "Python / Conda",
+      "agentInstallNotes": "Targets Windows with a legally owned supported PC game running locally plus Python/Conda and a multimodal LLM provider key.",
+      "agentInstallNotesZh": "面向 Windows 环境，需本机运行合法正版的受支持 PC 游戏，并配置 Python/Conda 与多模态大模型密钥。",
+      "previewImage": "https://raw.githubusercontent.com/BAAI-Agents/Cradle/main/docs/images/cradle-intro-cr.png",
+      "previewKind": "screenshot"
+    }
+  ],
+  "pioneers": [
+    {
+      "id": "openai-skydive",
+      "name": "OpenAI Skydive",
+      "creator": "OpenAI",
+      "officialUrl": "https://openai.com/",
+      "tribute": "Pioneered real-time voice-and-screen desktop control on macOS, sparking rapid community ports for Windows, Linux, BYOK, and local Ollama.",
+      "tributeZh": "率先在 macOS 上定义实时语音与屏幕桌面操控体验，激发了开源社区面向 Windows、Linux 与本地 Ollama 的跨端移植浪潮。"
+    },
+    {
+      "id": "claude-cowork",
+      "name": "Claude Cowork",
+      "creator": "Anthropic",
+      "officialUrl": "https://claude.ai/",
+      "tribute": "Showed how desktop file-aware agent workspaces transform everyday tasks; community builders extend that flow across operating systems and 50+ models.",
+      "tributeZh": "开创了面向日常文件协作的桌面智能体工作流，社区项目将其延伸至多操作系统与 50+ 开源/自带密钥模型。"
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "creator": "OpenClaw Community",
+      "officialUrl": "https://github.com/openclaw/openclaw",
+      "tribute": "Defined the always-on personal chat-connected AI assistant; community rewrites bring its architecture to Go edge boards, Rust, WASM sandboxes, and minimal Python.",
+      "tributeZh": "确立了常驻后台、打通多聊天渠道的个人智能体范式，社区衍生出 Go 嵌入式版、Rust 零开销版、WASM 安全沙箱与精简 Python 版。"
+    },
+    {
+      "id": "manus",
+      "name": "Manus",
+      "creator": "Manus AI",
+      "officialUrl": "https://manus.im/",
+      "tribute": "Popularized general-purpose autonomous multi-step agents combining browser, files, and code; open-source projects explore self-hosted and local-first equivalents.",
+      "tributeZh": "让集浏览、文件处理与代码执行于一体的通用自主智能体走进大众视野，社区据此构建了可自托管与纯本地化的开源实现。"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "creator": "Anthropic",
+      "officialUrl": "https://docs.anthropic.com/en/docs/claude-code",
+      "tribute": "Set the modern bar for agentic terminal coding; community tools bring multi-provider TUI workflows and unified multi-agent orchestration across devices.",
+      "tributeZh": "树立了终端编程智能体的现代标杆，社区围绕这一范式打造了支持多模型切换的开源终端与跨端多智能体编排工作台。"
+    },
+    {
+      "id": "cursor-copilot",
+      "name": "Cursor & GitHub Copilot",
+      "creator": "Anysphere & GitHub",
+      "officialUrl": "https://cursor.com/",
+      "tribute": "Transformed software engineering with AI-native code editing and autocomplete; open extensions bring similar agentic workflows to stock VS Code, JetBrains, and Git terminals.",
+      "tributeZh": "以 AI 原生补全与编辑体验重塑了软件开发流程，开源插件将这些能力带入原生 VS Code、JetBrains 与 Git 命令行。"
+    },
+    {
+      "id": "devin",
+      "name": "Devin",
+      "creator": "Cognition",
+      "officialUrl": "https://cognition.ai/",
+      "tribute": "Demonstrated end-to-end autonomous software engineering agents; open platforms and academic ACI benchmarks make autonomous issue-solving transparent and extensible.",
+      "tributeZh": "展示了端到端自主软件工程师的愿景，开源平台与学术框架将其沉淀为透明、可自托管的工程智能体基础设施。"
+    },
+    {
+      "id": "agent-skills-mcp",
+      "name": "Model Context Protocol & Agent Skills",
+      "creator": "Anthropic & Open Agent Ecosystem",
+      "officialUrl": "https://modelcontextprotocol.io/",
+      "tribute": "Established open standards for connecting AI agents to tools, live docs, and reusable workflows; community skill packs and middleware multiply every agent's reliability.",
+      "tributeZh": "确立了智能体连接外部工具、实时文档与可复用技能的开放标准，社区生态持续贡献高质量技能包、MCP 服务与评审拦截器。"
+    },
+    {
+      "id": "claude-motion",
+      "name": "Claude Motion",
+      "creator": "Anthropic",
+      "officialUrl": "https://claude.ai/",
+      "tribute": "Introduced code-built motion graphics inside AI workflows; open local video CLIs and MCP servers bring HTML/CSS motion rendering and FFmpeg editing to any coding agent.",
+      "tributeZh": "开创了用代码生成动态图形的视频智能体工作流，开源本地 CLI 与 MCP 工具让任意编程智能体都能本地渲染与剪辑视频。"
+    },
+    {
+      "id": "openai-operator",
+      "name": "OpenAI Operator & Cloud Web Agents",
+      "creator": "OpenAI",
+      "officialUrl": "https://openai.com/",
+      "tribute": "Showcased vision-driven autonomous web browsing; open Playwright-based layers and crawlers let developers run reliable browser agents locally with any model.",
+      "tributeZh": "展示了视觉驱动的自主网页操控能力，开源浏览器内核与抓取框架让开发者能在本地以任意模型可靠驱动浏览器任务。"
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "creator": "Perplexity AI",
+      "officialUrl": "https://www.perplexity.ai/",
+      "tribute": "Redefined search as cited, synthesized AI answers; self-hosted community projects bring private metasearch plus local LLMs to your own server.",
+      "tributeZh": "以带引用的综合回答重新定义了信息检索体验，社区自托管项目将元搜索与本地模型结合，带来私密可控的同类体验。"
+    },
+    {
+      "id": "notebooklm",
+      "name": "Google NotebookLM",
+      "creator": "Google",
+      "officialUrl": "https://notebooklm.google/",
+      "tribute": "Made grounded multi-document synthesis and AI audio overviews effortless; open workspaces bring local RAG, multi-provider models, and workspace sync on-device.",
+      "tributeZh": "让多源文档问答与 AI 播客整理变得极度顺手，开源社区将其理念延伸为支持本地模型与外部知识源的隐私优先工作台。"
+    },
+    {
+      "id": "lovable-v0",
+      "name": "Bolt.new, v0 & Lovable",
+      "creator": "StackBlitz, Vercel & Lovable",
+      "officialUrl": "https://v0.dev/",
+      "tribute": "Proved prompt-to-full-stack web apps can ship in minutes; open forks and local-first builders let developers keep full Git ownership and use any local or cloud model.",
+      "tributeZh": "验证了自然语言分钟级生成全栈应用的可行性，开源分支与本地构建器让开发者完整掌控代码仓库并自由接入任意模型。"
+    },
+    {
+      "id": "cuda-llm-stacks",
+      "name": "Frontier PyTorch & CUDA Inference",
+      "creator": "PyTorch & NVIDIA Ecosystem",
+      "officialUrl": "https://pytorch.org/",
+      "tribute": "Powered the modern deep-learning revolution on datacenter GPUs; cross-hardware ports bring quantized inference to CPUs, Apple Silicon MLX, AMD ROCm, Vulkan, and phones.",
+      "tributeZh": "奠定了数据中心级深度学习推理基石，跨硬件移植引擎将前沿模型解放至普通 CPU、Apple Silicon MLX、AMD ROCm、Vulkan 与手机端。"
+    },
+    {
+      "id": "speech-voice-pioneers",
+      "name": "OpenAI Whisper, ElevenLabs & Wispr Flow",
+      "creator": "OpenAI, ElevenLabs & Wispr",
+      "officialUrl": "https://elevenlabs.io/",
+      "tribute": "Set industry benchmarks for speech recognition, expressive neural TTS, and voice dictation; open ports bring offline zero-latency speech to Windows, Linux, macOS, and edge devices.",
+      "tributeZh": "树立了语音转写、情感语音合成与语音输入的行业标杆，开源移植版本将离线低延迟语音体验带到全桌面与端侧设备。"
+    },
+    {
+      "id": "creative-ai-studios",
+      "name": "Midjourney, Runway & Sora",
+      "creator": "Midjourney, Runway & OpenAI",
+      "officialUrl": "https://www.midjourney.com/",
+      "tribute": "Unlocked cinematic AI image and video creation; open node studios, C++ ports, and 6GB-VRAM innovations bring controllable visual creation onto everyday consumer hardware.",
+      "tributeZh": "开启了电影级 AI 图像与视频创作时代，开源节点引擎、C++ 移植与 6GB 低显存突破让消费级设备也能精细可控地本地创作。"
+    },
+    {
+      "id": "cloud-llm-apis",
+      "name": "Hosted AI Workspaces & Cloud APIs",
+      "creator": "OpenAI, Anthropic & Google",
+      "officialUrl": "https://chatgpt.com/",
+      "tribute": "Brought conversational AI and persistent memory to millions; open runners, serving engines, and memory graphs let anyone self-host unified multi-model infrastructure.",
+      "tributeZh": "将对话式 AI 与持久化记忆普及给数亿用户，开源运行时、高吞吐引擎与知识图谱记忆层让个人与团队可自主搭建统一底座。"
+    },
+    {
+      "id": "csgo-fps-world",
+      "name": "Counter-Strike: Global Offensive (CS:GO)",
+      "creator": "Valve",
+      "officialUrl": "https://www.counter-strike.net/",
+      "tribute": "One of the most iconic competitive FPS titles ever made; open neural world-model research demonstrates playable real-time CS:GO environments simulated entirely by diffusion AI.",
+      "tributeZh": "竞技射击游戏史上的不朽经典；开源神经网络世界模型研究实现了完全由扩散模型实时交互模拟的可玩 CS:GO 环境。"
+    },
+    {
+      "id": "pokemon",
+      "name": "Pokémon",
+      "creator": "Nintendo / Game Freak / The Pokémon Company",
+      "officialUrl": "https://www.pokemon.com/",
+      "tribute": "Beloved worldwide RPG and competitive battle franchise; community projects span open battle simulators and viral reinforcement-learning agents mastering Pokémon Red.",
+      "tributeZh": "风靡全球的经典 RPG 与对战系列；社区打造了全平台开源对战模拟器以及用强化学习自主通关《宝可梦 红》的著名开源实验。"
+    },
+    {
+      "id": "classic-console-pc-games",
+      "name": "Classic Console & PC Masterpieces",
+      "creator": "Nintendo, Chris Sawyer, Bethesda & Westwood",
+      "officialUrl": "https://en.wikipedia.org/wiki/Source_port",
+      "tribute": "Timeless games like Zelda: Majora's Mask, RollerCoaster Tycoon 2, Morrowind, and Red Alert; clean-room engine ports & static recompilers preserve them natively on modern OSes (bring your own legal game files).",
+      "tributeZh": "《塞尔达传说：姆吉拉的假面》《过山车大亨 2》《上古卷轴 3》《红色警戒》等传世经典；净室开源引擎与静态重编译器让它们在现代系统以高帧率重获新生（需使用个人合法正版资源）。"
+    },
+    {
+      "id": "open-world-game-ai",
+      "name": "Minecraft & AAA Sandbox Worlds",
+      "creator": "Mojang, Rockstar & ConcernedApe",
+      "officialUrl": "https://www.minecraft.net/",
+      "tribute": "Rich open-ended game worlds that serve as the ultimate testbeds for embodied AI; open agents autonomously explore Minecraft and operate AAA PC games through screen vision and controls.",
+      "tributeZh": "极具自由度的沙盒与 3A 游戏世界成为具身智能的绝佳试炼场，开源智能体正通过代码与屏幕视觉自主探索 Minecraft、荒野大镖客 2 与星露谷物语。"
     }
   ]
 };

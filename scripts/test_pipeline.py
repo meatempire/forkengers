@@ -17,8 +17,36 @@ class CatalogValidationTests(unittest.TestCase):
         self.catalog = validate_data.load()
 
     def test_live_catalog_passes_validation(self):
-        self.assertGreaterEqual(len(self.catalog["projects"]), 55)
-        self.assertEqual(len(self.catalog["categories"]), 9)
+        self.assertGreaterEqual(len(self.catalog["projects"]), 65)
+        self.assertEqual(len(self.catalog["categories"]), 10)
+        self.assertGreaterEqual(len(self.catalog["pioneers"]), 20)
+
+    def test_invalid_project_pioneer(self):
+        project = self.catalog["projects"][0]
+        project["pioneerId"] = "missing"
+        with self.assertRaisesRegex(ValueError, "pioneerId"):
+            validate_data.validate(self.catalog)
+        del project["pioneerId"]
+        with self.assertRaisesRegex(ValueError, "pioneerId"):
+            validate_data.validate(self.catalog)
+
+    def test_pioneer_fields_and_uniqueness(self):
+        row = self.catalog["pioneers"][0]
+        for field in ("name", "creator", "tribute", "tributeZh", "id", "officialUrl"):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                old = row[field]
+                row[field] = " "
+                validate_data.validate(self.catalog)
+            row[field] = old
+        row["id"] = self.catalog["pioneers"][1]["id"]
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            validate_data.validate(self.catalog)
+
+    def test_invalid_official_url(self):
+        for url in ("http://example.com", "https://", "https:///path", "https://bad host"):
+            self.catalog["pioneers"][0]["officialUrl"] = url
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, "officialUrl"):
+                validate_data.validate(self.catalog)
 
     def test_duplicate_repo_rejected_case_insensitively(self):
         mutated = copy.deepcopy(self.catalog)
@@ -89,6 +117,9 @@ class BuildGeneratorTests(unittest.TestCase):
         config = build_all.configure("octocat")
         for zh in (False, True):
             text = build_all.readme(data, config, zh)
+            self.assertNotRegex(text, r"(?i)lock-in|breaks lock-in|replaces\s*/\s*ports|bilingual|小白|傻瓜")
+            for pioneer in data["pioneers"]:
+                self.assertIn(f"]({pioneer['officialUrl']})", text)
             for category in data["categories"]:
                 self.assertIn(f'<a id="{category["id"]}"></a>', text)
             for project in data["projects"]:
@@ -97,10 +128,25 @@ class BuildGeneratorTests(unittest.TestCase):
             self.assertNotIn("https://github.com/<owner>/<repo>", text)
             self.assertIn("https://api.star-history.com/svg?repos=octocat/forkengers", text)
 
+    def test_published_catalog_preserves_attribution_and_source(self):
+        data = validate_data.load()
+        original = copy.deepcopy(data)
+        public = validate_data.public_catalog(data)
+        self.assertEqual(data, original)
+        self.assertEqual(public["pioneers"], data["pioneers"])
+        for source, published in zip(data["projects"], public["projects"], strict=True):
+            self.assertEqual(source, dict(published, originalLimitation=source["originalLimitation"]))
+        for path, content in build_all.outputs(data, build_all.configure("octocat")):
+            if path.startswith("docs/") and Path(path).suffix in {".html", ".js", ".json", ".svg", ".txt"}:
+                with self.subTest(path=path):
+                    self.assertNotRegex(content.decode(), r"(?i)lock-in|replaces\s*/\s*ports|bilingual|小白|傻瓜")
+
     def test_llms_txt_includes_all_projects_and_skills(self):
         data = validate_data.load()
         config = build_all.configure("octocat")
         text = build_all.llms_txt(data, config)
+        for pioneer in data["pioneers"]:
+            self.assertIn(f"Pioneer: {pioneer['name']} by {pioneer['creator']} ({pioneer['officialUrl']})", text)
         self.assertIn("forkengers-finder/SKILL.md", text)
         self.assertIn("forkengers-installer/SKILL.md", text)
         for project in data["projects"]:

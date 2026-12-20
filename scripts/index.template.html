@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090d16">
   <title>Forkengers — Fork. Port. Assemble.</title>
-  <meta name="description" content="Explore open-source AI replicas, agent plugins and ports for your OS and hardware.">
+  <meta name="description" content="Explore open-source AI tools, game ports and agent plugins inspired by pioneering creators.">
   <meta property="og:title" content="Forkengers — Fork. Port. Assemble.">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="Find an open-source AI alternative that runs on your machine.">
+  <meta property="og:description" content="Find AI tools and game ports for your machine.">
   <meta property="og:image" content="{{base}}assets/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Forkengers — Fork. Port. Assemble.">
-  <meta name="twitter:description" content="Explore AI replicas, cross-platform ports and agent plugins.">
+  <meta name="twitter:description" content="Explore AI tools, game ports and agent plugins.">
   <meta name="twitter:image" content="{{base}}assets/social-preview.png">
   <link rel="stylesheet" href="styles.css">
   <script defer src="data/projects.js"></script>
@@ -20,43 +20,42 @@
 </head>
 <body>
   <header><div class="wrap bar">
-    <a class="brand" href="./index.html"><svg viewBox="0 0 32 36" aria-hidden="true">
+    <a class="brand" href="./index.html"><svg id="emblem" viewBox="0 0 32 36" aria-hidden="true">
       <path d="M16 1 31 10V26L16 35 1 26V10Z" stroke="currentColor" fill="#101d32"/>
       <path d="M10 23V10H22M10 16H16" stroke="#fff" stroke-width="3" fill="none"/>
       <path d="M16 28V23L22 17V14" stroke="#a78bfa" stroke-width="2" fill="none"/>
       <circle cx="16" cy="28" r="2" fill="#f59e0b"/><circle cx="22" cy="14" r="2" fill="#22d3ee"/>
     </svg>Forkengers</a>
     <a href="#directory" data-text="browse"></a>
-    <button id="open-guide" type="button" class="nav-btn" data-text="guideNav"></button>
+    <a id="submit" hidden data-text="submit"></a>
     <a id="repo" hidden>GitHub ↗</a>
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="zh" aria-pressed="false">简体中文</button>
-    </div>
-    <a class="submit" id="submit" hidden data-text="submit"></a>
+    <span id="lang-slot"><button id="language"></button></span>
   </div></header>
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow"><i></i><span id="summary"></span></div>
-      <h1 data-text="title"></h1>
+      <svg class="branches" viewBox="0 0 1200 260" aria-hidden="true">
+        <g id="branch" fill="none" stroke="currentColor">
+          <path d="M0 36h92l60 60h62l34 34h68M0 130h248M0 216h72l86-86M108 260l52-52h44l54-54"/>
+          <g fill="currentColor"><circle cx="92" cy="36" r="4"/><circle cx="158" cy="130" r="4"/><circle cx="258" cy="154" r="4"/><circle cx="214" cy="96" r="4"/></g>
+        </g>
+        <use href="#branch" transform="translate(1200 0) scale(-1 1)"/>
+      </svg>
+      <div class="summary"><svg viewBox="0 0 32 36" aria-hidden="true"><use href="#emblem"/></svg><span id="summary"></span></div>
+      <h1><span data-text="title"></span> <em data-text="assemble"></em></h1>
       <p data-text="intro"></p>
-      <div class="quick-prompt">
-        <div class="qp-head">
-          <span class="qp-label" data-text="quickLabel"></span>
-          <div class="qp-actions">
-            <button id="guide-inline-btn" type="button" class="text-link" data-text="fullGuide"></button>
-            <button id="copy-quick" type="button" class="agent-btn"></button>
-          </div>
-        </div>
-        <code id="quick-text"></code>
+      <div class="launch">
+        <span data-text="quickLabel"></span>
+        <button id="discover" class="primary" data-text="install"></button>
       </div>
     </section>
-    <section class="spotlight">
-      <h2 data-text="cases"></h2>
-      <div id="cases"></div>
-    </section>
     <section id="directory">
-      <div class="heading"><h2 data-text="directory"></h2><span id="count" role="status"></span></div>
+      <div class="heading">
+        <h2 data-text="directory"></h2><span id="count" role="status"></span>
+        <div id="views">
+          <button data-view="pioneer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v12q0 3 3 3h12M5 9h15"/></svg><span data-text="pioneer"></span></button>
+          <button data-view="grid"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span data-text="grid"></span></button>
+        </div>
+      </div>
       <div class="tools">
         <label class="search">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -66,7 +65,6 @@
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg>
           <span></span>
         </button>
-        <label class="switch"><input type="checkbox" id="featured" role="switch"><span data-text="only"></span></label>
         <select id="sort">
           <option value="featured" data-text="featured"></option>
           <option value="stars" data-text="stars"></option>
@@ -74,6 +72,7 @@
         </select>
       </div>
       <div id="facets" hidden>
+        <label class="switch"><input type="checkbox" id="featured"><span data-text="only"></span></label>
         <div class="facet"><strong data-text="platforms"></strong><div id="platforms"></div></div>
         <div class="facet"><strong data-text="hardware"></strong><div id="hardware"></div></div>
       </div>
@@ -87,15 +86,15 @@
   <dialog id="lightbox" aria-labelledby="lb-title">
     <div class="lb-head">
       <div><h3 id="lb-title"></h3><span id="lb-credit"></span></div>
-      <button id="lb-close" type="button" aria-label="Close preview">✕</button>
+      <button class="close" id="lb-close">✕</button>
     </div>
     <div class="lb-stage">
+      <p id="lb-unavailable" hidden data-text="unavailable"></p>
       <img id="lb-img" alt="">
-      <video id="lb-video" controls autoplay muted loop playsinline preload="metadata" hidden></video>
+      <video id="lb-video" controls muted loop playsinline preload="metadata" hidden></video>
       <a id="lb-play-overlay" class="lb-play-overlay" target="_blank" rel="noopener" hidden>
         <span class="play-circle" aria-hidden="true">▶</span>
         <strong id="lb-play-label"></strong>
-        <small id="lb-play-note"></small>
       </a>
     </div>
     <div class="lb-foot">
@@ -103,20 +102,31 @@
         <a id="lb-repo" target="_blank" rel="noopener">GitHub ↗</a>
         <a id="lb-demo" target="_blank" rel="noopener" hidden></a>
       </div>
-      <button id="lb-agent" type="button" class="agent-btn"></button>
+      <button id="lb-agent" type="button" class="primary" data-text="install"></button>
     </div>
   </dialog>
-  <dialog id="guide-modal" aria-labelledby="gm-title">
-    <div class="lb-head">
-      <div><h3 id="gm-title"></h3><span id="gm-sub"></span></div>
-      <button id="gm-close" type="button" aria-label="Close guide">✕</button>
+  <dialog id="install-drawer" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <h2 id="drawer-title" data-text="install"></h2>
+      <button class="close" id="drawer-close">✕</button>
     </div>
-    <div id="gm-body" class="gm-body"></div>
-    <div class="lb-foot">
-      <a id="gm-full-link" target="_blank" rel="noopener"></a>
-      <button id="gm-copy-starter" type="button" class="agent-btn"></button>
+    <div class="drawer-body">
+      <label for="project-select" data-text="project"></label>
+      <select id="project-select"></select>
+      <div id="project-links"></div>
+      <fieldset><legend data-text="os"></legend><div id="os-options"></div></fieldset>
+      <fieldset><legend data-text="agent"></legend><div id="agent-options"></div></fieldset>
+      <h3 data-text="paste"></h3>
+      <p id="prompt" aria-live="polite"></p>
+      <button id="copy-prompt" class="primary" data-text="copy"></button>
+      <div id="toast" role="status"></div>
+      <details>
+        <summary data-text="manual"></summary>
+        <code id="clone"></code>
+        <code id="skills"></code>
+        <a id="guide" target="_blank" rel="noopener" data-text="guide"></a>
+      </details>
     </div>
   </dialog>
-  <div id="toast" role="status"></div>
 </body>
 </html>

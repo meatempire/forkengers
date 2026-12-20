@@ -1,7 +1,7 @@
 # 复制者联盟（Forkengers）—— 完整安装指南（Agent Prompt 首选 · 全生态 · Windows / macOS / Linux）
 
 <p align="center">
-  <a href="https://meatempire.github.io/forkengers/?lang=zh"><strong>🌐 在线交互主页面（支持原位平切 EN / 简体中文）</strong></a> ·
+  <a href="https://meatempire.github.io/forkengers/?lang=zh"><strong>🌐 在线交互目录</strong></a> ·
   <a href="./INSTALLATION.md">English</a> ·
   <a href="./INSTALLATION_ZH.md">简体中文</a>
 </p>
@@ -24,7 +24,7 @@
 *（说明：本地编程 Agent 征得你同意后会自动帮你检查系统与环境；如果用的是纯网页版 AI 如豆包网页端、DeepSeek 网页端或 Perplexity，只需在它提问时告诉它你用的是 Windows / macOS / Linux 即可。）*
 
 ### 1B. 已经看中某个具体项目？直接一键复制它的专属提示词（零手改）
-- 打开 **[在线交互主页面](https://meatempire.github.io/forkengers/?lang=zh)**（顶栏可原位平切 `EN | 简体中文`，不跳转页面），找到 60 个项目里的任意一个，点击卡片右下角亮青色的 **`🤖 AI 一键安装`** 按钮，再粘贴发给你的 AI 即可。
+- 打开 **[在线交互目录](https://meatempire.github.io/forkengers/?lang=zh)**，按原作或网格浏览 69 个开源 AI 与游戏项目，点击任意卡片上的 **`⚡ 用 AI 安装`** 打开统一安装抽屉，选好你的操作系统和 AI 助手后一键复制，再粘贴发给你的 AI 即可。
 - 也可以在 [README_ZH.md](./README_ZH.md) 表格任意一行点击 **`🤖 一句话 AI 安装`** 直接复制该项目的专属提示词。
 
 ### 1C. 想让 AI 帮你把「复制者联盟」技能安装到电脑全局公共区？
